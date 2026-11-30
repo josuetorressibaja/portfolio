@@ -456,22 +456,19 @@
                 if (walker && walkerSprite) {
                   var startTop = -180;
                   var targetLevel0Top = 12;
-                  var headerEl = document.querySelector('header');
                   var wrapperEl = document.getElementById('adventure-rail-wrapper');
                   var node0 = document.querySelector('.rail-node[data-level="0"]');
+                  var walkerH = walker.offsetHeight || 80;
 
                   if (wrapperEl) {
                     var wrapperRect = wrapperEl.getBoundingClientRect();
                     var railScale = getRailScale(wrapperEl, wrapperRect);
-                    if (headerEl) {
-                      var headerBottom = headerEl.getBoundingClientRect().bottom;
-                      startTop = Math.round(((headerBottom + 8) - wrapperRect.top) / railScale);
-                      if (startTop > -120) startTop = -180;
-                    }
+                    // Drop in from above the top edge of the window (over the header), so the entrance
+                    // is visible at every size and even if the page is scrolled meanwhile.
+                    startTop = Math.min(-180, Math.round(-wrapperRect.top / railScale - walkerH));
                     if (node0) {
                       var node0Rect = node0.getBoundingClientRect();
                       var nodeCenterY = ((node0Rect.top - wrapperRect.top) + (node0Rect.height / 2)) / railScale;
-                      var walkerH = walker.offsetHeight || 80;
                       targetLevel0Top = Math.round(nodeCenterY - walkerH / 2);
                     }
                   }
