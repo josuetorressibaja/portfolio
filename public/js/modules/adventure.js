@@ -48,6 +48,14 @@
     el.style.transform = 'translate3d(0, ' + y + 'px, 0)';
   }
 
+  // Large screens enlarge the rail with CSS zoom. Screen measurements come back zoomed, while the
+  // offsets set inside the rail are in its own unzoomed pixels, so divide by the current scale.
+  function getRailScale(wrapper, wrapperRect) {
+    var h = wrapper ? wrapper.offsetHeight : 0;
+    var scale = h > 0 ? wrapperRect.height / h : 1;
+    return scale > 0.1 ? scale : 1;
+  }
+
   function hopSprite(sprite) {
     if (!sprite) return;
     sprite.classList.remove('animate-sprite-hop');
@@ -253,7 +261,7 @@
     if (targetNode && railWrapper) {
       var targetRect = targetNode.getBoundingClientRect();
       var wrapperRect = railWrapper.getBoundingClientRect();
-      var nodeCenterY = (targetRect.top - wrapperRect.top) + (targetRect.height / 2);
+      var nodeCenterY = ((targetRect.top - wrapperRect.top) + (targetRect.height / 2)) / getRailScale(railWrapper, wrapperRect);
 
       if (walker) {
         var walkerH = walker.offsetHeight || 80;
@@ -454,14 +462,15 @@
 
                   if (wrapperEl) {
                     var wrapperRect = wrapperEl.getBoundingClientRect();
+                    var railScale = getRailScale(wrapperEl, wrapperRect);
                     if (headerEl) {
                       var headerBottom = headerEl.getBoundingClientRect().bottom;
-                      startTop = Math.round((headerBottom + 8) - wrapperRect.top);
+                      startTop = Math.round(((headerBottom + 8) - wrapperRect.top) / railScale);
                       if (startTop > -120) startTop = -180;
                     }
                     if (node0) {
                       var node0Rect = node0.getBoundingClientRect();
-                      var nodeCenterY = (node0Rect.top - wrapperRect.top) + (node0Rect.height / 2);
+                      var nodeCenterY = ((node0Rect.top - wrapperRect.top) + (node0Rect.height / 2)) / railScale;
                       var walkerH = walker.offsetHeight || 80;
                       targetLevel0Top = Math.round(nodeCenterY - walkerH / 2);
                     }

@@ -1931,6 +1931,29 @@
         margin-bottom: auto;
       }
     }
+    /* Big monitors: enlarge the map and the guide. zoom also scales each element's own offsets,
+       so top/bottom/right below are the unzoomed values (e.g. top 52px x 1.4 = 73px on screen).
+       adventure.js divides its measurements by the rail's scale to keep the walker on each level. */
+    @media (min-width: 1700px) and (min-height: 950px) {
+      #adventure-rail {
+        zoom: 1.4;
+        top: 52px;
+        bottom: 160px;
+      }
+      #adventure-dialogue-box {
+        zoom: 1.2;
+      }
+    }
+    @media (min-width: 2200px) and (min-height: 1260px) {
+      #adventure-rail {
+        zoom: 2;
+        top: 36px;
+        bottom: 130px;
+      }
+      #adventure-dialogue-box {
+        zoom: 1.4;
+      }
+    }
     /* Companion Dialogue Box Stepped Pixel Border System (Dark & Light Mode) */
     #adventure-dialogue-box {
       border: none !important;
