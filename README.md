@@ -176,7 +176,8 @@ portfolio/
 │   │   ├── Josue_Torres_Sibaja_CV.pdf                      # Spanish Curriculum Vitae (PDF)
 │   │   └── Josue_Torres_Sibaja_English_Certificate_UNA.pdf # UNA Conversational English Certificate (PDF)
 │   ├── img/
-│   │   ├── portfolio.jpeg                       # Professional profile photograph
+│   │   ├── portfolio.jpeg                       # Professional profile photograph (card copy)
+│   │   ├── portfolio-full.jpeg                  # Full-size profile photograph for the viewer
 │   │   ├── icons/                               # Custom retro pixel-art icon suite (favicon.png is the navbar copy of favicon.ico)
 │   │   ├── character-sprites/                   # Pixel companion animation sprite sheets
 │   │   ├── experience/                          # Workplace & Information Technology operations photographic evidence
