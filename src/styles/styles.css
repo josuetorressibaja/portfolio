@@ -1920,6 +1920,17 @@
     #adventure-rail {
       transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease-out;
     }
+    /* On taller screens, center the map in the space between the header and the guide's dialogue
+       box instead of stacking it right on top of the box (the bottom offset keeps clear of the box). */
+    @media (min-width: 640px) and (min-height: 720px) {
+      #adventure-rail {
+        top: 72px;
+        bottom: 176px;
+        height: fit-content;
+        margin-top: auto;
+        margin-bottom: auto;
+      }
+    }
     /* Companion Dialogue Box Stepped Pixel Border System (Dark & Light Mode) */
     #adventure-dialogue-box {
       border: none !important;
