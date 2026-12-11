@@ -199,6 +199,18 @@ class TestLocalizedPages(unittest.TestCase):
                 self.assertIn(f'title="{html.escape(strings[title_key], quote=True)}"', link.group(0))
                 self.assertIn(html.escape(strings[btn_key], quote=False), page)
 
+    def test_typing_zoo_project_card(self):
+        """Verify Typing Zoo is listed right after the CS Interactive Workshop, with its live site and repository."""
+        for lang, page in self.pages.items():
+            projects = page.split('id="projects"')[1].split("</section>")[0]
+            workshop = projects.find("https://workshop.josuetorressibaja.com/")
+            typing = projects.find("https://typing.josuetorressibaja.com/")
+            self.assertTrue(0 <= workshop < typing, f"Typing Zoo should follow the workshop on the '{lang}' page")
+            self.assertIn("https://github.com/josuetorres27/typing-zoo", projects)
+            strings = self.dicts[lang][lang]
+            for key in ["p6_type", "p6_title", "p6_desc", "p6_b1", "p6_b4"]:
+                self.assertIn(html.escape(strings[key], quote=False), projects, f"{key} missing on the '{lang}' page")
+
     def test_sitemap_lists_both_languages(self):
         """Verify the sitemap lists / and /es/ with their hreflang alternates."""
         with open(os.path.join(PUBLIC_DIR, "sitemap.xml"), "r", encoding="utf-8") as f:
