@@ -580,6 +580,18 @@ class TestDOMIntegrity(unittest.TestCase):
         self.assertIn(".edu-header-container {\n        flex-wrap: wrap;", block)
         self.assertIn(".edu-header-container > div:first-child {\n        flex-basis: 100%;", block)
 
+    def test_dialogue_text_area_fits_its_lines_on_phones(self):
+        """Verify the companion's text area, box and the map above it shrink with the phone width (5, 4 and 3 lines)."""
+        dialogue_text = re.search(r'<p id="dialogue-text" class="([^"]+)"', self.html).group(1).split()
+        for cls in ["h-[84px]", "min-[360px]:h-[66px]", "min-[480px]:h-[50px]", "sm:h-[58px]"]:
+            self.assertIn(cls, dialogue_text)
+        box = re.search(r'<div id="adventure-dialogue-box" class="([^"]+)"', self.html).group(1).split()
+        for cls in ["h-[174px]", "min-[360px]:h-[156px]", "min-[480px]:h-[140px]", "sm:h-[146px]"]:
+            self.assertIn(cls, box)
+        rail = re.search(r'<aside id="adventure-rail" class="([^"]+)"', self.html).group(1).split()
+        for cls in ["bottom-[186px]", "min-[360px]:bottom-[168px]", "min-[480px]:bottom-[152px]", "sm:bottom-[176px]"]:
+            self.assertIn(cls, rail)
+
 
 if __name__ == "__main__":
     unittest.main()
