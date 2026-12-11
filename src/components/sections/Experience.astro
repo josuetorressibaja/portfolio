@@ -103,6 +103,20 @@ const t = useTranslations(Astro.currentLocale);
         <span class="hidden xl:inline-flex px-2 py-1 lg:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] items-center justify-center leading-tight sm:whitespace-nowrap">Playwright</span>
       </div>
 
+      <!-- Project Presentation Photo (a single photo, full width, uncropped) -->
+      <div class="mt-6 pt-6 border-t border-slate-800/80">
+        <div class="mb-4">
+          <h5 data-i18n="lasce_gallery_title" class="text-sm uppercase tracking-wider font-bold text-slate-400 font-mono">{t.lasce_gallery_title}</h5>
+        </div>
+
+        <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[1600/969] shadow-md transition-all hover:border-cyan-500/50" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+          <img src="/img/experience/thumbs/lasce/1.jpg" data-full-src="/img/experience/lasce/1.jpg" decoding="async" alt="LASCE Portal presentation with the development team" class="w-full h-full object-cover object-center transition-all duration-300">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <span data-i18n="lasce_img1_caption" class="text-xs font-semibold text-white drop-shadow">{t.lasce_img1_caption}</span>
+          </div>
+        </div>
+      </div>
+
       </div>
         </div>
       </div>
@@ -197,21 +211,21 @@ const t = useTranslations(Astro.currentLocale);
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
           <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[4/3] sm:aspect-[3/4] shadow-md transition-all hover:border-brand-500/50" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
-            <img src="/img/experience/thumbs/1.jpg" data-full-src="/img/experience/1.jpg" decoding="async" alt="Workstation Teardown and Motherboard Servicing" class="w-full h-full object-cover object-center transition-all duration-300">
+            <img src="/img/experience/thumbs/orientation-office/1.jpg" data-full-src="/img/experience/orientation-office/1.jpg" decoding="async" alt="Workstation Teardown and Motherboard Servicing" class="w-full h-full object-cover object-center transition-all duration-300">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
               <span data-i18n="experience_img2_caption" class="text-xs font-semibold text-white drop-shadow">{t.experience_img2_caption}</span>
             </div>
           </div>
 
           <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[4/3] sm:aspect-[3/4] shadow-md transition-all hover:border-brand-500/50" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
-            <img src="/img/experience/thumbs/2.jpg" data-full-src="/img/experience/2.jpg" decoding="async" alt="Storage Component Diagnostic and HDD to SSD Upgrade" class="w-full h-full object-cover object-center transition-all duration-300">
+            <img src="/img/experience/thumbs/orientation-office/2.jpg" data-full-src="/img/experience/orientation-office/2.jpg" decoding="async" alt="Storage Component Diagnostic and HDD to SSD Upgrade" class="w-full h-full object-cover object-center transition-all duration-300">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
               <span data-i18n="experience_img3_caption" class="text-xs font-semibold text-white drop-shadow">{t.experience_img3_caption}</span>
             </div>
           </div>
 
           <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[4/3] sm:aspect-[3/4] shadow-md transition-all hover:border-brand-500/50" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
-            <img src="/img/experience/thumbs/3.jpg" data-full-src="/img/experience/3.jpg" decoding="async" alt="Orientation Office - University of Costa Rica" class="w-full h-full object-cover object-center transition-all duration-300">
+            <img src="/img/experience/thumbs/orientation-office/3.jpg" data-full-src="/img/experience/orientation-office/3.jpg" decoding="async" alt="Orientation Office - University of Costa Rica" class="w-full h-full object-cover object-center transition-all duration-300">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
               <span data-i18n="experience_img1_caption" class="text-xs font-semibold text-white drop-shadow">{t.experience_img1_caption}</span>
             </div>

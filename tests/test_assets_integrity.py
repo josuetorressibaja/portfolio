@@ -175,14 +175,31 @@ class TestAssetsIntegrity(unittest.TestCase):
             self.assertGreater(os.path.getsize(photo_path), 0, f"Photography photo is empty: {photo}")
 
     def test_experience_and_handicraft_images_exist(self):
-        """Verify that experience and handicrafts photo directories exist with valid images."""
+        """Verify that experience and handicrafts photo directories exist with valid images (experience photos live in one folder per role)."""
         for sub in ["experience", "handicrafts"]:
             d = os.path.join(PUBLIC_DIR, "img", sub)
             self.assertTrue(os.path.isdir(d), f"img/{sub} directory does not exist")
-            files = [f for f in os.listdir(d) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))]
+            files = [
+                os.path.join(root, f)
+                for root, dirs, names in os.walk(d)
+                if os.path.basename(root) != "thumbs" and os.sep + "thumbs" not in root
+                for f in names
+                if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+            ]
             self.assertGreaterEqual(len(files), 1, f"img/{sub} has no images")
             for f in files:
-                self.assertGreater(os.path.getsize(os.path.join(d, f)), 0, f"Image {f} in img/{sub} is empty")
+                self.assertGreater(os.path.getsize(f), 0, f"Image {f} in img/{sub} is empty")
+
+    def test_every_gallery_photo_has_a_matching_thumb(self):
+        """Verify each photo shown in a card loads its thumbs/ copy, which mirrors the photo's folder and name."""
+        pairs = re.findall(r'src="(/img/[^"]*/thumbs/[^"]+)" data-full-src="(/img/[^"]+)"', self.html)
+        self.assertGreater(len(pairs), 5, "Too few gallery photos with thumbs found")
+        for thumb, full in pairs:
+            full_dir, full_name = full.rsplit("/", 1)
+            gallery_root = thumb.split("/thumbs/")[0]
+            mirrored = gallery_root + "/thumbs" + full_dir[len(gallery_root):] + "/" + os.path.splitext(full_name)[0] + ".jpg"
+            self.assertEqual(thumb, mirrored, f"Thumb does not mirror its photo: {thumb} for {full}")
+            self.assertTrue(os.path.exists(self._resolve_path(full)), f"Photo not found: {full}")
 
     def test_js_referenced_local_assets_exist(self):
         """Verify any asset paths referenced in JS files exist on disk."""

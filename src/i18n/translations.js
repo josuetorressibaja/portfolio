@@ -130,6 +130,9 @@ export const I18N = {
         lasce_b4: "Built reusable modal, confirmation, and skeleton-loading components, and improved keyboard and multimedia accessibility.",
         lasce_b5: "Wrote unit, end-to-end, and Storybook tests, including cross-browser fixes for WebKit.",
         lasce_b6: "Worked across frontend, backend, and database through the full cycle: implementation, testing, fixes, documentation, and maintenance.",
+        lasce_gallery_title: "Project Presentation",
+        lasce_img1_caption: "Presenting the LASCE Portal with the development team",
+        lasce_img1_caption_mobile: "LASCE Portal Presentation",
 
         p0_type: "Ethical Analysis & Tech Governance · Audiovisual Production",
         p0_date: "Oct 2026",
@@ -478,6 +481,9 @@ export const I18N = {
         lasce_b4: "Creé componentes reutilizables de modales, confirmaciones y estados de carga skeleton, y mejoré la accesibilidad de teclado y multimedia.",
         lasce_b5: "Escribí pruebas unitarias, end-to-end y de Storybook, incluidas correcciones entre navegadores para WebKit.",
         lasce_b6: "Trabajé en frontend, backend y base de datos durante todo el ciclo: implementación, pruebas, correcciones, documentación y mantenimiento.",
+        lasce_gallery_title: "Presentación del Proyecto",
+        lasce_img1_caption: "Presentación del Portal LASCE con el equipo de desarrollo",
+        lasce_img1_caption_mobile: "Presentación del Portal LASCE",
 
         p0_type: "Análisis Ético & Gobernanza Tecnológica · Producción Audiovisual",
         p0_date: "Oct 2026",
