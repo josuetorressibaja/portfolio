@@ -185,6 +185,20 @@ class TestLocalizedPages(unittest.TestCase):
             for tooltip in strings["adv_node_tooltips"]:
                 self.assertIn(html.escape(tooltip, quote=False), page)
 
+    def test_education_cards_link_their_documents(self):
+        """Verify the degree links the academic record and the UNA card its certificate, with localized tooltips."""
+        for lang, page in self.pages.items():
+            strings = self.dicts[lang][lang]
+            for link_id, pdf, title_key, btn_key in [
+                ("ucr-record-link", "Josue_Torres_Sibaja_Academic_Record.pdf", "edu_ucr_record_title", "edu_ucr_record_btn"),
+                ("una-cert-link", "Josue_Torres_Sibaja_English_Certificate_UNA.pdf", "edu_una_cert_title", "edu_una_cert_btn"),
+            ]:
+                link = re.search(rf'<a id="{link_id}"[^>]*>', page)
+                self.assertIsNotNone(link, f"{link_id} missing on the '{lang}' page")
+                self.assertIn(f'href="/docs/{pdf}"', link.group(0))
+                self.assertIn(f'title="{html.escape(strings[title_key], quote=True)}"', link.group(0))
+                self.assertIn(html.escape(strings[btn_key], quote=False), page)
+
     def test_sitemap_lists_both_languages(self):
         """Verify the sitemap lists / and /es/ with their hreflang alternates."""
         with open(os.path.join(PUBLIC_DIR, "sitemap.xml"), "r", encoding="utf-8") as f:

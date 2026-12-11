@@ -75,6 +75,18 @@ class TestAssetsIntegrity(unittest.TestCase):
             self.assertTrue(os.path.exists(full_path), f"Document referenced in index.html not found: {doc}")
             self.assertGreater(os.path.getsize(full_path), 0, f"Document file is empty: {doc}")
 
+    def test_documents_follow_the_naming_convention_and_are_linked(self):
+        """Verify every PDF in public/docs is named Josue_Torres_Sibaja_<Name>.pdf, is a real PDF and is linked from the page."""
+        docs_dir = os.path.join(PUBLIC_DIR, "docs")
+        docs = sorted(f for f in os.listdir(docs_dir) if not f.startswith("."))
+        self.assertIn("Josue_Torres_Sibaja_Academic_Record.pdf", docs)
+        linked = set(re.findall(r'href="/docs/([^"]+)"', self.html))
+        for doc in docs:
+            self.assertRegex(doc, r"^Josue_Torres_Sibaja_[A-Z][A-Za-z]*(_[A-Z][A-Za-z]*)*\.pdf$", f"Badly named document: {doc}")
+            with open(os.path.join(docs_dir, doc), "rb") as f:
+                self.assertEqual(f.read(5), b"%PDF-", f"Not a PDF file: {doc}")
+            self.assertIn(doc, linked, f"Document is not linked from the page: {doc}")
+
     def test_css_stylesheet_exists(self):
         """Verify src/styles/styles.css exists and is non-empty."""
         self.assertTrue(os.path.exists(CSS_PATH), "src/styles/styles.css does not exist")

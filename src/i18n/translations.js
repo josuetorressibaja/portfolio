@@ -71,6 +71,9 @@ export const I18N = {
         edu_una_skills_title: "Communication Competencies",
         edu_una_level: "Professional Bilingual Working Proficiency",
         edu_una_cert_btn: "View Certificate",
+        edu_una_cert_title: "View the official certificate (PDF)",
+        edu_ucr_record_btn: "View Academic Record",
+        edu_ucr_record_title: "Unofficial academic record from the UCR, with every course and grade (PDF)",
 
         skills_section_tag: "04. Stack & Skills",
         skills_cat1_title: "Programming Languages",
@@ -406,6 +409,9 @@ export const I18N = {
         edu_una_skills_title: "Competencias de Comunicación",
         edu_una_level: "Competencia Bilingüe Profesional para Trabajo",
         edu_una_cert_btn: "Ver Certificado",
+        edu_una_cert_title: "Ver el certificado oficial (PDF)",
+        edu_ucr_record_btn: "Ver Expediente Académico",
+        edu_ucr_record_title: "Expediente académico no oficial de la UCR, con todos los cursos y notas (PDF)",
 
         skills_section_tag: "04. Stack & Habilidades",
         skills_cat1_title: "Lenguajes de Programación",
