@@ -298,17 +298,37 @@
     }
   }
 
+  // Click-to-play YouTube videos: the page shows a local cover image, and the YouTube player
+  // (with its scripts, trackers and console warnings) only loads once the visitor presses play.
+  function setupVideoFacades() {
+    document.querySelectorAll('.video-facade[data-youtube-id]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var iframe = document.createElement('iframe');
+        iframe.className = 'w-full h-full';
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(button.getAttribute('data-youtube-id')) + '?autoplay=1';
+        iframe.title = button.getAttribute('data-youtube-title') || '';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        button.replaceWith(iframe);
+        iframe.focus();
+      }, { once: true });
+    });
+  }
+
   function initUI() {
     setupPreloader();
     setupMobileMenu();
     setupDropdown('hero-cv-btn', 'hero-cv-dropdown', 'hero-cv-container');
     setupCopyEmail();
+    setupVideoFacades();
   }
 
   window.PortfolioUI = {
     init: initUI,
     setupDropdown: setupDropdown,
     setupPreloader: setupPreloader,
+    setupVideoFacades: setupVideoFacades,
     CHARACTER_SPRITES: CHARACTER_SPRITES
   };
 })();

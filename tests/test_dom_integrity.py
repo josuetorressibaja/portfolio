@@ -593,5 +593,21 @@ class TestDOMIntegrity(unittest.TestCase):
             self.assertIn(cls, rail)
 
 
+    def test_youtube_loads_only_after_play(self):
+        """Verify the vodcast shows a local cover and ui.js mounts the YouTube player only on click."""
+        self.assertNotIn("<iframe", self.html, "No iframe should load with the page")
+        self.assertNotIn("youtube.com/embed", self.html)
+        facade = re.search(r'<button[^>]*class="video-facade[^"]*"[^>]*>', self.html)
+        self.assertIsNotNone(facade, "Missing the click-to-play video button")
+        self.assertIn('data-youtube-id="ltSKzyDhLzY"', facade.group(0))
+        self.assertIn("aria-label=", facade.group(0))
+        self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "vodcast", "cover.jpg")))
+        with open(os.path.join(PUBLIC_DIR, "js", "modules", "ui.js"), "r", encoding="utf-8") as f:
+            ui_code = f.read()
+        self.assertIn("setupVideoFacades();", ui_code.split("function initUI()")[1])
+        self.assertIn("'https://www.youtube-nocookie.com/embed/'", ui_code)
+        self.assertIn("?autoplay=1", ui_code)
+
+
 if __name__ == "__main__":
     unittest.main()
