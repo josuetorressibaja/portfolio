@@ -2147,7 +2147,22 @@
         min-height: 3.8em;
       }
     }
-    
+
+    /* Education cards on phones (< 480px): long title words like "Conversational" are wider than the
+       column left beside the status badge, so the badge moves to its own line, under the title. */
+    @media (max-width: 479px) {
+      .edu-header-container {
+        flex-wrap: wrap;
+        row-gap: 0.75rem;
+      }
+      .edu-header-container > div:first-child {
+        flex-basis: 100%;
+      }
+      .edu-header-container > span {
+        margin-left: 3.5rem; /* the icon (2.75rem) plus its gap (0.75rem), so it lines up with the title */
+      }
+    }
+
     /* ================= PORTFOLIO PRELOADER & SKELETON SCREEN ================= */
     #portfolio-loader {
       position: fixed;

@@ -572,6 +572,14 @@ class TestDOMIntegrity(unittest.TestCase):
             self.assertIn("const wantedLang = (urlLang === 'en' || urlLang === 'es') ? urlLang : savedLang;", head_code)
             self.assertIn("window.location.replace((wantedLang === 'es' ? '/es/' : '/') + window.location.hash);", head_code)
 
+    def test_education_badge_wraps_under_the_title_on_phones(self):
+        """Verify the status badge of the education cards moves under the title below 480px, so it never touches it."""
+        with open(os.path.join(ROOT_DIR, "src", "styles", "styles.css"), "r", encoding="utf-8") as f:
+            css_code = f.read()
+        block = css_code.split("@media (max-width: 479px) {")[1].split("\n    }")[0]
+        self.assertIn(".edu-header-container {\n        flex-wrap: wrap;", block)
+        self.assertIn(".edu-header-container > div:first-child {\n        flex-basis: 100%;", block)
+
 
 if __name__ == "__main__":
     unittest.main()
