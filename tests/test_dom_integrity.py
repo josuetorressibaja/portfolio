@@ -608,6 +608,12 @@ class TestDOMIntegrity(unittest.TestCase):
         self.assertIn("'https://www.youtube-nocookie.com/embed/'", ui_code)
         self.assertIn("?autoplay=1", ui_code)
 
+    def test_audio_unlock_touch_listener_is_passive(self):
+        """Verify the audio unlock listens to touchstart passively, so it never delays scrolling."""
+        with open(os.path.join(PUBLIC_DIR, "js", "modules", "audio.js"), "r", encoding="utf-8") as f:
+            audio_code = f.read()
+        self.assertIn("document.addEventListener('touchstart', unlockAudio, { capture: true, passive: true });", audio_code)
+        self.assertNotIn("addEventListener('touchstart', unlockAudio, true)", audio_code)
 
 if __name__ == "__main__":
     unittest.main()
