@@ -615,5 +615,17 @@ class TestDOMIntegrity(unittest.TestCase):
         self.assertIn("document.addEventListener('touchstart', unlockAudio, { capture: true, passive: true });", audio_code)
         self.assertNotIn("addEventListener('touchstart', unlockAudio, true)", audio_code)
 
+    def test_pixel_buttons_use_jetbrains_mono(self):
+        """Verify every pixel button uses JetBrains Mono (not the OS's own monospace) and the hero labels stay on one line."""
+        with open(os.path.join(ROOT_DIR, "src", "styles", "styles.css"), "r", encoding="utf-8") as f:
+            css_code = f.read()
+        block = css_code.split("    .pixel-btn {")[1].split("}")[0]
+        self.assertIn("font-family: 'JetBrains Mono', ui-monospace", block)
+        hero = self.html.split('<section id="hero"')[1].split("</section>")[0]
+        hero_buttons = re.findall(r'class="w-full sm:w-auto pixel-btn [^"]*"', hero)
+        self.assertEqual(len(hero_buttons), 2)
+        for cls in hero_buttons:
+            self.assertIn("whitespace-nowrap", cls)
+
 if __name__ == "__main__":
     unittest.main()
