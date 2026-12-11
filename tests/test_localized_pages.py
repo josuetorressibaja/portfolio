@@ -185,6 +185,32 @@ class TestLocalizedPages(unittest.TestCase):
             for tooltip in strings["adv_node_tooltips"]:
                 self.assertIn(html.escape(tooltip, quote=False), page)
 
+    def test_education_cards_link_their_documents(self):
+        """Verify the degree links the academic record and the UNA card its certificate, with localized tooltips."""
+        for lang, page in self.pages.items():
+            strings = self.dicts[lang][lang]
+            for link_id, pdf, title_key, btn_key in [
+                ("ucr-record-link", "Josue_Torres_Sibaja_Academic_Record.pdf", "edu_ucr_record_title", "edu_ucr_record_btn"),
+                ("una-cert-link", "Josue_Torres_Sibaja_English_Certificate_UNA.pdf", "edu_una_cert_title", "edu_una_cert_btn"),
+            ]:
+                link = re.search(rf'<a id="{link_id}"[^>]*>', page)
+                self.assertIsNotNone(link, f"{link_id} missing on the '{lang}' page")
+                self.assertIn(f'href="/docs/{pdf}"', link.group(0))
+                self.assertIn(f'title="{html.escape(strings[title_key], quote=True)}"', link.group(0))
+                self.assertIn(html.escape(strings[btn_key], quote=False), page)
+
+    def test_typing_zoo_project_card(self):
+        """Verify Typing Zoo is listed right after the CS Interactive Workshop, with its live site and repository."""
+        for lang, page in self.pages.items():
+            projects = page.split('id="projects"')[1].split("</section>")[0]
+            workshop = projects.find("https://workshop.josuetorressibaja.com/")
+            typing = projects.find("https://typing.josuetorressibaja.com/")
+            self.assertTrue(0 <= workshop < typing, f"Typing Zoo should follow the workshop on the '{lang}' page")
+            self.assertIn("https://github.com/josuetorres27/typing-zoo", projects)
+            strings = self.dicts[lang][lang]
+            for key in ["p6_type", "p6_title", "p6_desc", "p6_b1", "p6_b4"]:
+                self.assertIn(html.escape(strings[key], quote=False), projects, f"{key} missing on the '{lang}' page")
+
     def test_sitemap_lists_both_languages(self):
         """Verify the sitemap lists / and /es/ with their hreflang alternates."""
         with open(os.path.join(PUBLIC_DIR, "sitemap.xml"), "r", encoding="utf-8") as f:

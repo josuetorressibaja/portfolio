@@ -6,7 +6,7 @@
 [![Bilingual](https://img.shields.io/badge/i18n-English%20%7C%20Espa%C3%B1ol-8b5cf6?style=flat-square)](#features)
 [![Web Audio API](https://img.shields.io/badge/Web_Audio-8--Bit_Synth-f59e0b?style=flat-square)](#features)
 [![CI Test Suite](https://img.shields.io/github/actions/workflow/status/josuetorres27/portfolio/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorres27/portfolio/actions/workflows/ci.yml)
-[![Automated Tests](https://img.shields.io/badge/Tests-354%20Passing-success?style=flat-square&logo=python&logoColor=white)](#testing)
+[![Automated Tests](https://img.shields.io/badge/Tests-380%20Passing-success?style=flat-square&logo=python&logoColor=white)](#testing)
 [![Production Pipeline](https://img.shields.io/badge/Deployed%20with-CI%2FCD%20Pipeline-22c55e?style=flat-square&logo=githubactions&logoColor=white)](https://josuetorressibaja.com/)
 
 This repository contains the source of a personal software engineering portfolio. The website presents academic background, featured software engineering projects, production experience in Information Technology infrastructure and web administration, applied AI workflows, and personal interests, in a custom retro gaming and terminal style.
@@ -77,7 +77,16 @@ Interactive web workshop for Computer Science students at the University of Cost
 - **Live App:** [https://workshop.josuetorressibaja.com/](https://workshop.josuetorressibaja.com/).
 - **Repository:** [josuetorres27/cs-interactive-workshop](https://github.com/josuetorres27/cs-interactive-workshop).
 - **Stack:** C11, C++17, POSIX Threads, OpenMP, BSD Sockets (TCP/IP), JavaScript, Firebase (Hosting, Auth, Firestore), GitHub Actions.
-- **Highlights:** Thirteen stations on sorting, algorithm races, data structures, concurrency, networking, classic interview problems, SQL, and Git; step-by-step code tracers; a 2D heat diffusion solver in serial, pthreads, and OpenMP versions with bit-for-bit identical results; a multi-threaded TCP server; a Git station that hashes objects exactly like real Git; Google sign-in with cloud-saved progress; and a CI pipeline running 1,538 automated tests before every deployment.
+- **Highlights:** Thirteen stations on sorting, algorithm races, data structures, concurrency, networking, classic interview problems, SQL, and Git; step-by-step code tracers; a 2D heat diffusion solver in serial, pthreads, and OpenMP versions with bit-for-bit identical results; a multi-threaded TCP server; a Git station that hashes objects exactly like real Git; Google sign-in with cloud-saved progress; and a CI pipeline running 1,542 automated tests before every deployment.
+
+### [Typing Zoo](https://typing.josuetorressibaja.com/)
+
+Gamified touch typing game where the player travels across a zoo map, learning the keyboard row by row, in Spanish and English.
+
+- **Live App:** [https://typing.josuetorressibaja.com/](https://typing.josuetorressibaja.com/).
+- **Repository:** [josuetorres27/typing-zoo](https://github.com/josuetorres27/typing-zoo).
+- **Stack:** React, TypeScript, Vite, Vitest, Web Audio API, Firebase Hosting, GitHub Actions.
+- **Highlights:** Nine worlds with 35 stages and a secret tenth one; guided tutorials with an on-screen keyboard and hands colored by finger for the Latin American Spanish, Spain Spanish, and US English layouts; a Smart Drill built around the four weakest keys by error rate and latency; stars, XP, ranks, achievements, and thirteen pixel-art animal companions; a built-in sprite editor; and a CI pipeline running 172 automated tests before every deployment.
 
 ### [Mi VuelTica](https://github.com/MiVuelticaApp)
 
@@ -122,12 +131,12 @@ Desktop administration platform that digitizes microscopy workflows and manages 
 
 ## Testing
 
-The repository includes an automated test suite of 354 tests, executed on Python 3.12+ against the built site and integrated into GitHub Actions CI, so that no component or translation breaks silently:
+The repository includes an automated test suite of 380 tests, executed on Python 3.12+ against the built site and integrated into GitHub Actions CI, so that no component or translation breaks silently:
 
-- **Internationalization Suite (`tests/test_i18n.py`):** 291 tests validating symmetry across all 281 translation keys between English and Spanish, strict parity, array lengths, absence of encoding mojibake, and synchronization with all `data-i18n`, `data-i18n-html`, `data-i18n-aria` and `data-i18n-title` bindings on both pages.
-- **Localized Pages (`tests/test_localized_pages.py`):** 13 tests verifying that `/` and `/es/` each declare their language, title, description, canonical address, and `hreflang` alternates, render every translated element and attribute in that language, ship only that language to the scripts, link to each other from the language switch, and appear in the sitemap.
-- **DOM and Semantic Integrity (`tests/test_dom_integrity.py`):** 33 tests verifying HTML5 compliance, OpenGraph metadata, Schema.org JSON-LD graphs, absence of duplicate element IDs, presence of all interactive target IDs, the `?lang=` URL parameter, and UI regression guards for the preloader, hero layout, buttons, and adventure mode (sprites, compositor-only motion, and intro cancellation).
-- **Assets Integrity (`tests/test_assets_integrity.py`):** 11 tests verifying that every image, sprite sheet, icon, PDF document, and modular script referenced across the codebase physically exists on disk with non-zero size.
+- **Internationalization Suite (`tests/test_i18n.py`):** 308 tests validating symmetry across all 298 translation keys between English and Spanish, strict parity, array lengths, absence of encoding mojibake, and synchronization with all `data-i18n`, `data-i18n-html`, `data-i18n-aria` and `data-i18n-title` bindings on both pages.
+- **Localized Pages (`tests/test_localized_pages.py`):** 15 tests verifying that `/` and `/es/` each declare their language, title, description, canonical address, and `hreflang` alternates, render every translated element and attribute in that language, ship only that language to the scripts, link to each other from the language switch, link the academic record and the UNA certificate, list Typing Zoo after the workshop, and appear in the sitemap.
+- **DOM and Semantic Integrity (`tests/test_dom_integrity.py`):** 38 tests verifying HTML5 compliance, OpenGraph metadata, Schema.org JSON-LD graphs, absence of duplicate element IDs, presence of all interactive target IDs, the `?lang=` URL parameter, and UI regression guards for the preloader, hero layout, buttons, education badges on phones, the click-to-play vodcast, passive touch listeners, the button font, and adventure mode (sprites, compositor-only motion, intro cancellation, and the dialogue height on phones).
+- **Assets Integrity (`tests/test_assets_integrity.py`):** 13 tests verifying that every image, sprite sheet, icon, PDF document, and modular script referenced across the codebase physically exists on disk with non-zero size, that every document is a linked PDF named `Josue_Torres_Sibaja_<Name>.pdf`, and that every gallery thumb mirrors its photo's folder and name under `thumbs/`.
 - **JavaScript Syntax and Scope Hygiene (`tests/test_js_syntax.py`):** 6 tests performing lexical scope tracking to prevent variable redeclaration collisions (e.g. duplicate `const`/`let`), delimiter balancing (`{}`, `[]`, `()`), and absence of debugger leftovers.
 
 Build the site, then run the suite locally:
@@ -172,6 +181,7 @@ portfolio/
 │       └── pages.yml                            # Builds, tests and deploys dist/ to GitHub Pages
 ├── public/                                      # Copied as is to the root of the built site
 │   ├── docs/
+│   │   ├── Josue_Torres_Sibaja_Academic_Record.pdf         # UCR Academic Record, unofficial (PDF)
 │   │   ├── Josue_Torres_Sibaja_Resume.pdf                  # English Resume (PDF)
 │   │   ├── Josue_Torres_Sibaja_CV.pdf                      # Spanish Curriculum Vitae (PDF)
 │   │   └── Josue_Torres_Sibaja_English_Certificate_UNA.pdf # UNA Conversational English Certificate (PDF)
@@ -180,7 +190,7 @@ portfolio/
 │   │   ├── portfolio-full.jpeg                  # Full-size profile photograph for the viewer
 │   │   ├── icons/                               # Custom retro pixel-art icon suite (favicon.png is the navbar copy of favicon.ico)
 │   │   ├── character-sprites/                   # Pixel companion animation sprite sheets
-│   │   ├── experience/                          # Workplace & Information Technology operations photographic evidence
+│   │   ├── experience/                          # One folder per role (lasce/, orientation-office/), mirrored in thumbs/
 │   │   ├── handicrafts/                         # Foamy clay sculpting & TCU workshop creations
 │   │   └── photography/                         # Costa Rica landscape & nature gallery
 │   ├── js/
@@ -208,7 +218,7 @@ portfolio/
 │   │   ├── AdventureMode.astro                  # Level rail, companion dialogue & sprite cache
 │   │   └── ...                                  # Preloader, pixel sprites, lightbox & footer
 │   ├── i18n/
-│   │   ├── translations.js                      # Bilingual (EN/ES) dictionaries (281 keys)
+│   │   ├── translations.js                      # Bilingual (EN/ES) dictionaries (298 keys)
 │   │   └── index.js                             # Language helpers used by the components
 │   ├── layouts/
 │   │   └── BaseLayout.astro                     # <head>, SEO tags, styles & scripts
@@ -240,4 +250,5 @@ The latest resumes and certifications are available in `public/docs/`:
 
 - [English Resume (PDF)](./public/docs/Josue_Torres_Sibaja_Resume.pdf)
 - [Curriculum Vitae in Spanish (PDF)](./public/docs/Josue_Torres_Sibaja_CV.pdf)
+- [UCR Academic Record, unofficial (PDF)](./public/docs/Josue_Torres_Sibaja_Academic_Record.pdf)
 - [UNA Conversational English Certificate (PDF)](./public/docs/Josue_Torres_Sibaja_English_Certificate_UNA.pdf)

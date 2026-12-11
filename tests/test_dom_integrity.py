@@ -572,6 +572,60 @@ class TestDOMIntegrity(unittest.TestCase):
             self.assertIn("const wantedLang = (urlLang === 'en' || urlLang === 'es') ? urlLang : savedLang;", head_code)
             self.assertIn("window.location.replace((wantedLang === 'es' ? '/es/' : '/') + window.location.hash);", head_code)
 
+    def test_education_badge_wraps_under_the_title_on_phones(self):
+        """Verify the status badge of the education cards moves under the title below 480px, so it never touches it."""
+        with open(os.path.join(ROOT_DIR, "src", "styles", "styles.css"), "r", encoding="utf-8") as f:
+            css_code = f.read()
+        block = css_code.split("@media (max-width: 479px) {")[1].split("\n    }")[0]
+        self.assertIn(".edu-header-container {\n        flex-wrap: wrap;", block)
+        self.assertIn(".edu-header-container > div:first-child {\n        flex-basis: 100%;", block)
+
+    def test_dialogue_text_area_fits_its_lines_on_phones(self):
+        """Verify the companion's text area, box and the map above it shrink with the phone width (5, 4 and 3 lines)."""
+        dialogue_text = re.search(r'<p id="dialogue-text" class="([^"]+)"', self.html).group(1).split()
+        for cls in ["h-[84px]", "min-[360px]:h-[66px]", "min-[480px]:h-[50px]", "sm:h-[58px]"]:
+            self.assertIn(cls, dialogue_text)
+        box = re.search(r'<div id="adventure-dialogue-box" class="([^"]+)"', self.html).group(1).split()
+        for cls in ["h-[174px]", "min-[360px]:h-[156px]", "min-[480px]:h-[140px]", "sm:h-[146px]"]:
+            self.assertIn(cls, box)
+        rail = re.search(r'<aside id="adventure-rail" class="([^"]+)"', self.html).group(1).split()
+        for cls in ["bottom-[186px]", "min-[360px]:bottom-[168px]", "min-[480px]:bottom-[152px]", "sm:bottom-[176px]"]:
+            self.assertIn(cls, rail)
+
+
+    def test_youtube_loads_only_after_play(self):
+        """Verify the vodcast shows a local cover and ui.js mounts the YouTube player only on click."""
+        self.assertNotIn("<iframe", self.html, "No iframe should load with the page")
+        self.assertNotIn("youtube.com/embed", self.html)
+        facade = re.search(r'<button[^>]*class="video-facade[^"]*"[^>]*>', self.html)
+        self.assertIsNotNone(facade, "Missing the click-to-play video button")
+        self.assertIn('data-youtube-id="ltSKzyDhLzY"', facade.group(0))
+        self.assertIn("aria-label=", facade.group(0))
+        self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "vodcast", "cover.jpg")))
+        with open(os.path.join(PUBLIC_DIR, "js", "modules", "ui.js"), "r", encoding="utf-8") as f:
+            ui_code = f.read()
+        self.assertIn("setupVideoFacades();", ui_code.split("function initUI()")[1])
+        self.assertIn("'https://www.youtube-nocookie.com/embed/'", ui_code)
+        self.assertIn("?autoplay=1", ui_code)
+
+    def test_audio_unlock_touch_listener_is_passive(self):
+        """Verify the audio unlock listens to touchstart passively, so it never delays scrolling."""
+        with open(os.path.join(PUBLIC_DIR, "js", "modules", "audio.js"), "r", encoding="utf-8") as f:
+            audio_code = f.read()
+        self.assertIn("document.addEventListener('touchstart', unlockAudio, { capture: true, passive: true });", audio_code)
+        self.assertNotIn("addEventListener('touchstart', unlockAudio, true)", audio_code)
+
+    def test_pixel_buttons_use_jetbrains_mono(self):
+        """Verify every pixel button uses JetBrains Mono (not the OS's own monospace) and the hero labels stay on one line."""
+        with open(os.path.join(ROOT_DIR, "src", "styles", "styles.css"), "r", encoding="utf-8") as f:
+            css_code = f.read()
+        block = css_code.split("    .pixel-btn {")[1].split("}")[0]
+        self.assertIn("font-family: 'JetBrains Mono', ui-monospace", block)
+        hero = self.html.split('<section id="hero"')[1].split("</section>")[0]
+        hero_buttons = re.findall(r'class="w-full sm:w-auto pixel-btn [^"]*"', hero)
+        self.assertEqual(len(hero_buttons), 2)
+        for cls in hero_buttons:
+            self.assertIn("whitespace-nowrap", cls)
 
 if __name__ == "__main__":
     unittest.main()

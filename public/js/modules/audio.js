@@ -38,13 +38,14 @@
       if (isPreloaderActive()) return;
       document.removeEventListener('click', unlockAudio, true);
       document.removeEventListener('keydown', unlockAudio, true);
-      document.removeEventListener('touchstart', unlockAudio, true);
+      document.removeEventListener('touchstart', unlockAudio, { capture: true, passive: true });
       getAudioContext();
     };
 
     document.addEventListener('click', unlockAudio, true);
     document.addEventListener('keydown', unlockAudio, true);
-    document.addEventListener('touchstart', unlockAudio, true);
+    // Passive: it only listens, so it never makes the browser wait before scrolling.
+    document.addEventListener('touchstart', unlockAudio, { capture: true, passive: true });
   }
 
   function playRetroSound(type) {
