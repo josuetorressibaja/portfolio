@@ -177,69 +177,69 @@ The site is fully static: Astro builds it into `dist/`, and every push to `main`
 portfolio/
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml                               # Builds the site and runs the test suite
-│       └── pages.yml                            # Builds, tests and deploys dist/ to GitHub Pages
-├── public/                                      # Copied as is to the root of the built site
+│       ├── ci.yml                                          # Builds the site and runs the test suite
+│       └── pages.yml                                       # Builds, tests and deploys dist/ to GitHub Pages
+├── public/                                                 # Copied as is to the root of the built site
 │   ├── docs/
 │   │   ├── Josue_Torres_Sibaja_Academic_Record.pdf         # UCR Academic Record, unofficial (PDF)
 │   │   ├── Josue_Torres_Sibaja_Resume.pdf                  # English Resume (PDF)
 │   │   ├── Josue_Torres_Sibaja_CV.pdf                      # Spanish Curriculum Vitae (PDF)
 │   │   └── Josue_Torres_Sibaja_English_Certificate_UNA.pdf # UNA Conversational English Certificate (PDF)
 │   ├── img/
-│   │   ├── portfolio.jpeg                       # Professional profile photograph (card copy)
-│   │   ├── portfolio-full.jpeg                  # Full-size profile photograph for the viewer
-│   │   ├── icons/                               # Custom retro pixel-art icon suite (favicon.png is the navbar copy of favicon.ico)
-│   │   ├── character-sprites/                   # Pixel companion animation sprite sheets
-│   │   ├── experience/                          # One folder per role (lasce/, orientation-office/), mirrored in thumbs/
-│   │   ├── handicrafts/                         # Foamy clay sculpting & TCU workshop creations
-│   │   └── photography/                         # Costa Rica landscape & nature gallery
+│   │   ├── portfolio.jpeg                                  # Professional profile photograph (card copy)
+│   │   ├── portfolio-full.jpeg                             # Full-size profile photograph for the viewer
+│   │   ├── icons/                                          # Custom retro pixel-art icon suite (favicon.png is the navbar copy of favicon.ico)
+│   │   ├── character-sprites/                              # Pixel companion animation sprite sheets
+│   │   ├── experience/                                     # One folder per role (lasce/, orientation-office/), mirrored in thumbs/
+│   │   ├── handicrafts/                                    # Foamy clay sculpting & TCU workshop creations
+│   │   └── photography/                                    # Costa Rica landscape & nature gallery
 │   ├── js/
 │   │   ├── modules/
-│   │   │   ├── audio.js                         # Native Web Audio API 8-bit retro sound synthesizer
-│   │   │   ├── theme.js                         # Dark/Light mode engine & icon synchronization
-│   │   │   ├── ui.js                            # Dropdowns, mobile menu, clipboard & preloader
-│   │   │   ├── i18n.js                          # Language switch between pages & hero typewriter
-│   │   │   ├── lightbox.js                      # Touch carousel & full-screen photo viewer
-│   │   │   └── adventure.js                     # 8-bit companion, rail map & scrollytelling
-│   │   └── main.js                              # Application orchestrator (window.Portfolio)
-│   ├── CNAME                                    # Custom domain for GitHub Pages
-│   ├── apple-touch-icon.png                     # 180x180 home-screen icon
-│   ├── favicon.ico                              # Site favicon (16, 32, 48 and 96 px)
-│   ├── favicon.svg                              # Vector favicon, rebuilt from the pixel-art grid
-│   ├── robots.txt                               # Crawler rules and sitemap location
-│   ├── site.webmanifest                         # Web app manifest (name and icons)
-│   └── sitemap.xml                              # Sitemap with the English and Spanish pages
+│   │   │   ├── audio.js                                    # Native Web Audio API 8-bit retro sound synthesizer
+│   │   │   ├── theme.js                                    # Dark/Light mode engine & icon synchronization
+│   │   │   ├── ui.js                                       # Dropdowns, mobile menu, clipboard & preloader
+│   │   │   ├── i18n.js                                     # Language switch between pages & hero typewriter
+│   │   │   ├── lightbox.js                                 # Touch carousel & full-screen photo viewer
+│   │   │   └── adventure.js                                # 8-bit companion, rail map & scrollytelling
+│   │   └── main.js                                         # Application orchestrator (window.Portfolio)
+│   ├── CNAME                                               # Custom domain for GitHub Pages
+│   ├── apple-touch-icon.png                                # 180x180 home-screen icon
+│   ├── favicon.ico                                         # Site favicon (16, 32, 48 and 96 px)
+│   ├── favicon.svg                                         # Vector favicon, rebuilt from the pixel-art grid
+│   ├── robots.txt                                          # Crawler rules and sitemap location
+│   ├── site.webmanifest                                    # Web app manifest (name and icons)
+│   └── sitemap.xml                                         # Sitemap with the English and Spanish pages
 ├── src/
 │   ├── components/
-│   │   ├── sections/                            # Hero, About, Experience, Education, Skills, Projects, AI, Mindset, Interests, Contact
-│   │   ├── Portfolio.astro                      # The whole page, composed from the sections
-│   │   ├── Navbar.astro                         # Navigation, theme toggle & language switch
-│   │   ├── LanguageSwitch.astro                 # EN/ES links between / and /es/
-│   │   ├── AdventureMode.astro                  # Level rail, companion dialogue & sprite cache
-│   │   └── ...                                  # Preloader, pixel sprites, lightbox & footer
+│   │   ├── sections/                                       # Hero, About, Experience, Education, Skills, Projects, AI, Mindset, Interests, Contact
+│   │   ├── Portfolio.astro                                 # The whole page, composed from the sections
+│   │   ├── Navbar.astro                                    # Navigation, theme toggle & language switch
+│   │   ├── LanguageSwitch.astro                            # EN/ES links between / and /es/
+│   │   ├── AdventureMode.astro                             # Level rail, companion dialogue & sprite cache
+│   │   └── ...                                             # Preloader, pixel sprites, lightbox & footer
 │   ├── i18n/
-│   │   ├── translations.js                      # Bilingual (EN/ES) dictionaries (298 keys)
-│   │   └── index.js                             # Language helpers used by the components
+│   │   ├── translations.js                                 # Bilingual (EN/ES) dictionaries (298 keys)
+│   │   └── index.js                                        # Language helpers used by the components
 │   ├── layouts/
-│   │   └── BaseLayout.astro                     # <head>, SEO tags, styles & scripts
+│   │   └── BaseLayout.astro                                # <head>, SEO tags, styles & scripts
 │   ├── pages/
-│   │   ├── index.astro                          # English page (/)
-│   │   └── es/index.astro                       # Spanish page (/es/)
+│   │   ├── index.astro                                     # English page (/)
+│   │   └── es/index.astro                                  # Spanish page (/es/)
 │   └── styles/
-│       ├── styles.css                           # Custom retro, CRT scanlines & pixel styling
-│       └── tailwind.css                         # Tailwind CSS entry point
+│       ├── styles.css                                      # Custom retro, CRT scanlines & pixel styling
+│       └── tailwind.css                                    # Tailwind CSS entry point
 ├── tests/
-│   ├── test_i18n.py                             # Symmetry, encoding, non-emptiness & DOM checks
-│   ├── test_localized_pages.py                  # Per-language pages, SEO tags & rendered strings
-│   ├── test_dom_integrity.py                    # DOCTYPE, OpenGraph, JSON-LD, IDs & A11y
-│   ├── test_assets_integrity.py                 # Images, sprites, icons, documents & scripts
-│   ├── test_js_syntax.py                        # Balanced tokens, lexical scopes & syntax
-│   └── run_tests.py                             # Master CLI runner with formatted report
-├── astro.config.mjs                             # Site address, i18n routes & build options
-├── tailwind.config.mjs                          # Tailwind theme (fonts, brand & accent colors)
-├── postcss.config.mjs                           # Runs Tailwind CSS and Autoprefixer
-├── package.json                                 # Scripts and dependencies
-└── README.md                                    # Repository documentation & presentation
+│   ├── test_i18n.py                                        # Symmetry, encoding, non-emptiness & DOM checks
+│   ├── test_localized_pages.py                             # Per-language pages, SEO tags & rendered strings
+│   ├── test_dom_integrity.py                               # DOCTYPE, OpenGraph, JSON-LD, IDs & A11y
+│   ├── test_assets_integrity.py                            # Images, sprites, icons, documents & scripts
+│   ├── test_js_syntax.py                                   # Balanced tokens, lexical scopes & syntax
+│   └── run_tests.py                                        # Master CLI runner with formatted report
+├── astro.config.mjs                                        # Site address, i18n routes & build options
+├── tailwind.config.mjs                                     # Tailwind theme (fonts, brand & accent colors)
+├── postcss.config.mjs                                      # Runs Tailwind CSS and Autoprefixer
+├── package.json                                            # Scripts and dependencies
+└── README.md                                               # Repository documentation & presentation
 ```
 
 ---
