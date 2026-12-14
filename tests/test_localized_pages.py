@@ -206,7 +206,7 @@ class TestLocalizedPages(unittest.TestCase):
             workshop = projects.find("https://workshop.josuetorressibaja.com/")
             typing = projects.find("https://typing.josuetorressibaja.com/")
             self.assertTrue(0 <= workshop < typing, f"Typing Zoo should follow the workshop on the '{lang}' page")
-            self.assertIn("https://github.com/josuetorres27/typing-zoo", projects)
+            self.assertIn("https://github.com/josuetorressibaja/typing-zoo", projects)
             strings = self.dicts[lang][lang]
             for key in ["p6_type", "p6_title", "p6_desc", "p6_b1", "p6_b4"]:
                 self.assertIn(html.escape(strings[key], quote=False), projects, f"{key} missing on the '{lang}' page")

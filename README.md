@@ -5,7 +5,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38bdf8?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Bilingual](https://img.shields.io/badge/i18n-English%20%7C%20Espa%C3%B1ol-8b5cf6?style=flat-square)](#features)
 [![Web Audio API](https://img.shields.io/badge/Web_Audio-8--Bit_Synth-f59e0b?style=flat-square)](#features)
-[![CI Test Suite](https://img.shields.io/github/actions/workflow/status/josuetorres27/portfolio/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorres27/portfolio/actions/workflows/ci.yml)
+[![CI Test Suite](https://img.shields.io/github/actions/workflow/status/josuetorressibaja/portfolio/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorressibaja/portfolio/actions/workflows/ci.yml)
 [![Automated Tests](https://img.shields.io/badge/Tests-380%20Passing-success?style=flat-square&logo=python&logoColor=white)](#testing)
 [![Production Pipeline](https://img.shields.io/badge/Deployed%20with-CI%2FCD%20Pipeline-22c55e?style=flat-square&logo=githubactions&logoColor=white)](https://josuetorressibaja.com/)
 
@@ -75,7 +75,7 @@ Professional practicum on the production web platform of the laboratory: a bilin
 Interactive web workshop for Computer Science students at the University of Costa Rica, built on visual simulations backed by real C and C++ engines.
 
 - **Live App:** [https://workshop.josuetorressibaja.com/](https://workshop.josuetorressibaja.com/).
-- **Repository:** [josuetorres27/cs-interactive-workshop](https://github.com/josuetorres27/cs-interactive-workshop).
+- **Repository:** [josuetorressibaja/cs-interactive-workshop](https://github.com/josuetorressibaja/cs-interactive-workshop).
 - **Stack:** C11, C++17, POSIX Threads, OpenMP, BSD Sockets (TCP/IP), JavaScript, Firebase (Hosting, Auth, Firestore), GitHub Actions.
 - **Highlights:** Thirteen stations on sorting, algorithm races, data structures, concurrency, networking, classic interview problems, SQL, and Git; step-by-step code tracers; a 2D heat diffusion solver in serial, pthreads, and OpenMP versions with bit-for-bit identical results; a multi-threaded TCP server; a Git station that hashes objects exactly like real Git; Google sign-in with cloud-saved progress; and a CI pipeline running 1,542 automated tests before every deployment.
 
@@ -84,7 +84,7 @@ Interactive web workshop for Computer Science students at the University of Cost
 Gamified touch typing game where the player travels across a zoo map, learning the keyboard row by row, in Spanish and English.
 
 - **Live App:** [https://typing.josuetorressibaja.com/](https://typing.josuetorressibaja.com/).
-- **Repository:** [josuetorres27/typing-zoo](https://github.com/josuetorres27/typing-zoo).
+- **Repository:** [josuetorressibaja/typing-zoo](https://github.com/josuetorressibaja/typing-zoo).
 - **Stack:** React, TypeScript, Vite, Vitest, Web Audio API, Firebase Hosting, GitHub Actions.
 - **Highlights:** Nine worlds with 35 stages and a secret tenth one; guided tutorials with an on-screen keyboard and hands colored by finger for the Latin American Spanish, Spain Spanish, and US English layouts; a Smart Drill built around the four weakest keys by error rate and latency; stars, XP, ranks, achievements, and thirteen pixel-art animal companions; a built-in sprite editor; and a CI pipeline running 172 automated tests before every deployment.
 
@@ -98,11 +98,11 @@ Mobile app (iOS, Android, and web) for discovering free and low-cost places and 
 - **Role:** Full-stack integrator: connected the app to the full REST API (reputation, community moderation, reviews, reports, blocking, and photos), implemented privacy consent under Costa Rica's Law 8968, designed fail-open AI pre-moderation (OpenAI moderation plus a local spam check), fixed a rate-limit bypass and a default JWT secret in production, built push notifications end to end and an itinerary builder, and set up CI and EAS release builds, reviewing and merging 26 pull requests.
 - **Team:** Rolando Villavicencio (the API's base), Aaron Santana, Gabriel Serrano, and contributors; built with AI-assisted development (Claude Code) under my own review.
 
-### [PAdES-LTA Renewer](https://github.com/josuetorres27/pades-lta-renewer)
+### [PAdES-LTA Renewer](https://github.com/josuetorressibaja/pades-lta-renewer)
 
 Open-source research project: an engine and web service that renews timestamps on digitally signed PDF documents for long-term preservation (PAdES-B-LTA / ETSI EN 319 142), in line with Costa Rica's Law 8454.
 
-- **Repository:** [josuetorres27/pades-lta-renewer](https://github.com/josuetorres27/pades-lta-renewer).
+- **Repository:** [josuetorressibaja/pades-lta-renewer](https://github.com/josuetorressibaja/pades-lta-renewer).
 - **Stack:** Python, Flask, cryptography, asn1crypto, pypdf, RFC 3161, X.509, OCSP, CRL, pytest.
 - **Highlights:** RFC 3161 client for the SINPE Time Stamping Authority (BCCR), X.509 chain reconstruction up to the national root CA with OCSP/CRL revocation checks, and incremental PDF updates that add `/DSS` evidence and `/DocTimeStamp` seals without invalidating existing signatures.
 - **Co-Author:** Gabriel Serrano Rojas.
