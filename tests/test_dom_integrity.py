@@ -602,7 +602,7 @@ class TestDOMIntegrity(unittest.TestCase):
         self.assertIsNotNone(facade, "Missing the click-to-play video button")
         self.assertIn('data-youtube-id="ltSKzyDhLzY"', facade.group(0))
         self.assertIn("aria-label=", facade.group(0))
-        self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "vodcast", "cover.jpg")))
+        self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "projects", "vodcast", "cover.jpg")))
         with open(os.path.join(PUBLIC_DIR, "js", "modules", "ui.js"), "r", encoding="utf-8") as f:
             ui_code = f.read()
         self.assertIn("setupVideoFacades();", ui_code.split("function initUI()")[1])
