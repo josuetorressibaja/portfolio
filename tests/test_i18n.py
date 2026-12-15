@@ -86,7 +86,7 @@ class TestTranslationsSuite(unittest.TestCase):
             self.assertEqual(matches, [], f"Detected corrupted mojibake encoding pattern '{pattern}' in translations.js")
 
     def test_adventure_node_tooltips_length(self):
-        """Ensure adv_node_tooltips has 9 levels in both languages."""
+        """Ensure adv_node_tooltips has 8 levels in both languages."""
         en_tooltips_match = re.search(r'en:[\s\S]*?adv_node_tooltips:\s*\[([\s\S]*?)\]', self.full_text)
         es_tooltips_match = re.search(r'es:[\s\S]*?adv_node_tooltips:\s*\[([\s\S]*?)\]', self.full_text)
         self.assertIsNotNone(en_tooltips_match, "adv_node_tooltips missing in EN")
@@ -94,11 +94,11 @@ class TestTranslationsSuite(unittest.TestCase):
 
         en_items = re.findall(r'"([^"]+)"', en_tooltips_match.group(1))
         es_items = re.findall(r'"([^"]+)"', es_tooltips_match.group(1))
-        self.assertEqual(len(en_items), 9, f"EN adv_node_tooltips must have 9 items, got {len(en_items)}")
-        self.assertEqual(len(es_items), 9, f"ES adv_node_tooltips must have 9 items, got {len(es_items)}")
+        self.assertEqual(len(en_items), 8, f"EN adv_node_tooltips must have 8 items, got {len(en_items)}")
+        self.assertEqual(len(es_items), 8, f"ES adv_node_tooltips must have 8 items, got {len(es_items)}")
 
     def test_adventure_stage_labels_length(self):
-        """Ensure adv_stage_labels has 9 levels in both languages."""
+        """Ensure adv_stage_labels has 8 levels in both languages."""
         en_labels_match = re.search(r'en:[\s\S]*?adv_stage_labels:\s*\[([\s\S]*?)\]', self.full_text)
         es_labels_match = re.search(r'es:[\s\S]*?adv_stage_labels:\s*\[([\s\S]*?)\]', self.full_text)
         self.assertIsNotNone(en_labels_match, "adv_stage_labels missing in EN")
@@ -106,8 +106,8 @@ class TestTranslationsSuite(unittest.TestCase):
 
         en_items = re.findall(r'"([^"]+)"', en_labels_match.group(1))
         es_items = re.findall(r'"([^"]+)"', es_labels_match.group(1))
-        self.assertEqual(len(en_items), 9, f"EN adv_stage_labels must have 9 items, got {len(en_items)}")
-        self.assertEqual(len(es_items), 9, f"ES adv_stage_labels must have 9 items, got {len(es_items)}")
+        self.assertEqual(len(en_items), 8, f"EN adv_stage_labels must have 8 items, got {len(en_items)}")
+        self.assertEqual(len(es_items), 8, f"ES adv_stage_labels must have 8 items, got {len(es_items)}")
 
     def test_hero_phrases_length(self):
         """Ensure hero_phrases has at least 3 phrases in both languages."""

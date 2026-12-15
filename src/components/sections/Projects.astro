@@ -1,7 +1,16 @@
 ---
-import { useTranslations } from '../../i18n/index.js';
+import { getLanguage, useTranslations } from '../../i18n/index.js';
 
-const t = useTranslations(Astro.currentLocale);
+const lang = getLanguage(Astro.currentLocale);
+const t = useTranslations(lang);
+// Screenshots of the three main projects, in the page's language when the app has one.
+// They load lazily (the preloader skips them), and the viewer opens the full-size copy.
+const shots = {
+  p3: { dir: 'cs-interactive-workshop', suffix: `-${lang}`, accent: 'hover:border-emerald-500/50' },
+  p6: { dir: 'typing-zoo', suffix: `-${lang}`, accent: 'hover:border-rose-500/50' },
+  p5: { dir: 'mi-vueltica', suffix: '', accent: 'hover:border-amber-500/50' },
+};
+const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
 ---
 <!-- ================= FEATURED PROJECTS ================= -->
 <section id="projects" class="py-12 md:py-16 border-t border-slate-800/70">
@@ -51,35 +60,53 @@ const t = useTranslations(Astro.currentLocale);
           </div>
         </div>
 
-        <h4 data-i18n="p3_title" class="text-xl sm:text-2xl font-bold text-white mb-4">{t.p3_title}</h4>
+        <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-x-8">
+          <h4 data-i18n="p3_title" class="lg:col-start-1 text-xl sm:text-2xl font-bold text-white mb-4">{t.p3_title}</h4>
 
-        <p data-i18n="p3_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">{t.p3_desc}</p>
-        <ul class="space-y-2 mb-5 text-sm text-slate-300 leading-relaxed">
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-emerald-400" aria-hidden="true"></span>
-            <span data-i18n="p3_b1">{t.p3_b1}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-emerald-400" aria-hidden="true"></span>
-            <span data-i18n="p3_b2">{t.p3_b2}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-emerald-400" aria-hidden="true"></span>
-            <span data-i18n="p3_b3">{t.p3_b3}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-emerald-400" aria-hidden="true"></span>
-            <span data-i18n="p3_b4">{t.p3_b4}</span>
-          </li>
-        </ul>
+          <!-- Screenshots: stacked beside the text on wide screens (as wide as the two buttons), side by side under the title on phones -->
+          <div class="lg:col-start-2 lg:row-start-1 lg:row-span-4 self-start grid grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4 mb-5 lg:mb-0">
+            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p3.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+              <img src={`/img/projects/thumbs/${shot('p3', 1)}`} data-full-src={`/img/projects/${shot('p3', 1)}`} loading="lazy" decoding="async" alt={t.p3_img1_caption} class="w-full h-full object-cover object-top transition-all duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
+                <span data-i18n="p3_img1_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p3_img1_caption}</span>
+              </div>
+            </div>
+            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p3.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+              <img src={`/img/projects/thumbs/${shot('p3', 2)}`} data-full-src={`/img/projects/${shot('p3', 2)}`} loading="lazy" decoding="async" alt={t.p3_img2_caption} class="w-full h-full object-cover object-top transition-all duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
+                <span data-i18n="p3_img2_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p3_img2_caption}</span>
+              </div>
+            </div>
+          </div>
 
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 sm:gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px] sm:text-xs">
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">C / C++17</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">POSIX Threads / OpenMP</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Sockets TCP/IP</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">JavaScript</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Firebase</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">GitHub Actions</span>
+          <p data-i18n="p3_desc" class="lg:col-start-1 text-slate-300 text-sm sm:text-base leading-relaxed mb-4">{t.p3_desc}</p>
+          <ul class="lg:col-start-1 space-y-2 mb-5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-emerald-400" aria-hidden="true"></span>
+              <span data-i18n="p3_b1">{t.p3_b1}</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-emerald-400" aria-hidden="true"></span>
+              <span data-i18n="p3_b2">{t.p3_b2}</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-emerald-400" aria-hidden="true"></span>
+              <span data-i18n="p3_b3">{t.p3_b3}</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-emerald-400" aria-hidden="true"></span>
+              <span data-i18n="p3_b4">{t.p3_b4}</span>
+            </li>
+          </ul>
+
+          <div class="lg:col-start-1 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 sm:gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px] sm:text-xs">
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">C / C++17</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">POSIX Threads / OpenMP</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Sockets TCP/IP</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">JavaScript</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Firebase</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">GitHub Actions</span>
+          </div>
         </div>
 
           </div>
@@ -119,35 +146,53 @@ const t = useTranslations(Astro.currentLocale);
           </div>
         </div>
 
-        <h4 data-i18n="p6_title" class="text-xl sm:text-2xl font-bold text-white mb-4">{t.p6_title}</h4>
+        <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-x-8">
+          <h4 data-i18n="p6_title" class="lg:col-start-1 text-xl sm:text-2xl font-bold text-white mb-4">{t.p6_title}</h4>
 
-        <p data-i18n="p6_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">{t.p6_desc}</p>
-        <ul class="space-y-2 mb-5 text-sm text-slate-300 leading-relaxed">
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-rose-400" aria-hidden="true"></span>
-            <span data-i18n="p6_b1">{t.p6_b1}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-rose-400" aria-hidden="true"></span>
-            <span data-i18n="p6_b2">{t.p6_b2}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-rose-400" aria-hidden="true"></span>
-            <span data-i18n="p6_b3">{t.p6_b3}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-rose-400" aria-hidden="true"></span>
-            <span data-i18n="p6_b4">{t.p6_b4}</span>
-          </li>
-        </ul>
+          <!-- Screenshots: stacked beside the text on wide screens (as wide as the two buttons), side by side under the title on phones -->
+          <div class="lg:col-start-2 lg:row-start-1 lg:row-span-4 self-start grid grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4 mb-5 lg:mb-0">
+            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p6.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+              <img src={`/img/projects/thumbs/${shot('p6', 1)}`} data-full-src={`/img/projects/${shot('p6', 1)}`} loading="lazy" decoding="async" alt={t.p6_img1_caption} class="w-full h-full object-cover object-top transition-all duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
+                <span data-i18n="p6_img1_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p6_img1_caption}</span>
+              </div>
+            </div>
+            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p6.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+              <img src={`/img/projects/thumbs/${shot('p6', 2)}`} data-full-src={`/img/projects/${shot('p6', 2)}`} loading="lazy" decoding="async" alt={t.p6_img2_caption} class="w-full h-full object-cover object-top transition-all duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
+                <span data-i18n="p6_img2_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p6_img2_caption}</span>
+              </div>
+            </div>
+          </div>
 
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 sm:gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px] sm:text-xs">
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">React</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">TypeScript</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Vite</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Vitest</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Web Audio API</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Firebase</span>
+          <p data-i18n="p6_desc" class="lg:col-start-1 text-slate-300 text-sm sm:text-base leading-relaxed mb-4">{t.p6_desc}</p>
+          <ul class="lg:col-start-1 space-y-2 mb-5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-rose-400" aria-hidden="true"></span>
+              <span data-i18n="p6_b1">{t.p6_b1}</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-rose-400" aria-hidden="true"></span>
+              <span data-i18n="p6_b2">{t.p6_b2}</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-rose-400" aria-hidden="true"></span>
+              <span data-i18n="p6_b3">{t.p6_b3}</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-rose-400" aria-hidden="true"></span>
+              <span data-i18n="p6_b4">{t.p6_b4}</span>
+            </li>
+          </ul>
+
+          <div class="lg:col-start-1 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 sm:gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px] sm:text-xs">
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">React</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">TypeScript</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Vite</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Vitest</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Web Audio API</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Firebase</span>
+          </div>
         </div>
 
           </div>
@@ -187,252 +232,198 @@ const t = useTranslations(Astro.currentLocale);
           </div>
         </div>
 
-        <h4 data-i18n="p5_title" class="text-xl sm:text-2xl font-bold text-white mb-4">{t.p5_title}</h4>
+        <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-x-8">
+          <h4 data-i18n="p5_title" class="lg:col-start-1 text-xl sm:text-2xl font-bold text-white mb-4">{t.p5_title}</h4>
 
-        <p data-i18n="p5_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">{t.p5_desc}</p>
-        <ul class="space-y-2 mb-5 text-sm text-slate-300 leading-relaxed">
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-amber-400" aria-hidden="true"></span>
-            <span data-i18n="p5_b1">{t.p5_b1}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-amber-400" aria-hidden="true"></span>
-            <span data-i18n="p5_b2">{t.p5_b2}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-amber-400" aria-hidden="true"></span>
-            <span data-i18n="p5_b3">{t.p5_b3}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-amber-400" aria-hidden="true"></span>
-            <span data-i18n="p5_b4">{t.p5_b4}</span>
-          </li>
-        </ul>
-
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 sm:gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px] sm:text-xs">
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">React Native / Expo</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">TypeScript</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Express / Prisma</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">MySQL / MariaDB</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">OpenAI Moderation</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Jest / Playwright</span>
-        </div>
-
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 4: PAdES-LTA Renewer -->
-      <article class="card-hover pixel-frame-outer pixel-corners-card">
-        <div class="pixel-frame-inner pixel-corners-card">
-          <div class="terminal-header">
-            <div class="flex items-center min-w-0">
-              <span class="text-purple-400 font-mono text-xs font-bold mr-1.5 select-none">&gt;</span>
-              <span class="font-mono text-slate-400 text-[11px] truncate">~/projects/pades_lta_renewer.py</span>
-            </div>
-            <span class="font-pixel text-[8px] text-purple-400 shrink-0 ml-2">[PKI / CRYPTO]</span>
-          </div>
-          <div class="p-6 sm:p-8">
-
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-              <div class="inline-flex items-center gap-2 px-3 py-1.5 pixel-corners-btn bg-slate-900 border border-purple-500/40 text-purple-400 text-xs font-semibold font-mono">
-                <span class="w-2 h-2 rounded-none bg-purple-400 animate-pulse shrink-0"></span>
-                <span data-i18n="p4_type">{t.p4_type}</span>
+          <!-- Screenshots: stacked beside the text on wide screens (as wide as the two buttons), side by side under the title on phones -->
+          <div class="lg:col-start-2 lg:row-start-1 lg:row-span-4 self-start grid grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4 mb-5 lg:mb-0">
+            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p5.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+              <img src={`/img/projects/thumbs/${shot('p5', 1)}`} data-full-src={`/img/projects/${shot('p5', 1)}`} loading="lazy" decoding="async" alt={t.p5_img1_caption} class="w-full h-full object-cover object-top transition-all duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
+                <span data-i18n="p5_img1_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p5_img1_caption}</span>
               </div>
-              <span data-i18n="p4_date" class="hidden sm:inline text-xs font-mono text-slate-400">{t.p4_date}</span>
             </div>
-            <div class="flex items-center gap-2.5 sm:gap-3 mb-3 sm:hidden">
-              <a href="https://github.com/josuetorressibaja/pades-lta-renewer" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn px-3 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 inline-flex items-center gap-1.5" aria-label={t.aria_gh_pades} data-i18n-aria="aria_gh_pades">
-                <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
-                <span>GitHub</span>
-                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-              </a>
-              <span data-i18n="p4_date" class="text-xs font-mono text-slate-400">{t.p4_date}</span>
-            </div>
-            <h4 data-i18n="p4_title" class="text-xl sm:text-2xl font-bold text-white">{t.p4_title}</h4>
-          </div>
-          <a href="https://github.com/josuetorressibaja/pades-lta-renewer" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex pixel-btn pixel-btn-secondary pixel-corners-btn px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 items-center gap-2 self-start" aria-label={t.aria_gh_pades} data-i18n-aria="aria_gh_pades">
-            <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
-            <span>GitHub</span>
-            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-          </a>
-        </div>
-
-        <p data-i18n="p4_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">{t.p4_desc}</p>
-        <ul class="space-y-2 mb-5 text-sm text-slate-300 leading-relaxed">
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-purple-400" aria-hidden="true"></span>
-            <span data-i18n="p4_b1">{t.p4_b1}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-purple-400" aria-hidden="true"></span>
-            <span data-i18n="p4_b2">{t.p4_b2}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-purple-400" aria-hidden="true"></span>
-            <span data-i18n="p4_b3">{t.p4_b3}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-purple-400" aria-hidden="true"></span>
-            <span data-i18n="p4_b4">{t.p4_b4}</span>
-          </li>
-        </ul>
-
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 sm:gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px] sm:text-xs">
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Python</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Flask</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">RFC 3161 / ASN.1</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">X.509 / OCSP / CRL</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">pypdf</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">pytest</span>
-        </div>
-
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 5: Virtual Microscope -->
-      <article class="card-hover pixel-frame-outer pixel-corners-card">
-        <div class="pixel-frame-inner pixel-corners-card">
-          <div class="terminal-header">
-            <div class="flex items-center min-w-0">
-              <span class="text-indigo-400 font-mono text-xs font-bold mr-1.5 select-none">&gt;</span>
-              <span class="font-mono text-slate-400 text-[11px] truncate">~/projects/virtual_microscope.cs</span>
-            </div>
-            <span class="font-pixel text-[8px] text-indigo-400 shrink-0 ml-2">[C# / .NET]</span>
-          </div>
-          <div class="p-6 sm:p-8">
-
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-              <div class="inline-flex items-center gap-2 px-3 py-1.5 pixel-corners-btn bg-slate-900 border border-indigo-500/40 text-indigo-400 text-xs font-semibold font-mono">
-                <span class="w-2 h-2 rounded-none bg-indigo-400 animate-pulse shrink-0"></span>
-                <span data-i18n="p1_type">{t.p1_type}</span>
+            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p5.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+              <img src={`/img/projects/thumbs/${shot('p5', 2)}`} data-full-src={`/img/projects/${shot('p5', 2)}`} loading="lazy" decoding="async" alt={t.p5_img2_caption} class="w-full h-full object-cover object-top transition-all duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
+                <span data-i18n="p5_img2_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p5_img2_caption}</span>
               </div>
-              <span data-i18n="p1_date" class="hidden sm:inline text-xs font-mono text-slate-400">{t.p1_date}</span>
             </div>
-            <div class="flex items-center gap-2.5 sm:gap-3 mb-3 sm:hidden">
-              <a href="https://github.com/RolandoVillavicencio013/biological-microscope-administration-panel" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn px-3 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 inline-flex items-center gap-1.5" aria-label={t.aria_gh_microscope} data-i18n-aria="aria_gh_microscope">
-                <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
-                <span>GitHub</span>
-                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-              </a>
-              <span data-i18n="p1_date" class="text-xs font-mono text-slate-400">{t.p1_date}</span>
-            </div>
-            <h4 data-i18n="p1_title" class="text-xl sm:text-2xl font-bold text-white">{t.p1_title}</h4>
           </div>
-          <a href="https://github.com/RolandoVillavicencio013/biological-microscope-administration-panel" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex pixel-btn pixel-btn-secondary pixel-corners-btn px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 items-center gap-2 self-start" aria-label={t.aria_gh_microscope} data-i18n-aria="aria_gh_microscope">
-            <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
-            <span>GitHub</span>
-            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-          </a>
+
+          <p data-i18n="p5_desc" class="lg:col-start-1 text-slate-300 text-sm sm:text-base leading-relaxed mb-4">{t.p5_desc}</p>
+          <ul class="lg:col-start-1 space-y-2 mb-5 text-sm text-slate-300 leading-relaxed">
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-amber-400" aria-hidden="true"></span>
+              <span data-i18n="p5_b1">{t.p5_b1}</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-amber-400" aria-hidden="true"></span>
+              <span data-i18n="p5_b2">{t.p5_b2}</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-amber-400" aria-hidden="true"></span>
+              <span data-i18n="p5_b3">{t.p5_b3}</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-amber-400" aria-hidden="true"></span>
+              <span data-i18n="p5_b4">{t.p5_b4}</span>
+            </li>
+          </ul>
+
+          <div class="lg:col-start-1 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 sm:gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px] sm:text-xs">
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">React Native / Expo</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">TypeScript</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Express / Prisma</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">MySQL / MariaDB</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">OpenAI Moderation</span>
+            <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Jest / Playwright</span>
+          </div>
         </div>
 
-        <p data-i18n="p1_desc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">{t.p1_desc}</p>
-        <ul class="space-y-2 mb-5 text-sm text-slate-300 leading-relaxed">
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-indigo-400" aria-hidden="true"></span>
-            <span data-i18n="p1_b1">{t.p1_b1}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-indigo-400" aria-hidden="true"></span>
-            <span data-i18n="p1_b2">{t.p1_b2}</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <span class="mt-2 w-1.5 h-1.5 shrink-0 bg-indigo-400" aria-hidden="true"></span>
-            <span data-i18n="p1_b3">{t.p1_b3}</span>
-          </li>
-        </ul>
-
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 sm:gap-2 pt-3 border-t border-slate-800/80 font-mono text-[11px] sm:text-xs">
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">C#</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">ASP.NET Core</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">PostgreSQL</span>
-          <span class="px-2 py-1 sm:px-2.5 sm:py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight sm:whitespace-nowrap">Desktop Architecture</span>
-        </div>
-      
           </div>
         </div>
       </article>
 
-      <!-- Project 6: Ethical Vodcast -->
-      <article class="card-hover pixel-frame-outer pixel-corners-card">
-        <div class="pixel-frame-inner pixel-corners-card">
-          <div class="terminal-header">
-            <div class="flex items-center min-w-0">
-              <span class="text-cyan-400 font-mono text-xs font-bold mr-1.5 select-none">&gt;</span>
-              <span class="font-mono text-slate-400 text-[11px] truncate">~/projects/ethical_vodcast.mp4</span>
-            </div>
-            <span class="font-pixel text-[8px] text-cyan-400 shrink-0 ml-2">[MEDIA QUEST]</span>
-          </div>
-          <div class="p-6 sm:p-8">
+      <!-- More projects: compact cards, three across on wide screens -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-              <div class="inline-flex items-center gap-2 px-3 py-1.5 pixel-corners-btn bg-slate-900 border border-cyan-500/40 text-cyan-400 text-xs font-semibold font-mono">
-                <span class="w-2 h-2 rounded-none bg-cyan-400 animate-pulse shrink-0"></span>
-                <span data-i18n="p0_type">{t.p0_type}</span>
+        <!-- Project 4: PAdES-LTA Renewer -->
+        <article class="card-hover pixel-frame-outer pixel-corners-card flex flex-col">
+          <div class="pixel-frame-inner pixel-corners-card flex flex-col h-full">
+            <div class="terminal-header">
+              <div class="flex items-center min-w-0">
+                <span class="text-purple-400 font-mono text-xs font-bold mr-1.5 select-none">&gt;</span>
+                <span class="font-mono text-slate-400 text-[11px] truncate">~/projects/pades_lta_renewer.py</span>
               </div>
-              <span data-i18n="p0_date" class="text-xs font-mono text-slate-400">{t.p0_date}</span>
+              <span class="font-pixel text-[8px] text-purple-400 shrink-0 ml-2">[PKI / CRYPTO]</span>
             </div>
-            <h4 data-i18n="p0_title" class="text-xl sm:text-2xl font-bold text-white">{t.p0_title}</h4>
-            <p data-i18n="p0_subtitle" class="text-xs sm:text-sm text-slate-400 font-mono mt-1">{t.p0_subtitle}</p>
-          </div>
-        </div>
-
-        <!-- YouTube Video (click to play). The cover is a local image; ui.js swaps in the YouTube
-             player only when it is played, so YouTube's scripts, trackers and console warnings stay
-             off the page until then. -->
-        <div class="my-5 rounded-xl overflow-hidden border border-slate-800 bg-black aspect-video shadow-xl">
-          <button
-            type="button"
-            class="video-facade group relative block w-full h-full cursor-pointer"
-            data-youtube-id="ltSKzyDhLzY"
-            data-youtube-title="¿Quién controla nuestra atención? — Vodcast Ético (CI-0133 Computación y Sociedad)"
-            aria-label={t.aria_play_vodcast}
-            data-i18n-aria="aria_play_vodcast">
-            <img src="/img/vodcast/cover.jpg" alt="" decoding="async" class="w-full h-full object-cover" />
-            <span class="absolute inset-0 bg-slate-950/25 group-hover:bg-slate-950/5 transition-colors duration-300" aria-hidden="true"></span>
-            <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-              <span class="w-16 h-11 sm:w-20 sm:h-14 rounded-2xl bg-[#ff0033] group-hover:scale-110 transition-transform duration-200 flex items-center justify-center shadow-xl">
-                <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-white ml-0.5" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
-              </span>
-            </span>
-          </button>
-        </div>
-
-        <!-- Team and External Links -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-800/80 text-xs font-mono">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-slate-400">
-            <span class="text-slate-500 font-semibold">Team:</span>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5">
-              <a href="https://www.linkedin.com/in/gabrielserranor/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 underline underline-offset-2 transition-colors">Gabriel Serrano</a>
-              <span class="text-slate-600 hidden sm:inline">·</span>
-              <a href="https://www.linkedin.com/in/rolando-villavicencio-gonzalez/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 underline underline-offset-2 transition-colors">Rolando Villavicencio</a>
-              <span class="text-slate-600 hidden sm:inline">·</span>
-              <span data-i18n="p0_team_author" class="text-slate-300 font-medium">{t.p0_team_author}</span>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 pixel-corners-btn bg-slate-900 border border-purple-500/40 text-purple-400 text-[11px] font-semibold font-mono">
+                  <span class="w-1.5 h-1.5 rounded-none bg-purple-400 animate-pulse shrink-0"></span>
+                  <span data-i18n="p4_type">{t.p4_type}</span>
+                </div>
+                <span data-i18n="p4_date" class="text-[11px] font-mono text-slate-400">{t.p4_date}</span>
+              </div>
+              <h4 data-i18n="p4_title" class="text-base sm:text-lg font-bold text-white leading-snug mb-3">{t.p4_title}</h4>
+              <p data-i18n="p4_desc" class="text-slate-300 text-sm leading-relaxed mb-4 flex-1">{t.p4_desc}</p>
+              <div class="flex flex-wrap items-center gap-1.5 mb-4 font-mono text-[11px]">
+                <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">Python</span>
+                <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">Flask</span>
+                <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">RFC 3161</span>
+                <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">X.509 / OCSP / CRL</span>
+                <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">pytest</span>
+              </div>
+              <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-3 text-xs font-mono">
+                <a href="https://github.com/josuetorressibaja/pades-lta-renewer" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn px-3 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 inline-flex items-center gap-1.5" aria-label={t.aria_gh_pades} data-i18n-aria="aria_gh_pades">
+                  <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+                  <span>GitHub</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+              </div>
             </div>
           </div>
-          <div class="flex items-center gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-800/60">
-            <a href="https://youtu.be/ltSKzyDhLzY" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-semibold inline-flex items-center gap-1.5 transition-colors">
-              <span>YouTube</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </a>
-            <span class="text-slate-600">·</span>
-            <a href="https://youtu.be/MKMLW2HJ6zo" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white inline-flex items-center gap-1 transition-colors">
-              <span data-i18n="p0_bts_btn">{t.p0_bts_btn}</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </a>
+        </article>
+
+        <!-- Project 5: Virtual Microscope -->
+        <article class="card-hover pixel-frame-outer pixel-corners-card flex flex-col">
+          <div class="pixel-frame-inner pixel-corners-card flex flex-col h-full">
+            <div class="terminal-header">
+              <div class="flex items-center min-w-0">
+                <span class="text-indigo-400 font-mono text-xs font-bold mr-1.5 select-none">&gt;</span>
+                <span class="font-mono text-slate-400 text-[11px] truncate">~/projects/virtual_microscope.cs</span>
+              </div>
+              <span class="font-pixel text-[8px] text-indigo-400 shrink-0 ml-2">[C# / .NET]</span>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 pixel-corners-btn bg-slate-900 border border-indigo-500/40 text-indigo-400 text-[11px] font-semibold font-mono">
+                  <span class="w-1.5 h-1.5 rounded-none bg-indigo-400 animate-pulse shrink-0"></span>
+                  <span data-i18n="p1_type">{t.p1_type}</span>
+                </div>
+                <span data-i18n="p1_date" class="text-[11px] font-mono text-slate-400">{t.p1_date}</span>
+              </div>
+              <h4 data-i18n="p1_title" class="text-base sm:text-lg font-bold text-white leading-snug mb-3">{t.p1_title}</h4>
+              <p data-i18n="p1_desc" class="text-slate-300 text-sm leading-relaxed mb-4 flex-1">{t.p1_desc}</p>
+              <div class="flex flex-wrap items-center gap-1.5 mb-4 font-mono text-[11px]">
+                <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">C#</span>
+                <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">ASP.NET Core</span>
+                <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">PostgreSQL</span>
+              </div>
+              <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-3 text-xs font-mono">
+                <a href="https://github.com/RolandoVillavicencio013/biological-microscope-administration-panel" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn px-3 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 inline-flex items-center gap-1.5" aria-label={t.aria_gh_microscope} data-i18n-aria="aria_gh_microscope">
+                  <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+                  <span>GitHub</span>
+                  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
-      
+        </article>
+
+        <!-- Project 6: Ethical Vodcast -->
+        <article class="card-hover pixel-frame-outer pixel-corners-card flex flex-col">
+          <div class="pixel-frame-inner pixel-corners-card flex flex-col h-full">
+            <div class="terminal-header">
+              <div class="flex items-center min-w-0">
+                <span class="text-cyan-400 font-mono text-xs font-bold mr-1.5 select-none">&gt;</span>
+                <span class="font-mono text-slate-400 text-[11px] truncate">~/projects/ethical_vodcast.mp4</span>
+              </div>
+              <span class="font-pixel text-[8px] text-cyan-400 shrink-0 ml-2">[MEDIA QUEST]</span>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 pixel-corners-btn bg-slate-900 border border-cyan-500/40 text-cyan-400 text-[11px] font-semibold font-mono">
+                  <span class="w-1.5 h-1.5 rounded-none bg-cyan-400 animate-pulse shrink-0"></span>
+                  <span data-i18n="p0_type">{t.p0_type}</span>
+                </div>
+                <span data-i18n="p0_date" class="text-[11px] font-mono text-slate-400">{t.p0_date}</span>
+              </div>
+              <h4 data-i18n="p0_title" class="text-base sm:text-lg font-bold text-white leading-snug mb-3">{t.p0_title}</h4>
+              <p data-i18n="p0_subtitle" class="text-xs text-slate-400 font-mono -mt-1 mb-3">{t.p0_subtitle}</p>
+              <!-- YouTube Video (click to play). The cover is a local image; ui.js swaps in the YouTube
+                   player only when it is played, so YouTube's scripts, trackers and console warnings stay
+                   off the page until then. -->
+              <div class="mb-4 rounded-lg overflow-hidden border border-slate-800 bg-black aspect-video shadow-xl">
+                <button
+                  type="button"
+                  class="video-facade group relative block w-full h-full cursor-pointer"
+                  data-youtube-id="ltSKzyDhLzY"
+                  data-youtube-title="¿Quién controla nuestra atención? — Vodcast Ético (CI-0133 Computación y Sociedad)"
+                  aria-label={t.aria_play_vodcast}
+                  data-i18n-aria="aria_play_vodcast">
+                  <img src="/img/vodcast/cover.jpg" alt="" decoding="async" class="w-full h-full object-cover" />
+                  <span class="absolute inset-0 bg-slate-950/25 group-hover:bg-slate-950/5 transition-colors duration-300" aria-hidden="true"></span>
+                  <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                    <span class="w-14 h-10 rounded-xl bg-[#ff0033] group-hover:scale-110 transition-transform duration-200 flex items-center justify-center shadow-xl">
+                      <svg class="w-5 h-5 fill-white ml-0.5" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+                    </span>
+                  </span>
+                </button>
+              </div>
+              <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-3 text-xs font-mono">
+                <a href="https://youtu.be/ltSKzyDhLzY" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-semibold inline-flex items-center gap-1.5 transition-colors">
+                  <span>YouTube</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <span class="text-slate-600">·</span>
+                <a href="https://youtu.be/MKMLW2HJ6zo" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white inline-flex items-center gap-1 transition-colors">
+                  <span data-i18n="p0_bts_btn">{t.p0_bts_btn}</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <p class="basis-full text-slate-400">
+                  <span class="text-slate-500 font-semibold">Team:</span>
+                  <a href="https://www.linkedin.com/in/gabrielserranor/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 underline underline-offset-2 transition-colors">Gabriel Serrano</a> ·
+                  <a href="https://www.linkedin.com/in/rolando-villavicencio-gonzalez/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 underline underline-offset-2 transition-colors">Rolando Villavicencio</a> ·
+                  <span data-i18n="p0_team_author" class="text-slate-300 font-medium">{t.p0_team_author}</span>
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+
+      </div>
 
     </div>
 
