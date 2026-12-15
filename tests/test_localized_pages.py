@@ -176,7 +176,7 @@ class TestLocalizedPages(unittest.TestCase):
                     self.assertNotIn("bg-brand-600", link["class"])
 
     def test_adventure_rail_labels_are_localized(self):
-        """Verify the nine rail checkpoints carry the page's level names."""
+        """Verify the eight rail checkpoints carry the page's level names."""
         for lang, page in self.pages.items():
             strings = self.dicts[lang][lang]
             for i, aria in enumerate(strings["adv_node_arias"]):
@@ -210,6 +210,29 @@ class TestLocalizedPages(unittest.TestCase):
             strings = self.dicts[lang][lang]
             for key in ["p6_type", "p6_title", "p6_desc", "p6_b1", "p6_b4"]:
                 self.assertIn(html.escape(strings[key], quote=False), projects, f"{key} missing on the '{lang}' page")
+
+    def test_section_order(self):
+        """Verify Projects comes right after Experience, and the AI block now lives inside Skills."""
+        order = ["hero", "about", "experience", "projects", "education", "skills", "mindset", "interests", "contact"]
+        for lang, page in self.pages.items():
+            positions = [page.find(f'<section id="{sid}"') for sid in order]
+            self.assertNotIn(-1, positions, f"a section is missing on the '{lang}' page")
+            self.assertEqual(positions, sorted(positions), f"sections out of order on the '{lang}' page")
+            self.assertNotIn('<section id="ai"', page)
+            skills = page.split('<section id="skills"')[1].split("</section>")[0]
+            self.assertIn('id="ai"', skills, f"the AI block should sit inside Skills on the '{lang}' page")
+
+    def test_featured_project_screenshots(self):
+        """Verify the three main projects show a lazy screenshot, in the page's language when the app has one."""
+        for lang, page in self.pages.items():
+            projects = page.split('id="projects"')[1].split("</section>")[0]
+            for path in [f"cs-interactive-workshop/{n}-{lang}.jpg" for n in (1, 2)] + [f"typing-zoo/{n}-{lang}.jpg" for n in (1, 2)] + ["mi-vueltica/1.jpg", "mi-vueltica/2.jpg"]:
+                img = re.search(rf'<img[^>]*src="/img/projects/thumbs/{re.escape(path)}"[^>]*>', projects)
+                self.assertIsNotNone(img, f"{path} missing on the '{lang}' page")
+                self.assertIn(f'data-full-src="/img/projects/{path}"', img.group(0))
+                self.assertIn('loading="lazy"', img.group(0))
+                self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "projects", path)))
+                self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "projects", "thumbs", path)))
 
     def test_sitemap_lists_both_languages(self):
         """Verify the sitemap lists / and /es/ with their hreflang alternates."""

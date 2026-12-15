@@ -2118,6 +2118,15 @@
       grid-column: 1 / -1;
       width: 100%;
     }
+    /* The second row holds three links: centered, each as wide as a link in the first row. */
+    #mobile-subnav .subnav-row2 {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      justify-items: center;
+      width: 75%;
+    }
     @media (max-width: 767px) {
       section[id] {
         scroll-margin-top: 7.25rem;
