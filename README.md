@@ -96,7 +96,7 @@ Mobile app (iOS, Android, and web) for discovering free and low-cost places and 
 - **Repositories:** [App](https://github.com/MiVuelticaApp/mi-vueltica-app), [API](https://github.com/MiVuelticaApp/mi-vueltica-api), [Website](https://github.com/MiVuelticaApp/mi-vueltica-web).
 - **Stack:** TypeScript, React Native, Expo, Node.js, Express, Prisma, MySQL/MariaDB, OpenAI Moderation API, Docker, Jest, Playwright, GitHub Actions, EAS.
 - **Role:** Full-stack integrator: connected the app to the full REST API (reputation, community moderation, reviews, reports, blocking, and photos), implemented privacy consent under Costa Rica's Law 8968, designed fail-open AI pre-moderation (OpenAI moderation plus a local spam check), fixed a rate-limit bypass and a default JWT secret in production, built push notifications end to end and an itinerary builder, and set up CI and EAS release builds, reviewing and merging 26 pull requests.
-- **Team:** Rolando Villavicencio (the API's base), Aaron Santana, Gabriel Serrano, and contributors; built with AI-assisted development (Claude Code) under my own review.
+- **Process:** Built with AI-assisted development (Claude Code) under my own review.
 
 ### [PAdES-LTA Renewer](https://github.com/josuetorressibaja/pades-lta-renewer)
 
@@ -105,7 +105,6 @@ Open-source research project: an engine and web service that renews timestamps o
 - **Repository:** [josuetorressibaja/pades-lta-renewer](https://github.com/josuetorressibaja/pades-lta-renewer).
 - **Stack:** Python, Flask, cryptography, asn1crypto, pypdf, RFC 3161, X.509, OCSP, CRL, pytest.
 - **Highlights:** RFC 3161 client for the SINPE Time Stamping Authority (BCCR), X.509 chain reconstruction up to the national root CA with OCSP/CRL revocation checks, and incremental PDF updates that add `/DSS` evidence and `/DocTimeStamp` seals without invalidating existing signatures.
-- **Co-Author:** Gabriel Serrano Rojas.
 
 ### [Virtual Microscope Administration Panel](https://github.com/RolandoVillavicencio013/biological-microscope-administration-panel)
 
