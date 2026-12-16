@@ -192,6 +192,12 @@
       filter: drop-shadow(4px 4px 0px rgba(15, 23, 42, 0.95));
       transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
     }
+    /* The three large project cards keep their own GPU layer: when Chrome created it on hover and
+       dropped it afterwards, the buttons and screenshots inside (which carry their own drop-shadow
+       and clip-path) were sometimes left unpainted until the next hover. */
+    .featured-card {
+      will-change: transform, filter;
+    }
     .pixel-frame-outer:hover {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.8), rgba(14, 165, 233, 0.6) 45%, rgba(51, 65, 85, 0.95));
       filter: drop-shadow(6px 6px 0px rgba(2, 132, 199, 0.35)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.25));
