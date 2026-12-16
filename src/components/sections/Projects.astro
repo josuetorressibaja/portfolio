@@ -28,7 +28,7 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
     <div class="space-y-8">
 
       <!-- Project 1: CS Interactive Workshop -->
-      <article class="card-hover pixel-frame-outer pixel-corners-card">
+      <article class="featured-card card-hover pixel-frame-outer pixel-corners-card">
         <div class="pixel-frame-inner pixel-corners-card">
           <div class="terminal-header">
             <div class="flex items-center min-w-0">
@@ -114,7 +114,7 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
       </article>
 
       <!-- Project 2: Typing Zoo -->
-      <article class="card-hover pixel-frame-outer pixel-corners-card">
+      <article class="featured-card card-hover pixel-frame-outer pixel-corners-card">
         <div class="pixel-frame-inner pixel-corners-card">
           <div class="terminal-header">
             <div class="flex items-center min-w-0">
@@ -200,7 +200,7 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
       </article>
 
       <!-- Project 3: Mi VuelTica -->
-      <article class="card-hover pixel-frame-outer pixel-corners-card">
+      <article class="featured-card card-hover pixel-frame-outer pixel-corners-card">
         <div class="pixel-frame-inner pixel-corners-card">
           <div class="terminal-header">
             <div class="flex items-center min-w-0">
@@ -307,7 +307,13 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
                 <span data-i18n="p4_date" class="text-[11px] font-mono text-slate-400">{t.p4_date}</span>
               </div>
               <h4 data-i18n="p4_title" class="text-base sm:text-lg font-bold text-white leading-snug mb-3">{t.p4_title}</h4>
-              <p data-i18n="p4_desc" class="text-slate-300 text-sm leading-relaxed mb-4 flex-1">{t.p4_desc}</p>
+              <p data-i18n="p4_desc" class="text-slate-300 text-sm leading-relaxed mb-3">{t.p4_desc}</p>
+              <ul class="space-y-2 mb-4 flex-1 text-sm text-slate-300 leading-relaxed">
+                <li class="flex gap-2.5 items-start">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-none bg-purple-400 shrink-0"></span>
+                  <span data-i18n="p4_b3">{t.p4_b3}</span>
+                </li>
+              </ul>
               <div class="flex flex-wrap items-center gap-1.5 mb-4 font-mono text-[11px]">
                 <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">Python</span>
                 <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">Flask</span>
@@ -345,7 +351,17 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
                 <span data-i18n="p1_date" class="text-[11px] font-mono text-slate-400">{t.p1_date}</span>
               </div>
               <h4 data-i18n="p1_title" class="text-base sm:text-lg font-bold text-white leading-snug mb-3">{t.p1_title}</h4>
-              <p data-i18n="p1_desc" class="text-slate-300 text-sm leading-relaxed mb-4 flex-1">{t.p1_desc}</p>
+              <p data-i18n="p1_desc" class="text-slate-300 text-sm leading-relaxed mb-3">{t.p1_desc}</p>
+              <ul class="space-y-2 mb-4 flex-1 text-sm text-slate-300 leading-relaxed">
+                <li class="flex gap-2.5 items-start">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-none bg-indigo-400 shrink-0"></span>
+                  <span data-i18n="p1_b2">{t.p1_b2}</span>
+                </li>
+                <li class="flex gap-2.5 items-start">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-none bg-indigo-400 shrink-0"></span>
+                  <span data-i18n="p1_b3">{t.p1_b3}</span>
+                </li>
+              </ul>
               <div class="flex flex-wrap items-center gap-1.5 mb-4 font-mono text-[11px]">
                 <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">C#</span>
                 <span class="px-2 py-1 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] leading-tight">ASP.NET Core</span>
@@ -381,7 +397,7 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
                 <span data-i18n="p0_date" class="text-[11px] font-mono text-slate-400">{t.p0_date}</span>
               </div>
               <h4 data-i18n="p0_title" class="text-base sm:text-lg font-bold text-white leading-snug mb-3">{t.p0_title}</h4>
-              <p data-i18n="p0_subtitle" class="text-xs text-slate-400 font-mono -mt-1 mb-3">{t.p0_subtitle}</p>
+              <p data-i18n="p0_subtitle" class="text-slate-300 text-sm leading-relaxed mb-4">{t.p0_subtitle}</p>
               <!-- YouTube Video (click to play). The cover is a local image; ui.js swaps in the YouTube
                    player only when it is played, so YouTube's scripts, trackers and console warnings stay
                    off the page until then. -->
