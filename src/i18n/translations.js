@@ -133,7 +133,7 @@ export const I18N = {
         lasce_img1_caption: "Presenting the LASCE Portal with the development team",
         lasce_img1_caption_mobile: "LASCE Portal Presentation",
 
-        p0_type: "Ethical Analysis & Tech Governance · Audiovisual Production",
+        p0_type: "Tech Ethics · Video Podcast",
         p0_date: "Oct 2026",
         p0_title: "Who Controls Our Attention? — Ethical Vodcast",
         p0_team_label: "Team:",
@@ -141,7 +141,7 @@ export const I18N = {
         p0_team_author: "Josue Torres Sibaja",
         p0_bts_btn: "Behind the Scenes",
 
-        p1_type: "C# / .NET · Desktop Application",
+        p1_type: "C# / .NET · Desktop App",
         p1_date: "Mar 2026 – Jul 2026",
         p1_title: "Virtual Microscope Administration Panel",
         p1_desc: "Desktop application that digitizes real-world microscopy workflows for biology courses.",
@@ -173,7 +173,7 @@ export const I18N = {
         p6_img1_caption: "Typing Zoo title screen, with the home row and the three keyboard layouts",
         p6_img2_caption: "Guided setup: an on-screen keyboard that matches your real layout",
 
-        p4_type: "Digital Signatures & PKI · Research Project",
+        p4_type: "Digital Signatures · Python & PKI",
         p4_date: "Oct 2026 – Dec 2026",
         p4_title: "PAdES-LTA Renewer — Long-Term Digital Signature Preservation",
         p4_desc: "Co-developed open-source research project: an engine and web service that keeps digitally signed PDFs legally valid over the long term (PAdES-B-LTA, ETSI EN 319 142), in line with Costa Rica's Law 8454.",
@@ -181,7 +181,7 @@ export const I18N = {
         p4_b2: "PKI inspector that rebuilds X.509 certificate chains up to the national root CA and checks revocation through OCSP and CRL.",
         p4_b3: "Incremental PDF injector that adds /DSS evidence and document timestamps without invalidating existing signatures.",
         p4_b4: "Served through a minimal Flask web interface and covered by pytest.",
-        p5_type: "Mobile App · Team Project",
+        p5_type: "Mobile App · React Native & Node.js",
         p5_date: "Oct 2026 – Nov 2026",
         p5_btn: "Visit Website",
         p5_title: "Mi VuelTica — Free Plans Across Costa Rica",
@@ -486,7 +486,7 @@ export const I18N = {
         lasce_img1_caption: "Presentación del Portal LASCE con el equipo de desarrollo",
         lasce_img1_caption_mobile: "Presentación del Portal LASCE",
 
-        p0_type: "Análisis Ético & Gobernanza Tecnológica · Producción Audiovisual",
+        p0_type: "Ética Tecnológica · Video Podcast",
         p0_date: "Oct 2026",
         p0_title: "¿Quién controla nuestra atención? — Vodcast Ético",
         p0_team_label: "Equipo:",
@@ -494,7 +494,7 @@ export const I18N = {
         p0_team_author: "Josué Torres Sibaja",
         p0_bts_btn: "Detrás de Cámaras",
 
-        p1_type: "C# / .NET · Aplicación de Escritorio",
+        p1_type: "C# / .NET · App de Escritorio",
         p1_date: "Mar 2026 – Jul 2026",
         p1_title: "Panel de Administración para Microscopio Virtual",
         p1_desc: "Aplicación de escritorio que digitaliza los flujos de trabajo de microscopía para cursos de biología.",
@@ -526,7 +526,7 @@ export const I18N = {
         p6_img1_caption: "Pantalla de inicio de Typing Zoo, con la fila guía y las tres distribuciones de teclado",
         p6_img2_caption: "Configuración guiada: un teclado en pantalla igual a tu distribución real",
 
-        p4_type: "Firma Digital & PKI · Proyecto de Investigación",
+        p4_type: "Firma Digital · Python & PKI",
         p4_date: "Oct 2026 – Dic 2026",
         p4_title: "PAdES-LTA Renewer — Preservación a Largo Plazo de Firmas Digitales",
         p4_desc: "Proyecto de investigación de código abierto desarrollado en equipo: un motor y servicio web que preserva la validez jurídica de los PDF con firma digital a largo plazo (PAdES-B-LTA, ETSI EN 319 142), conforme a la Ley N° 8454.",
@@ -534,7 +534,7 @@ export const I18N = {
         p4_b2: "Inspector PKI que reconstruye la cadena de certificados X.509 hasta la CA Raíz Nacional y consulta la revocación mediante OCSP y CRL.",
         p4_b3: "Inyector incremental de PDF que agrega evidencias /DSS y sellos de tiempo documentales sin invalidar las firmas existentes.",
         p4_b4: "Expuesto mediante una interfaz web minimalista en Flask y cubierto con pytest.",
-        p5_type: "App Móvil · Proyecto en Equipo",
+        p5_type: "App Móvil · React Native & Node.js",
         p5_date: "Oct 2026 – Nov 2026",
         p5_btn: "Visitar Sitio Web",
         p5_title: "Mi VuelTica — Planes Gratis por Todo Costa Rica",
