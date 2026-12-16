@@ -150,7 +150,7 @@ export const I18N = {
         p1_b3: "Built it as a self-contained desktop solution with an embedded database for secure local data on the administrator's workstation.",
 
 
-        p3_type: "Interactive Learning Platform · C / C++ & Web",
+        p3_type: "Learning Platform · C/C++",
         p3_date: "Sep 2024 – Present",
         p3_title: "CS Interactive Workshop",
         p3_btn: "Visit Production",
@@ -161,7 +161,7 @@ export const I18N = {
         p3_b4: "Deployed on Firebase Hosting through a CI pipeline that runs 1,542 automated tests.",
         p3_img1_caption: "The Workshop: one workbench per course or topic, with thirteen stations in total",
         p3_img2_caption: "Sorting station: Quick Sort running live, step by step",
-        p6_type: "Gamified Typing Game · React & TypeScript",
+        p6_type: "Typing Game · React & TS",
         p6_date: "Nov 2026 – Present",
         p6_title: "Typing Zoo",
         p6_btn: "Visit Production",
@@ -173,7 +173,7 @@ export const I18N = {
         p6_img1_caption: "Typing Zoo title screen, with the home row and the three keyboard layouts",
         p6_img2_caption: "Guided setup: an on-screen keyboard that matches your real layout",
 
-        p4_type: "Digital Signatures · Python & PKI",
+        p4_type: "Digital Signing · Python & PKI",
         p4_date: "Oct 2026 – Dec 2026",
         p4_title: "PAdES-LTA Renewer — Long-Term Digital Signature Preservation",
         p4_desc: "Co-developed open-source research project: an engine and web service that keeps digitally signed PDFs legally valid over the long term (PAdES-B-LTA, ETSI EN 319 142), in line with Costa Rica's Law 8454.",
@@ -486,7 +486,7 @@ export const I18N = {
         lasce_img1_caption: "Presentación del Portal LASCE con el equipo de desarrollo",
         lasce_img1_caption_mobile: "Presentación del Portal LASCE",
 
-        p0_type: "Ética Tecnológica · Video Podcast",
+        p0_type: "Ética Tecnológica · Vodcast",
         p0_date: "Oct 2026",
         p0_title: "¿Quién controla nuestra atención? — Vodcast Ético",
         p0_team_label: "Equipo:",
@@ -503,7 +503,7 @@ export const I18N = {
         p1_b3: "La construimos como una solución de escritorio autocontenida, con una base de datos integrada para gestionar los datos de forma local y segura en el equipo del administrador.",
 
 
-        p3_type: "Plataforma Educativa Interactiva · C / C++ & Web",
+        p3_type: "Taller Interactivo · C/C++",
         p3_date: "Sep 2024 – Presente",
         p3_title: "CS Interactive Workshop",
         p3_btn: "Visitar Producción",
@@ -514,7 +514,7 @@ export const I18N = {
         p3_b4: "Desplegado en Firebase Hosting mediante un pipeline de CI que ejecuta 1542 pruebas automatizadas.",
         p3_img1_caption: "El Taller: una mesa de trabajo por curso o tema, con trece estaciones en total",
         p3_img2_caption: "Estación de ordenamiento: Quick Sort corriendo en vivo, paso a paso",
-        p6_type: "Juego de Mecanografía · React y TypeScript",
+        p6_type: "Mecanografía · React & TS",
         p6_date: "Nov 2026 – Presente",
         p6_title: "Typing Zoo",
         p6_btn: "Visitar Producción",
