@@ -34,29 +34,29 @@ const t = useTranslations(Astro.currentLocale);
       <!-- Glow accent -->
       <div class="glow-blob absolute -right-20 -top-20 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div class="relative z-10">
-      <!-- Role Header Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] sm:items-center gap-x-4 pb-6 border-b border-slate-800/80">
+      <div class="relative z-10 flex flex-col sm:block">
+      <!-- Role Header Row (on phones it dissolves so the buttons can close the card) -->
+      <div class="contents sm:grid sm:grid-cols-[1fr_auto] sm:items-center gap-x-4 sm:pb-6 sm:border-b sm:border-slate-800/80">
           <div class="flex flex-wrap items-center gap-2.5 mb-2 sm:mb-0">
             <span data-i18n="lasce_timeframe" class="text-xs font-mono text-slate-400">{t.lasce_timeframe}</span>
             <span class="text-slate-600 hidden sm:inline">·</span>
             <span data-i18n="lasce_location" class="text-xs font-mono text-slate-400">{t.lasce_location}</span>
           </div>
           <h4 data-i18n="lasce_role_title" class="sm:col-span-2 sm:mt-2 text-xl sm:text-2xl font-bold text-white tracking-tight">{t.lasce_role_title}</h4>
-          <div class="sm:col-span-2 flex flex-col sm:flex-row sm:flex-wrap sm:items-center text-sm sm:text-base font-medium mt-1">
+          <div class="sm:col-span-2 flex flex-col sm:flex-row sm:flex-wrap sm:items-center text-sm sm:text-base font-medium mt-1 pb-6 border-b border-slate-800/80 sm:pb-0 sm:border-b-0">
             <span data-i18n="lasce_company" class="text-brand-300 font-semibold sm:whitespace-nowrap">{t.lasce_company}</span>
             <span class="text-slate-500 hidden sm:inline mx-1.5 select-none font-bold">·</span>
             <span data-i18n="lasce_department" class="text-slate-300">{t.lasce_department}</span>
           </div>
-        <div class="order-last sm:order-none sm:col-start-2 sm:row-start-1 mt-4 sm:mt-0 flex flex-wrap items-center gap-3 sm:gap-2 shrink-0">
-          <a href="https://lasce.ucr.ac.cr" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-primary pixel-corners-btn px-4 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 inline-flex items-center justify-center gap-1.5">
+        <div class="order-last sm:order-none sm:col-start-2 sm:row-start-1 mt-6 pt-4 border-t border-slate-800/80 sm:mt-0 sm:pt-0 sm:border-t-0 grid grid-cols-[minmax(max-content,1fr)_minmax(max-content,1fr)] gap-2 sm:flex sm:flex-wrap sm:items-center shrink-0">
+          <a href="https://lasce.ucr.ac.cr" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-primary pixel-corners-btn px-2 py-1 text-[11px] tracking-normal sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-wider font-semibold uppercase shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5">
             <span data-i18n="lasce_btn">{t.lasce_btn}</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            <svg class="hidden min-[360px]:block w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
           </a>
-          <a href="https://github.com/LasceUCR/lasce" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 inline-flex items-center justify-center gap-2" aria-label={t.aria_gh_lasce} data-i18n-aria="aria_gh_lasce">
+          <a href="https://github.com/LasceUCR/lasce" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn px-2 py-1 text-[11px] tracking-normal sm:px-3.5 sm:py-1.5 sm:text-xs sm:tracking-wider font-semibold uppercase shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2" aria-label={t.aria_gh_lasce} data-i18n-aria="aria_gh_lasce">
             <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
             <span>GitHub</span>
-            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            <svg class="hidden min-[360px]:block w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
           </a>
         </div>
       </div>
