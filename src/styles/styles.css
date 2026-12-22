@@ -2158,13 +2158,6 @@
       }
     }
 
-    /* Hero typewriter container: maintain fixed 3-line height in Spanish on compact mobile screens (<= 380px, e.g. Samsung Galaxy S25 / 360px) to eliminate layout shift */
-    @media (max-width: 380px) {
-      html[lang="es"] #hero-typewriter-wrapper {
-        min-height: 3.8em;
-      }
-    }
-
     /* Education cards on phones (< 480px): long title words like "Conversational" are wider than the
        column left beside the status badge, so the badge moves to its own line, under the title. */
     @media (max-width: 479px) {
