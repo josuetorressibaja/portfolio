@@ -6,7 +6,7 @@ export const I18N = {
         nav_about: "About Me",
         nav_experience: "Experience",
         nav_education: "Education",
-        nav_skills: "Skills & AI",
+        nav_skills: "Skills",
         nav_projects: "Projects",
         nav_interests: "Hobbies",
         nav_contact: "Contact",
@@ -74,7 +74,7 @@ export const I18N = {
         edu_ucr_record_btn: "View Academic Record",
         edu_ucr_record_title: "Unofficial academic record from the UCR, with every course and grade (PDF)",
 
-        skills_section_tag: "05. Stack, Skills & AI",
+        skills_section_tag: "05. Stack & Skills",
         skills_cat1_title: "Programming Languages",
         skills_cat1_desc: "Proficiency in imperative, OOP, and static/dynamic typed paradigms.",
         skill_py_sub: "Scripting / DSA",
@@ -330,7 +330,7 @@ export const I18N = {
           "3. Experience",
           "4. Projects",
           "5. Education",
-          "6. Skills & AI",
+          "6. Skills",
           "7. Passions",
           "8. Contact"
         ],
@@ -340,7 +340,7 @@ export const I18N = {
           "Level 3: Experience",
           "Level 4: Projects",
           "Level 5: Education",
-          "Level 6: Skills & AI",
+          "Level 6: Skills",
           "Level 7: Passions",
           "Level 8: Contact"
         ],
@@ -350,7 +350,7 @@ export const I18N = {
           "STAGE 3/8 · EXPERIENCE",
           "STAGE 4/8 · PROJECTS",
           "STAGE 5/8 · EDUCATION",
-          "STAGE 6/8 · SKILLS & AI",
+          "STAGE 6/8 · SKILLS",
           "STAGE 7/8 · PASSIONS",
           "STAGE 8/8 · CONTACT"
         ]
@@ -359,7 +359,7 @@ export const I18N = {
         nav_about: "Sobre Mí",
         nav_experience: "Experiencia",
         nav_education: "Educación",
-        nav_skills: "Habilidades e IA",
+        nav_skills: "Habilidades",
         nav_projects: "Proyectos",
         nav_interests: "Hobbies",
         nav_contact: "Contacto",
@@ -427,7 +427,7 @@ export const I18N = {
         edu_ucr_record_btn: "Ver Expediente Académico",
         edu_ucr_record_title: "Expediente académico no oficial de la UCR, con todos los cursos y notas (PDF)",
 
-        skills_section_tag: "05. Stack, Habilidades e IA",
+        skills_section_tag: "05. Stack y Habilidades",
         skills_cat1_title: "Lenguajes de Programación",
         skills_cat1_desc: "Manejo de paradigmas imperativo, orientado a objetos y tipado estático/dinámico.",
         skill_py_sub: "Scripting / Algoritmos",
@@ -683,7 +683,7 @@ export const I18N = {
           "3. Experiencia",
           "4. Proyectos",
           "5. Educación",
-          "6. Habilidades e IA",
+          "6. Habilidades",
           "7. Pasiones",
           "8. Contacto"
         ],
@@ -693,7 +693,7 @@ export const I18N = {
           "Nivel 3: Experiencia",
           "Nivel 4: Proyectos",
           "Nivel 5: Educación",
-          "Nivel 6: Habilidades e IA",
+          "Nivel 6: Habilidades",
           "Nivel 7: Pasiones",
           "Nivel 8: Contacto"
         ],
@@ -703,7 +703,7 @@ export const I18N = {
           "NIVEL 3/8 · EXPERIENCIA",
           "NIVEL 4/8 · PROYECTOS",
           "NIVEL 5/8 · EDUCACIÓN",
-          "NIVEL 6/8 · HABILIDADES E IA",
+          "NIVEL 6/8 · HABILIDADES",
           "NIVEL 7/8 · PASIONES",
           "NIVEL 8/8 · CONTACTO"
         ]
