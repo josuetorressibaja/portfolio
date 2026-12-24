@@ -21,7 +21,7 @@ I am a Computer Science Graduating Senior (Software Engineering emphasis) at the
 
 - **Education:** B.Sc. in Computer Science (Software Engineering emphasis), University of Costa Rica (UCR), Mar 2023 – Dec 2026; coursework completed, degree expected Feb 2027.
 - **Languages:** Spanish (Native), English (CEFR B2–C1 Bilingual Working Proficiency; National University of Costa Rica (UNA), 2019 – 2021; 13 levels / 520 hours).
-- **Work Experience:** Full-Stack Developer (Professional Practicum) at the Solar Astrophysics and Space Weather Laboratory (LASCE) and Information Technology Support Assistant at the Orientation Office, both at the University of Costa Rica (UCR), Aug 2026 – Dec 2026.
+- **Work Experience:** Co-Founder & Principal Software Engineer at Itöri, an AI bioacoustic forest-monitoring startup and a national finalist in Costa Rica for GSSC 2027 (Dec 2026 – Present); Full-Stack Developer (Professional Practicum) at the Solar Astrophysics and Space Weather Laboratory (LASCE) and Information Technology Support Assistant at the Orientation Office, both at the University of Costa Rica (UCR), Aug 2026 – Dec 2026.
 - **Availability:** Full-time entry-level and junior Software Engineering roles, available immediately.
 
 ---
@@ -31,15 +31,33 @@ I am a Computer Science Graduating Senior (Software Engineering emphasis) at the
 | Category | Technologies and Tools |
 | :--- | :--- |
 | **Languages** | Python, C++, C, C#, Java, TypeScript, JavaScript, SQL, HTML/CSS |
-| **Frameworks and Libraries** | Next.js, React, Node.js, Flask, ASP.NET Core, Prisma, Tailwind CSS |
-| **Data and Infrastructure** | PostgreSQL, SQL Server, Redis, MinIO, Firebase, Docker, GitHub Actions, Linux, Playwright |
+| **Frameworks and Libraries** | Next.js, React, React Native (Expo), Node.js, FastAPI, Flask, ASP.NET Core, Prisma, Astro, Tailwind CSS |
+| **Data and Infrastructure** | PostgreSQL, SQL Server, SQLite, Redis, MinIO, Firebase, Docker, Coolify, GitHub Actions, Linux, Playwright |
 | **Applied AI** | Claude Code, GitHub Copilot, Google Antigravity, Multi-Agent Systems, Prompt & Context Engineering |
-| **Specialized** | Applied Cryptography (PKI, X.509, RFC 3161, OCSP), Pthreads, OpenMP, TCP/IP Sockets |
+| **Machine Learning** | TensorFlow, Audio Classification (YAMNet, BirdNET), Real-Time Inference Pipelines, Human-in-the-Loop Labeling, Precision Evaluation |
+| **Specialized** | Applied Cryptography (PKI, X.509, RFC 3161, OCSP), Pthreads, OpenMP, TCP/IP Sockets, Embedded C (ESP32, ESP-IDF, I2S), 3D Web Graphics (three.js) |
 | **Practices** | Data Structures & Algorithms, OOP, SOLID, REST APIs, CI/CD, Agile/Scrum |
 
 ---
 
 ## Work Experience
+
+### Co-Founder & Principal Software Engineer
+
+**Itöri — AI Bioacoustic Forest Monitoring (student startup), Costa Rica** · Dec 2026 – Present
+
+Co-founded Itöri with two classmates: low-cost acoustic nodes in the forest and AI that recognizes chainsaws, gunshots, and vehicles and inventories bird species, for park rangers and private reserves in Costa Rica. I own the software end to end. Itöri is a national finalist in Costa Rica for GSSC 2027, a global student startup competition.
+
+- Built the Python/FastAPI server that ingests live 16 kHz audio from the nodes, classifies ~1-second windows with YAMNet, and raises alerts through smoothing, impulse, and cooldown rules designed against false alarms from thunder and howler monkeys.
+- Added BirdNET species detection with a local, weekly geographic filter, and designed ranger feedback (confirmed, not found, false) and field tools so people verify the AI and results are reported as human-verified precision.
+- Built a digital twin: a virtual node fleet fed by real recordings that streams exactly like the firmware, so the AI, the app, and a live Server-Sent Events dashboard can be tested and demoed without hardware.
+- Built the Expo/React Native app in TypeScript (reserve map, species, node detail, and a review queue) with email login, scrypt hashing, hashed session tokens, invitation codes, and four roles per reserve, shipped with EAS Build.
+- Extended the ESP32 firmware in C (ESP-IDF) with an analog microphone option and a Docker build, and built the Astro product website with an interactive three.js 3D model of the node.
+- Ran an issue-first workflow across four repositories (~60 issues, 30 merged pull requests, 227 commits) with 134 automated server tests, and helped shape the product, the business model, and the competition pitch.
+
+- **Website:** [https://itori.savaldev.com](https://itori.savaldev.com).
+- **Repositories:** private (four repositories: server, app, firmware, and website).
+- **Stack:** Python, FastAPI, TensorFlow (YAMNet), BirdNET, SQLite, Server-Sent Events, pytest, TypeScript, React Native, Expo Router, EAS Build, C, ESP32, ESP-IDF, Astro, three.js, Docker, Coolify, GitHub Actions.
 
 ### Full-Stack Developer · Professional Practicum
 
