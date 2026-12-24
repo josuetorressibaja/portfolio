@@ -419,7 +419,7 @@ class TestDOMIntegrity(unittest.TestCase):
         self.assertIn('alt="Loading..."', en_loader)
         self.assertIn('SYSTEM INITIALIZING', en_loader)
         self.assertIn('LOADING ASSETS...', en_loader)
-        self.assertNotIn('CARGANDO ASSETS...', en_loader)
+        self.assertNotIn('CARGANDO RECURSOS...', en_loader)
         self.assertNotIn('Cargando portafolio...', en_loader)
 
         # 2. The Spanish page (/es/) has a Spanish preloader from the first paint
@@ -427,7 +427,7 @@ class TestDOMIntegrity(unittest.TestCase):
         self.assertIn('aria-label="Cargando portafolio..."', es_loader)
         self.assertIn('alt="Cargando..."', es_loader)
         self.assertIn('INICIALIZANDO SISTEMA', es_loader)
-        self.assertIn('CARGANDO ASSETS...', es_loader)
+        self.assertIn('CARGANDO RECURSOS...', es_loader)
         self.assertNotIn('LOADING ASSETS...', es_loader)
         self.assertNotIn('Loading portfolio...', es_loader)
 
@@ -438,7 +438,7 @@ class TestDOMIntegrity(unittest.TestCase):
         self.assertIn('loader_alt: "Loading..."', trans_code)
 
         self.assertIn('loader_init: "INICIALIZANDO SISTEMA"', trans_code)
-        self.assertIn('loader_status: "CARGANDO ASSETS..."', trans_code)
+        self.assertIn('loader_status: "CARGANDO RECURSOS..."', trans_code)
         self.assertIn('loader_aria: "Cargando portafolio..."', trans_code)
         self.assertIn('loader_alt: "Cargando..."', trans_code)
 

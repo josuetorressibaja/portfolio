@@ -718,7 +718,7 @@ export const I18N = {
         aria_gh_mivueltica: "Ver los repositorios de Mi VuelTica en GitHub",
         aria_gh_microscope: "Ver repositorio de Virtual Microscope en GitHub",
         loader_init: "INICIALIZANDO SISTEMA",
-        loader_status: "CARGANDO ASSETS...",
+        loader_status: "CARGANDO RECURSOS...",
         loader_aria: "Cargando portafolio...",
         loader_alt: "Cargando...",
         adv_node_tooltips: [
