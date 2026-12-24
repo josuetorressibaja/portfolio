@@ -950,6 +950,7 @@
       backdrop-filter: blur(8px) !important;
       -webkit-backdrop-filter: blur(8px) !important;
       transition: opacity 0.25s ease, visibility 0.25s ease;
+      touch-action: pan-y pinch-zoom; /* horizontal swipes change the photo */
     }
     #image-lightbox-modal.hidden {
       opacity: 0;
