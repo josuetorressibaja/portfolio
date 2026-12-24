@@ -138,7 +138,15 @@
 
     if (!modal || !lightboxImg || !lightboxCaption) return;
 
+    var navPrev = document.getElementById('lightbox-prev');
+    var navNext = document.getElementById('lightbox-next');
+    var prevPhotoBtn = document.getElementById('lightbox-prev-btn');
+    var nextPhotoBtn = document.getElementById('lightbox-next-btn');
+
     var openToken = 0;
+    // Photos that belong together (one gallery or one project) and the one on screen.
+    var group = [];
+    var groupIndex = 0;
 
     function openModal(src, captionKey, captionEl, img, locUrl, locKey, locFallback) {
       var isMobile = window.innerWidth < 640;
@@ -237,19 +245,69 @@
       }, 250);
     }
 
+    // Cards show a lighter copy; the viewer opens the full-resolution photo.
+    function fullSrc(trigger) {
+      var img = trigger.querySelector('img');
+      return img ? (img.getAttribute('data-full-src') || img.getAttribute('src')) : '';
+    }
+
+    function showTrigger(trigger) {
+      var captionEl = trigger.querySelector('span[data-i18n]');
+      openModal(
+        fullSrc(trigger),
+        captionEl ? captionEl.getAttribute('data-i18n') : null,
+        captionEl,
+        trigger.querySelector('img'),
+        trigger.getAttribute('data-location-url'),
+        trigger.getAttribute('data-location-key'),
+        trigger.getAttribute('data-location-name')
+      );
+    }
+
+    function neighbor(step) {
+      return (groupIndex + step + group.length) % group.length;
+    }
+
+    function preloadNeighbors() {
+      if (group.length < 2) return;
+      [neighbor(1), neighbor(-1)].forEach(function (i) {
+        new Image().src = fullSrc(group[i]);
+      });
+    }
+
+    // Moves inside the group, wrapping around at the ends like the carousel. The current photo and
+    // its caption stay until the next photo has loaded, so they always change together.
+    function stepPhoto(step) {
+      if (group.length < 2 || modal.classList.contains('hidden')) return;
+      groupIndex = neighbor(step);
+      var target = group[groupIndex];
+      var token = ++openToken;
+      var loader = new Image();
+      loader.onload = loader.onerror = function () {
+        if (token !== openToken) return;
+        document.documentElement.style.cursor = '';
+        showTrigger(target);
+        preloadNeighbors();
+      };
+      document.documentElement.style.cursor = 'progress';
+      loader.src = fullSrc(target);
+    }
+
+    if (prevPhotoBtn) prevPhotoBtn.addEventListener('click', function () { stepPhoto(-1); });
+    if (nextPhotoBtn) nextPhotoBtn.addEventListener('click', function () { stepPhoto(1); });
+
     var triggers = document.querySelectorAll('.lightbox-trigger');
     triggers.forEach(function (trigger) {
       function handleTrigger() {
-        var img = trigger.querySelector('img');
-        if (!img) return;
-        // Cards show a lighter copy; the viewer opens the full-resolution photo.
-        var src = img.getAttribute('data-full-src') || img.getAttribute('src');
-        var captionEl = trigger.querySelector('span[data-i18n]');
-        var captionKey = captionEl ? captionEl.getAttribute('data-i18n') : null;
-        var locUrl = trigger.getAttribute('data-location-url');
-        var locKey = trigger.getAttribute('data-location-key');
-        var locFallback = trigger.getAttribute('data-location-name');
-        openModal(src, captionKey, captionEl, img, locUrl, locKey, locFallback);
+        if (!trigger.querySelector('img')) return;
+        var container = trigger.closest('[data-photo-group]');
+        group = container ? Array.prototype.slice.call(container.querySelectorAll('.lightbox-trigger')) : [trigger];
+        groupIndex = group.indexOf(trigger);
+        [navPrev, navNext].forEach(function (nav) {
+          if (nav) nav.classList.toggle('hidden', group.length < 2);
+        });
+        showTrigger(trigger);
+        preloadNeighbors();
       }
 
       trigger.addEventListener('click', handleTrigger);
@@ -278,8 +336,13 @@
     // Backdrop click-to-dismiss disabled per user request
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
         closeModal();
+      } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && group.length > 1 &&
+                 !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+        e.preventDefault();
+        stepPhoto(e.key === 'ArrowLeft' ? -1 : 1);
       }
     });
 

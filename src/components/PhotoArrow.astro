@@ -1,0 +1,10 @@
+---
+// Previous/next photo button, shared by the landscape carousel and the full-screen viewer.
+import { useTranslations } from '../i18n/index.js';
+
+const { id, direction, label } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+---
+<button id={id} type="button" aria-label={t[label]} data-i18n-aria={label} class="pixel-btn pixel-btn-icon pixel-corners-btn p-2 text-slate-300 hover:text-white">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={direction === 'prev' ? 'M15 19l-7-7 7-7' : 'M9 5l7 7-7 7'}></path></svg>
+</button>

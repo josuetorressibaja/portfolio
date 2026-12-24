@@ -1030,6 +1030,24 @@
       box-shadow: inset 0 0 0 2px #0284c7, 4px 4px 0px 0px #cbd5e1 !important;
     }
 
+    /* Lightbox arrows: fixed spots beside the 56rem (max-w-4xl) viewer, so they do not move when the
+       next photo has another shape. On narrow screens they sit over the photo's edges. */
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .lightbox-nav.hidden {
+      display: none;
+    }
+    #lightbox-prev {
+      left: max(1rem, calc(50% - 28rem - 3.5rem));
+    }
+    #lightbox-next {
+      right: max(1rem, calc(50% - 28rem - 3.5rem));
+    }
+
     /* Lightbox stepped location pill */
     #image-lightbox-modal #lightbox-location-link {
       position: relative;
