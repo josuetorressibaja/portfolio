@@ -2185,16 +2185,6 @@
         scroll-margin-top: 4.5rem;
       }
     }
-    /* Tablet Light Mode: Skills Section (Section 04) vertical dividers match horizontal border color (#e2e8f0) */
-    @media (min-width: 768px) and (max-width: 1279px) {
-      html.light #skills .md\:divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]),
-      html.light #skills .md\:divide-x > :not([hidden]) ~ :not([hidden]),
-      html.light #skills [class*="divide-"] > :not([hidden]) ~ :not([hidden]),
-      html.light #skills [class*="divide-"] > * {
-        border-color: var(--light-border) !important;
-      }
-    }
-
     /* Education cards on phones (< 480px): long title words like "Conversational" are wider than the
        column left beside the status badge, so the badge moves to its own line, under the title. */
     @media (max-width: 479px) {

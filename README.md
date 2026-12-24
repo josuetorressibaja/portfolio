@@ -228,7 +228,7 @@ portfolio/
 │   └── sitemap.xml                                         # Sitemap with the English and Spanish pages
 ├── src/
 │   ├── components/
-│   │   ├── sections/                                       # Hero, About, Experience, Education, Skills, Projects, AI, Mindset, Interests, Contact
+│   │   ├── sections/                                       # Hero, About, Experience, Education, Skills, Projects, Mindset, Interests, Contact
 │   │   ├── Portfolio.astro                                 # The whole page, composed from the sections
 │   │   ├── Navbar.astro                                    # Navigation, theme toggle & language switch
 │   │   ├── LanguageSwitch.astro                            # EN/ES links between / and /es/
