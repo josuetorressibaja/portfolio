@@ -296,6 +296,23 @@
     if (prevPhotoBtn) prevPhotoBtn.addEventListener('click', function () { stepPhoto(-1); });
     if (nextPhotoBtn) nextPhotoBtn.addEventListener('click', function () { stepPhoto(1); });
 
+    // Swipe with one finger. Pinching, dragging a zoomed-in photo and mostly vertical moves are not swipes.
+    var swipeStart = null;
+    modal.addEventListener('touchstart', function (e) {
+      var zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
+      swipeStart = (e.touches.length === 1 && !zoomed)
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+        : null;
+    }, { passive: true });
+    modal.addEventListener('touchcancel', function () { swipeStart = null; }, { passive: true });
+    modal.addEventListener('touchend', function (e) {
+      if (!swipeStart) return;
+      var dx = e.changedTouches[0].clientX - swipeStart.x;
+      var dy = e.changedTouches[0].clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) stepPhoto(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
     var triggers = document.querySelectorAll('.lightbox-trigger');
     triggers.forEach(function (trigger) {
       function handleTrigger() {

@@ -142,7 +142,7 @@ Desktop administration platform that digitizes microscopy workflows and manages 
 - **Dual-Language Architecture (EN / ES):** Each language is pre-rendered as its own page, English at `/` and Spanish at `/es/`, with its own title, description, canonical address, and `hreflang` alternates. The language switch, the saved preference, and the `?lang=en|es` URL parameter take visitors to the matching page, and every `aria-label`, tooltip, and alt text is translated.
 - **Adaptive Theme Engine:** Dark and Light themes with custom retro color palettes, a remembered choice (dark by default), and a light mode built on soft cool-gray surfaces instead of pure white, so it is easy on the eyes.
 - **Cross-Platform Responsive and Accessible:** Optimized for devices ranging from mobile (360px – 414px) and tablet (768px – 834px) to widescreen desktop, adhering to semantic HTML, keyboard navigation, and WCAG contrast guidelines.
-- **Interactive Galleries and Lightbox:** Custom carousels and a full-screen image inspection modal with geolocation metadata and photography details. Cards load 1000 px copies from each photo folder's `thumbs/` and decode them asynchronously; the modal opens the full-resolution photo. Photos of the same gallery or project can be browsed there with on-screen arrows or the left and right arrow keys.
+- **Interactive Galleries and Lightbox:** Custom carousels and a full-screen image inspection modal with geolocation metadata and photography details. Cards load 1000 px copies from each photo folder's `thumbs/` and decode them asynchronously; the modal opens the full-resolution photo. Photos of the same gallery or project can be browsed there with on-screen arrows, the left and right arrow keys, or a swipe.
 
 ---
 
