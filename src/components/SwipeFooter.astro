@@ -1,0 +1,10 @@
+---
+// Phone-only row under a [data-carousel] gallery: swipe hint and dots (lightbox.js fills them).
+import { useTranslations } from '../i18n/index.js';
+
+const t = useTranslations(Astro.currentLocale);
+---
+<div class="sm:hidden flex items-center justify-between gap-3 mt-4 px-1">
+  <span data-i18n="photo_swipe_hint" class="text-[11px] font-mono text-slate-400">{t.photo_swipe_hint}</span>
+  <div data-carousel-dots class="flex items-center gap-1.5 shrink-0"></div>
+</div>

@@ -40,6 +40,9 @@ const t = useTranslations(Astro.currentLocale);
     <div id="lightbox-content-box" class="relative pixel-corners-photo overflow-hidden flex items-center justify-center max-w-full">
       <img id="lightbox-img" src="" alt="" class="w-auto h-auto max-w-full object-contain pixel-corners-photo">
     </div>
+
+    <!-- Phones: swipe hint instead of the arrows -->
+    <p id="lightbox-swipe-hint" data-i18n="photo_swipe_hint" class="hidden sm:hidden mt-3 text-[11px] font-mono text-slate-300 text-center">{t.photo_swipe_hint}</p>
   </div>
 
   <!-- Previous/next photo: only shown when the open photo belongs to a group of two or more -->

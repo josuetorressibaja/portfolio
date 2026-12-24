@@ -1,6 +1,7 @@
 ---
 import { useTranslations } from '../../i18n/index.js';
 import PhotoArrow from '../PhotoArrow.astro';
+import SwipeFooter from '../SwipeFooter.astro';
 
 const t = useTranslations(Astro.currentLocale);
 ---
@@ -44,12 +45,12 @@ const t = useTranslations(Astro.currentLocale);
       <p data-i18n="interests_photo_desc" class="text-slate-300 text-sm leading-relaxed mb-6">{t.interests_photo_desc}</p>
 
       <!-- Responsive 6-Photo Carousel with Auto-sliding and Grid Styling -->
-      <div id="photo-carousel-container" class="relative group/carousel">
+      <div id="photo-carousel-container" data-carousel data-dot-class="bg-cyan-400" class="relative group/carousel">
         
         <!-- Outer Viewport -->
         <div class="overflow-hidden py-3 -my-3">
           <!-- Sliding Track -->
-          <div id="photo-carousel-track" data-photo-group class="flex transition-transform duration-500 ease-out">
+          <div id="photo-carousel-track" data-carousel-track data-photo-group class="flex transition-transform duration-500 ease-out">
             
             <!-- Slide 1: 1.jpg -->
             <div class="w-full sm:w-1/3 flex-shrink-0 px-2 sm:px-2.5">
@@ -140,17 +141,18 @@ const t = useTranslations(Astro.currentLocale);
 
         <!-- Carousel Controls & Indicators Footer -->
         <div class="flex items-center justify-between mt-5 px-1">
-          <!-- Prev/Next Navigation Buttons -->
-          <div class="flex items-center gap-2">
+          <!-- Phones: swipe hint. From 640px: Prev/Next Navigation Buttons -->
+          <span data-i18n="photo_swipe_hint" class="sm:hidden text-[11px] font-mono text-slate-400">{t.photo_swipe_hint}</span>
+          <div class="hidden sm:flex items-center gap-2">
             <PhotoArrow id="photo-prev-btn" direction="prev" label="aria_prev_photos" />
             <PhotoArrow id="photo-next-btn" direction="next" label="aria_next_photos" />
-            <span class="text-[11px] font-mono text-slate-400 ml-1.5 hidden sm:inline">
+            <span class="text-[11px] font-mono text-slate-400 ml-1.5">
               <span data-i18n="interests_carousel_note">{t.interests_carousel_note}</span>
             </span>
           </div>
 
           <!-- Dots Indicator Container -->
-          <div id="photo-dots-container" class="flex items-center gap-1.5"></div>
+          <div id="photo-dots-container" data-carousel-dots class="flex items-center gap-1.5"></div>
         </div>
 
       </div>
@@ -184,26 +186,31 @@ const t = useTranslations(Astro.currentLocale);
 
       <p data-i18n-html="interests_crafts_desc" class="text-slate-300 text-sm leading-relaxed mb-6"><Fragment set:html={t.interests_crafts_desc} /></p>
 
-      <!-- 1x3 Handicrafts Grid -->
-      <div data-photo-group class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-        <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[4/3] sm:aspect-[3/4] shadow-md transition-all hover:border-amber-500/50" role="button" tabindex="0" aria-label={t.aria_view_figure} data-i18n-aria="aria_view_figure">
-          <img src="/img/handicrafts/thumbs/1.jpg" data-full-src="/img/handicrafts/1.jpg" decoding="async" alt="Handcrafted miniature sculptures: Stitch, Pikachu, Capybara, Cat, Dragon pencil toppers" class="w-full h-full object-cover object-center transition-all duration-300">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <span data-i18n="interests_crafts_img1" class="text-xs font-semibold text-white drop-shadow">{t.interests_crafts_img1}</span>
+      <!-- Handicrafts: 1x3 grid, one-photo carousel on phones -->
+      <div data-carousel data-dot-class="bg-amber-400">
+        <div class="overflow-hidden sm:overflow-visible">
+          <div data-carousel-track data-photo-group class="flex gap-4 transition-transform duration-500 ease-out sm:grid sm:grid-cols-3 sm:gap-5">
+            <div class="lightbox-trigger group w-full shrink-0 relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[4/3] sm:aspect-[3/4] shadow-md transition-all hover:border-amber-500/50" role="button" tabindex="0" aria-label={t.aria_view_figure} data-i18n-aria="aria_view_figure">
+              <img src="/img/handicrafts/thumbs/1.jpg" data-full-src="/img/handicrafts/1.jpg" decoding="async" alt="Handcrafted miniature sculptures: Stitch, Pikachu, Capybara, Cat, Dragon pencil toppers" class="w-full h-full object-cover object-center transition-all duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                <span data-i18n="interests_crafts_img1" class="text-xs font-semibold text-white drop-shadow">{t.interests_crafts_img1}</span>
+              </div>
+            </div>
+            <div class="lightbox-trigger group w-full shrink-0 relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[4/3] sm:aspect-[3/4] shadow-md transition-all hover:border-amber-500/50" role="button" tabindex="0" aria-label={t.aria_view_figure} data-i18n-aria="aria_view_figure">
+              <img src="/img/handicrafts/thumbs/2.jpg" data-full-src="/img/handicrafts/2.jpg" decoding="async" alt="Handcrafted sculptures: Toothless, Spider-Man and Unicorn" class="w-full h-full object-cover object-center transition-all duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                <span data-i18n="interests_crafts_img2" class="text-xs font-semibold text-white drop-shadow">{t.interests_crafts_img2}</span>
+              </div>
+            </div>
+            <div class="lightbox-trigger group w-full shrink-0 relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[4/3] sm:aspect-[3/4] shadow-md transition-all hover:border-amber-500/50" role="button" tabindex="0" aria-label={t.aria_view_figure} data-i18n-aria="aria_view_figure">
+              <img src="/img/handicrafts/thumbs/3.jpg" data-full-src="/img/handicrafts/3.jpg" decoding="async" alt="Handcrafted sculpture: Commemorative anniversary reading owl on a pencil for library celebration" class="w-full h-full object-cover object-center transition-all duration-300">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                <span data-i18n="interests_crafts_img3" class="text-xs font-semibold text-white drop-shadow">{t.interests_crafts_img3}</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[4/3] sm:aspect-[3/4] shadow-md transition-all hover:border-amber-500/50" role="button" tabindex="0" aria-label={t.aria_view_figure} data-i18n-aria="aria_view_figure">
-          <img src="/img/handicrafts/thumbs/2.jpg" data-full-src="/img/handicrafts/2.jpg" decoding="async" alt="Handcrafted sculptures: Toothless, Spider-Man and Unicorn" class="w-full h-full object-cover object-center transition-all duration-300">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <span data-i18n="interests_crafts_img2" class="text-xs font-semibold text-white drop-shadow">{t.interests_crafts_img2}</span>
-          </div>
-        </div>
-        <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[4/3] sm:aspect-[3/4] shadow-md transition-all hover:border-amber-500/50" role="button" tabindex="0" aria-label={t.aria_view_figure} data-i18n-aria="aria_view_figure">
-          <img src="/img/handicrafts/thumbs/3.jpg" data-full-src="/img/handicrafts/3.jpg" decoding="async" alt="Handcrafted sculpture: Commemorative anniversary reading owl on a pencil for library celebration" class="w-full h-full object-cover object-center transition-all duration-300">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-            <span data-i18n="interests_crafts_img3" class="text-xs font-semibold text-white drop-shadow">{t.interests_crafts_img3}</span>
-          </div>
-        </div>
+        <SwipeFooter />
       </div>
     
         </div>
