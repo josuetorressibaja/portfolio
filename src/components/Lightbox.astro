@@ -1,5 +1,6 @@
 ---
 import { useTranslations } from '../i18n/index.js';
+import PhotoArrow from './PhotoArrow.astro';
 
 const t = useTranslations(Astro.currentLocale);
 ---
@@ -39,5 +40,13 @@ const t = useTranslations(Astro.currentLocale);
     <div id="lightbox-content-box" class="relative pixel-corners-photo overflow-hidden flex items-center justify-center max-w-full">
       <img id="lightbox-img" src="" alt="" class="w-auto h-auto max-w-full object-contain pixel-corners-photo">
     </div>
+  </div>
+
+  <!-- Previous/next photo: only shown when the open photo belongs to a group of two or more -->
+  <div id="lightbox-prev" class="lightbox-nav hidden">
+    <PhotoArrow id="lightbox-prev-btn" direction="prev" label="aria_prev_photo" />
+  </div>
+  <div id="lightbox-next" class="lightbox-nav hidden">
+    <PhotoArrow id="lightbox-next-btn" direction="next" label="aria_next_photo" />
   </div>
 </div>

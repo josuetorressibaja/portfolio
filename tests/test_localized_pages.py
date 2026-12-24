@@ -234,6 +234,29 @@ class TestLocalizedPages(unittest.TestCase):
                 self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "projects", path)))
                 self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "projects", "thumbs", path)))
 
+    def test_photo_groups(self):
+        """Verify every family of photos is grouped for the viewer's arrows, and single photos are not."""
+        for lang, page in self.pages.items():
+            groups, stack = [], []
+            for tag in re.finditer(r"<(/?)div\b([^>]*)>", page):
+                if tag.group(1):
+                    stack.pop()
+                    continue
+                stack.append(len(groups) if "data-photo-group" in tag.group(2) else None)
+                if stack[-1] is not None:
+                    groups.append(0)
+                if "lightbox-trigger" in tag.group(2):
+                    owner = next((g for g in reversed(stack) if g is not None), None)
+                    if owner is None:
+                        groups.append(-1)
+                    else:
+                        groups[owner] += 1
+            # Orientation Office, three projects, landscapes and handicrafts; the profile and LASCE photos stand alone.
+            self.assertEqual([g for g in groups if g != -1], [3, 2, 2, 2, 6, 3], f"photo groups on the '{lang}' page")
+            self.assertEqual(groups.count(-1), 2, f"single photos on the '{lang}' page")
+            for btn in ("lightbox-prev-btn", "lightbox-next-btn"):
+                self.assertEqual(page.count(f'id="{btn}"'), 1)
+
     def test_sitemap_lists_both_languages(self):
         """Verify the sitemap lists / and /es/ with their hreflang alternates."""
         with open(os.path.join(PUBLIC_DIR, "sitemap.xml"), "r", encoding="utf-8") as f:

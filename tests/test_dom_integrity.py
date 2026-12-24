@@ -207,7 +207,7 @@ class TestDOMIntegrity(unittest.TestCase):
         for btn in self.collector.buttons:
             has_aria = "aria-label" in btn or "aria-labelledby" in btn or "title" in btn
             btn_id = btn.get("id", "")
-            if btn_id in ["copy-email-btn", "theme-toggle-btn", "theme-toggle-mobile", "lightbox-close-btn", "rail-exit-btn", "dialogue-close-btn", "dialogue-mute-btn"]:
+            if btn_id in ["copy-email-btn", "theme-toggle-btn", "theme-toggle-mobile", "lightbox-close-btn", "lightbox-prev-btn", "lightbox-next-btn", "photo-prev-btn", "photo-next-btn", "rail-exit-btn", "dialogue-close-btn", "dialogue-mute-btn"]:
                 self.assertTrue(has_aria, f"Icon button id='{btn_id}' missing aria-label or title for accessibility")
 
     def test_audio_suppressed_during_preloader(self):
