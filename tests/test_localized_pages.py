@@ -212,7 +212,7 @@ class TestLocalizedPages(unittest.TestCase):
                 self.assertIn(html.escape(strings[key], quote=False), projects, f"{key} missing on the '{lang}' page")
 
     def test_section_order(self):
-        """Verify Projects comes right after Experience, and the AI block now lives inside Skills."""
+        """Verify Projects comes right after Experience, and AI is one of the four skill cards."""
         order = ["hero", "about", "experience", "projects", "education", "skills", "mindset", "interests", "contact"]
         for lang, page in self.pages.items():
             positions = [page.find(f'<section id="{sid}"') for sid in order]
@@ -220,7 +220,9 @@ class TestLocalizedPages(unittest.TestCase):
             self.assertEqual(positions, sorted(positions), f"sections out of order on the '{lang}' page")
             self.assertNotIn('<section id="ai"', page)
             skills = page.split('<section id="skills"')[1].split("</section>")[0]
-            self.assertIn('id="ai"', skills, f"the AI block should sit inside Skills on the '{lang}' page")
+            self.assertIn('<div id="ai" class="card-hover', skills, f"AI should be one more skill card on the '{lang}' page")
+            self.assertEqual(skills.count('<div class="terminal-header">'), 4)
+            self.assertEqual([ul.count('<li ') for ul in skills.split('<ul ')[1:]], [6, 6, 6, 6])
 
     def test_featured_project_screenshots(self):
         """Verify the three main projects show a lazy screenshot, in the page's language when the app has one."""
