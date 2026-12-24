@@ -253,6 +253,20 @@
     });
 
     var targetNode = railNodes[currentAdvLevel];
+
+    // Phones hide the map, so the companion stands on a copy of the current level's icon.
+    var levelTile = document.getElementById('dialogue-level-tile');
+    if (levelTile && targetNode) {
+      levelTile.textContent = '';
+      targetNode.querySelectorAll('img').forEach(function (img) {
+        var icon = img.cloneNode();
+        icon.alt = '';
+        icon.classList.remove('w-4', 'h-4', 'sm:w-5', 'sm:h-5');
+        icon.classList.add('w-5', 'h-5');
+        levelTile.appendChild(icon);
+      });
+    }
+
     var walker = document.getElementById('rail-character-walker');
     var walkerSprite = document.getElementById('rail-character-sprite');
     var indicator = document.getElementById('rail-active-indicator');

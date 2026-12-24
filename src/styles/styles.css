@@ -1698,6 +1698,40 @@
       background: var(--light-surface-soft) !important;
     }
 
+    /* Phones: no frame around the companion, it stands on the tile of the current level */
+    #dialogue-level-tile {
+      position: relative;
+      z-index: 0;
+      background: #38bdf8;
+    }
+    #dialogue-level-tile::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      clip-path: inherit;
+      z-index: -1;
+      background: #0f172a;
+    }
+    html.light #dialogue-level-tile {
+      background: #0284c7;
+    }
+    html.light #dialogue-level-tile::before {
+      background: var(--light-surface);
+    }
+    @media (max-width: 639px) {
+      #dialogue-avatar-btn,
+      #dialogue-avatar-btn:hover,
+      html.light #dialogue-avatar-btn,
+      html.light #dialogue-avatar-btn:hover {
+        background: transparent !important;
+        clip-path: none;
+        filter: none !important;
+      }
+      #dialogue-avatar-btn::before {
+        display: none;
+      }
+    }
+
     .rail-node {
       border: none !important;
       position: relative;

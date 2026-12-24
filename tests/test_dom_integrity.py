@@ -162,6 +162,7 @@ class TestDOMIntegrity(unittest.TestCase):
             "dialogue-text",
             "dialogue-avatar-btn",
             "dialogue-avatar-sprite",
+            "dialogue-level-tile",
             "dialogue-mute-btn",
             "dialogue-mute-img",
             "dialogue-close-btn",
