@@ -66,13 +66,13 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
 
           <!-- Screenshots: stacked beside the text on wide screens (as wide as the two buttons), side by side under the title on phones -->
           <div data-photo-group class="lg:col-start-2 lg:row-start-1 lg:row-span-4 self-start grid grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4 mb-5 lg:mb-0">
-            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p3.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+            <div class={`lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all ${shots.p3.accent}`} role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
               <img src={`/img/projects/thumbs/${shot('p3', 1)}`} data-full-src={`/img/projects/${shot('p3', 1)}`} loading="lazy" decoding="async" alt={t.p3_img1_caption} class="w-full h-full object-cover object-top transition-all duration-300">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
                 <span data-i18n="p3_img1_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p3_img1_caption}</span>
               </div>
             </div>
-            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p3.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+            <div class={`lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all ${shots.p3.accent}`} role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
               <img src={`/img/projects/thumbs/${shot('p3', 2)}`} data-full-src={`/img/projects/${shot('p3', 2)}`} loading="lazy" decoding="async" alt={t.p3_img2_caption} class="w-full h-full object-cover object-top transition-all duration-300">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
                 <span data-i18n="p3_img2_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p3_img2_caption}</span>
@@ -153,13 +153,13 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
 
           <!-- Screenshots: stacked beside the text on wide screens (as wide as the two buttons), side by side under the title on phones -->
           <div data-photo-group class="lg:col-start-2 lg:row-start-1 lg:row-span-4 self-start grid grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4 mb-5 lg:mb-0">
-            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p6.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+            <div class={`lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all ${shots.p6.accent}`} role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
               <img src={`/img/projects/thumbs/${shot('p6', 1)}`} data-full-src={`/img/projects/${shot('p6', 1)}`} loading="lazy" decoding="async" alt={t.p6_img1_caption} class="w-full h-full object-cover object-top transition-all duration-300">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
                 <span data-i18n="p6_img1_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p6_img1_caption}</span>
               </div>
             </div>
-            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p6.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+            <div class={`lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all ${shots.p6.accent}`} role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
               <img src={`/img/projects/thumbs/${shot('p6', 2)}`} data-full-src={`/img/projects/${shot('p6', 2)}`} loading="lazy" decoding="async" alt={t.p6_img2_caption} class="w-full h-full object-cover object-top transition-all duration-300">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
                 <span data-i18n="p6_img2_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p6_img2_caption}</span>
@@ -240,13 +240,13 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
 
           <!-- Screenshots: stacked beside the text on wide screens (as wide as the two buttons), side by side under the title on phones -->
           <div data-photo-group class="lg:col-start-2 lg:row-start-1 lg:row-span-4 self-start grid grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4 mb-5 lg:mb-0">
-            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p5.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+            <div class={`lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all ${shots.p5.accent}`} role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
               <img src={`/img/projects/thumbs/${shot('p5', 1)}`} data-full-src={`/img/projects/${shot('p5', 1)}`} loading="lazy" decoding="async" alt={t.p5_img1_caption} class="w-full h-full object-cover object-top transition-all duration-300">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
                 <span data-i18n="p5_img1_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p5_img1_caption}</span>
               </div>
             </div>
-            <div class="lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all {shots.p5.accent}" role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
+            <div class={`lightbox-trigger group relative pixel-corners-sm overflow-hidden border border-slate-800 bg-slate-950 aspect-[16/10] shadow-md transition-all ${shots.p5.accent}`} role="button" tabindex="0" aria-label={t.aria_view_image} data-i18n-aria="aria_view_image">
               <img src={`/img/projects/thumbs/${shot('p5', 2)}`} data-full-src={`/img/projects/${shot('p5', 2)}`} loading="lazy" decoding="async" alt={t.p5_img2_caption} class="w-full h-full object-cover object-top transition-all duration-300">
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
                 <span data-i18n="p5_img2_caption" class="text-[11px] leading-snug font-semibold text-white drop-shadow">{t.p5_img2_caption}</span>
