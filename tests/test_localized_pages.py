@@ -234,6 +234,18 @@ class TestLocalizedPages(unittest.TestCase):
                 self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "projects", path)))
                 self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "projects", "thumbs", path)))
 
+    def test_cards_share_one_label_style(self):
+        """Verify every role and project card opens with the same coloured label, each role in its own accent."""
+        label = re.compile(r'pixel-corners-btn bg-slate-900 border border-(\w+)-500/40 text-\1-400 [^"]*font-mono"[^>]*>\s*<span class="[^"]*bg-\1-400 animate-pulse shrink-0"[^>]*></span>\s*<span data-i18n="(\w+)"')
+        for lang, page in self.pages.items():
+            self.assertNotIn(".accent}", page, f"an accent class was not interpolated on the '{lang}' page")
+            found = {}
+            for sid in ("experience", "projects"):
+                section = page.split(f'<section id="{sid}"')[1].split("</section>")[0]
+                found[sid] = [(key, color) for color, key in label.findall(section)]
+            self.assertEqual(found["experience"], [("itori_badge", "amber"), ("lasce_type", "cyan"), ("experience_type", "emerald")])
+            self.assertEqual([key for key, _ in found["projects"]], ["p3_type", "p6_type", "p5_type", "p4_type", "p1_type", "p0_type"])
+
     def test_photo_groups(self):
         """Verify every family of photos is grouped for the viewer's arrows, and single photos are not."""
         for lang, page in self.pages.items():

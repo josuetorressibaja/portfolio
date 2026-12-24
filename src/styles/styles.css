@@ -346,6 +346,16 @@
       filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.55)) drop-shadow(3px 3px 0px rgba(15, 23, 42, 0.95)) !important;
       transform: translateY(-2px);
     }
+    .lightbox-trigger.pixel-corners-sm.hover\:border-emerald-500\/50:hover {
+      background: #34d399 !important;
+      filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.55)) drop-shadow(3px 3px 0px rgba(15, 23, 42, 0.95)) !important;
+      transform: translateY(-2px);
+    }
+    .lightbox-trigger.pixel-corners-sm.hover\:border-rose-500\/50:hover {
+      background: #fb7185 !important;
+      filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.55)) drop-shadow(3px 3px 0px rgba(15, 23, 42, 0.95)) !important;
+      transform: translateY(-2px);
+    }
     html.light .lightbox-trigger.pixel-corners-sm {
       background: #cbd5e1 !important;
       filter: drop-shadow(2px 2px 0px rgba(148, 163, 184, 0.5));
@@ -362,6 +372,14 @@
     html.light .lightbox-trigger.pixel-corners-sm.hover\:border-amber-500\/50:hover {
       background: #d97706 !important;
       filter: drop-shadow(0 0 12px rgba(217, 119, 6, 0.4)) drop-shadow(2px 2px 0px rgba(148, 163, 184, 0.6)) !important;
+    }
+    html.light .lightbox-trigger.pixel-corners-sm.hover\:border-emerald-500\/50:hover {
+      background: #059669 !important;
+      filter: drop-shadow(0 0 12px rgba(5, 150, 105, 0.4)) drop-shadow(2px 2px 0px rgba(148, 163, 184, 0.6)) !important;
+    }
+    html.light .lightbox-trigger.pixel-corners-sm.hover\:border-rose-500\/50:hover {
+      background: #e11d48 !important;
+      filter: drop-shadow(0 0 12px rgba(225, 29, 72, 0.4)) drop-shadow(2px 2px 0px rgba(148, 163, 184, 0.6)) !important;
     }
 
 
