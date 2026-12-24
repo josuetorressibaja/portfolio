@@ -271,6 +271,16 @@ class TestLocalizedPages(unittest.TestCase):
             for btn in ("lightbox-prev-btn", "lightbox-next-btn"):
                 self.assertEqual(page.count(f'id="{btn}"'), 1)
 
+    def test_phone_carousels(self):
+        """Verify the galleries of three or more photos are carousels with dots and a swipe hint."""
+        for lang, page in self.pages.items():
+            galleries = page.split("<div data-carousel ")[1:] + page.split('id="photo-carousel-container" data-carousel ')[1:]
+            self.assertEqual(len(galleries), 3, f"carousels on the '{lang}' page")
+            for part in ("data-carousel-track", "data-carousel-dots"):
+                self.assertEqual(len(re.findall(rf"\s{part}[\s>]", page)), 3, f"{part} on the '{lang}' page")
+            # One hint per carousel and one in the full-screen viewer
+            self.assertEqual(page.count('data-i18n="photo_swipe_hint"'), 4)
+
     def test_sitemap_lists_both_languages(self):
         """Verify the sitemap lists / and /es/ with their hreflang alternates."""
         with open(os.path.join(PUBLIC_DIR, "sitemap.xml"), "r", encoding="utf-8") as f:

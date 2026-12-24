@@ -6,13 +6,33 @@
 (function () {
   'use strict';
 
-  function initPhotoCarousel() {
-    var track = document.getElementById('photo-carousel-track');
-    var prevBtn = document.getElementById('photo-prev-btn');
-    var nextBtn = document.getElementById('photo-next-btn');
-    var container = document.getElementById('photo-carousel-container');
-    var dotsContainer = document.getElementById('photo-dots-container');
-    if (!track || !container) return;
+  // Horizontal one-finger swipe. Pinching, panning a zoomed-in page and mostly vertical moves do not count.
+  function onSwipe(el, handler) {
+    var start = null;
+    el.addEventListener('touchstart', function (e) {
+      var zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
+      start = (e.touches.length === 1 && !zoomed)
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+        : null;
+    }, { passive: true });
+    el.addEventListener('touchcancel', function () { start = null; }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (!start) return;
+      var dx = e.changedTouches[0].clientX - start.x;
+      var dy = e.changedTouches[0].clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) handler(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  // Three photos at a time from 640px (a gallery of three then stays still, as a grid) and one on phones.
+  function initPhotoCarousel(container) {
+    var track = container.querySelector('[data-carousel-track]');
+    var prevBtn = container.querySelector('#photo-prev-btn');
+    var nextBtn = container.querySelector('#photo-next-btn');
+    var dotsContainer = container.querySelector('[data-carousel-dots]');
+    var activeDot = container.getAttribute('data-dot-class') || 'bg-cyan-400';
+    if (!track) return;
 
     var totalItems = track.children.length;
     var currentIndex = 0;
@@ -36,7 +56,7 @@
           dot.type = 'button';
           dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
           dot.className = 'h-2 rounded-full transition-all ' +
-            (idx === currentIndex ? 'bg-cyan-400 w-5' : 'bg-slate-700 hover:bg-slate-500 w-2');
+            (idx === currentIndex ? activeDot + ' w-5' : 'bg-slate-700 hover:bg-slate-500 w-2');
           dot.addEventListener('click', function () {
             goToSlide(idx);
           });
@@ -46,18 +66,19 @@
     }
 
     function updateCarousel() {
-      var visible = getVisibleCards();
       var max = getMaxIndex();
       if (currentIndex > max) currentIndex = max;
-      var firstSlide = track.children[0];
-      var slideWidth = firstSlide ? firstSlide.getBoundingClientRect().width : 0;
-      track.style.transform = slideWidth > 0 ? 'translateX(-' + (currentIndex * slideWidth) + 'px)' : 'translateX(0)';
+      // Distance between slides, so any gap between them counts too.
+      var step = track.children.length > 1
+        ? track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left
+        : 0;
+      track.style.transform = currentIndex > 0 ? 'translateX(-' + (currentIndex * step) + 'px)' : 'none';
 
       if (dotsContainer) {
         var dots = dotsContainer.children;
         for (var i = 0; i < dots.length; i++) {
           if (i === currentIndex) {
-            dots[i].className = 'w-5 h-2 rounded-full bg-cyan-400 transition-all';
+            dots[i].className = 'w-5 h-2 rounded-full transition-all ' + activeDot;
           } else {
             dots[i].className = 'w-2 h-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all';
           }
@@ -93,24 +114,10 @@
     if (nextBtn) nextBtn.addEventListener('click', nextSlide);
     if (prevBtn) prevBtn.addEventListener('click', prevSlide);
 
-    var touchStartX = 0;
-    var touchEndX = 0;
-    container.addEventListener('touchstart', function (e) {
-      if (e.changedTouches && e.changedTouches[0]) {
-        touchStartX = e.changedTouches[0].screenX;
-      }
-    }, { passive: true });
-
-    container.addEventListener('touchend', function (e) {
-      if (e.changedTouches && e.changedTouches[0]) {
-        touchEndX = e.changedTouches[0].screenX;
-        var diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 40) {
-          if (diff > 0) nextSlide();
-          else prevSlide();
-        }
-      }
-    }, { passive: true });
+    onSwipe(container, function (step) {
+      if (step > 0) nextSlide();
+      else prevSlide();
+    });
 
     var resizeTimeout;
     window.addEventListener('resize', function () {
@@ -140,6 +147,7 @@
 
     var navPrev = document.getElementById('lightbox-prev');
     var navNext = document.getElementById('lightbox-next');
+    var swipeHint = document.getElementById('lightbox-swipe-hint');
     var prevPhotoBtn = document.getElementById('lightbox-prev-btn');
     var nextPhotoBtn = document.getElementById('lightbox-next-btn');
 
@@ -296,22 +304,7 @@
     if (prevPhotoBtn) prevPhotoBtn.addEventListener('click', function () { stepPhoto(-1); });
     if (nextPhotoBtn) nextPhotoBtn.addEventListener('click', function () { stepPhoto(1); });
 
-    // Swipe with one finger. Pinching, dragging a zoomed-in photo and mostly vertical moves are not swipes.
-    var swipeStart = null;
-    modal.addEventListener('touchstart', function (e) {
-      var zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
-      swipeStart = (e.touches.length === 1 && !zoomed)
-        ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
-        : null;
-    }, { passive: true });
-    modal.addEventListener('touchcancel', function () { swipeStart = null; }, { passive: true });
-    modal.addEventListener('touchend', function (e) {
-      if (!swipeStart) return;
-      var dx = e.changedTouches[0].clientX - swipeStart.x;
-      var dy = e.changedTouches[0].clientY - swipeStart.y;
-      swipeStart = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) stepPhoto(dx < 0 ? 1 : -1);
-    }, { passive: true });
+    onSwipe(modal, stepPhoto);
 
     var triggers = document.querySelectorAll('.lightbox-trigger');
     triggers.forEach(function (trigger) {
@@ -320,7 +313,7 @@
         var container = trigger.closest('[data-photo-group]');
         group = container ? Array.prototype.slice.call(container.querySelectorAll('.lightbox-trigger')) : [trigger];
         groupIndex = group.indexOf(trigger);
-        [navPrev, navNext].forEach(function (nav) {
+        [navPrev, navNext, swipeHint].forEach(function (nav) {
           if (nav) nav.classList.toggle('hidden', group.length < 2);
         });
         showTrigger(trigger);
@@ -370,7 +363,7 @@
   }
 
   function initLightbox() {
-    initPhotoCarousel();
+    document.querySelectorAll('[data-carousel]').forEach(initPhotoCarousel);
     return initImageLightbox();
   }
 

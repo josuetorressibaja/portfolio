@@ -1050,15 +1050,28 @@
     }
 
     /* Lightbox arrows: fixed spots beside the 56rem (max-w-4xl) viewer, so they do not move when the
-       next photo has another shape. On narrow screens they sit over the photo's edges. */
+       next photo has another shape. On tablets they sit over the photo's edges. */
     .lightbox-nav {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
       z-index: 10;
     }
+    #image-lightbox-modal #lightbox-swipe-hint {
+      color: #e2e8f0 !important; /* the backdrop is dark in both themes */
+    }
     .lightbox-nav.hidden {
       display: none;
+    }
+    /* Phones swipe instead; the buttons stay reachable for keyboards and screen readers */
+    @media (max-width: 639px) {
+      .lightbox-nav:not(:focus-within) {
+        opacity: 0;
+        pointer-events: none;
+      }
+      [data-carousel] {
+        touch-action: pan-y pinch-zoom;
+      }
     }
     #lightbox-prev {
       left: max(1rem, calc(50% - 28rem - 3.5rem));
