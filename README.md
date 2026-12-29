@@ -19,7 +19,7 @@ This repository contains the source of a personal software engineering portfolio
 
 I am a Software Engineer trained at the University of Costa Rica (UCR). I build scalable, full-stack, systems-level, and distributed software using modern engineering practices and AI agentic workflows, backed by solid foundations in data structures, algorithms, object-oriented design, and practical university infrastructure and software engineering experience.
 
-- **Education:** B.Sc. in Computer Science (Software Engineering emphasis), University of Costa Rica (UCR), Mar 2023 – Dec 2026; coursework completed, degree expected Feb 2027.
+- **Education:** Software Engineering — B.Sc. in Computer Science, University of Costa Rica (UCR), Mar 2023 – Dec 2026; coursework completed, degree expected Feb 2027.
 - **Languages:** Spanish (Native), English (CEFR B2–C1 Bilingual Working Proficiency; National University of Costa Rica (UNA), 2019 – 2021; 13 levels / 520 hours).
 - **Work Experience:** Co-Founder & Principal Software Engineer at Itöri, an AI bioacoustic forest-monitoring startup and a national finalist in Costa Rica for GSSC 2027 (Dec 2026 – Present); Full-Stack Developer (Professional Practicum) at the Solar Astrophysics and Space Weather Laboratory (LASCE) and Information Technology Support Assistant at the Orientation Office, both at the University of Costa Rica (UCR), Aug 2026 – Dec 2026.
 - **Availability:** Full-time entry-level and junior Software Engineering roles, available immediately.
