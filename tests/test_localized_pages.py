@@ -241,14 +241,14 @@ class TestLocalizedPages(unittest.TestCase):
             self.assertEqual([ul.count('<li ') for ul in skills.split('<ul ')[1:]], [6, 6, 6, 6])
 
     def test_featured_project_screenshots(self):
-        """Verify the three main projects show a lazy screenshot, in the page's language when the app has one."""
+        """Verify the three main projects show a screenshot loaded with the page, in the page's language when the app has one."""
         for lang, page in self.pages.items():
             projects = page.split('id="projects"')[1].split("</section>")[0]
             for path in [f"cs-interactive-workshop/{n}-{lang}.jpg" for n in (1, 2)] + [f"typing-zoo/{n}-{lang}.jpg" for n in (1, 2)] + ["mi-vueltica/1.jpg", "mi-vueltica/2.jpg"]:
                 img = re.search(rf'<img[^>]*src="/img/projects/thumbs/{re.escape(path)}"[^>]*>', projects)
                 self.assertIsNotNone(img, f"{path} missing on the '{lang}' page")
                 self.assertIn(f'data-full-src="/img/projects/{path}"', img.group(0))
-                self.assertIn('loading="lazy"', img.group(0))
+                self.assertNotIn('loading="lazy"', img.group(0))
                 self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "projects", path)))
                 self.assertTrue(os.path.exists(os.path.join(PUBLIC_DIR, "img", "projects", "thumbs", path)))
 

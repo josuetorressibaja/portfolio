@@ -153,8 +153,7 @@
     window.__portfolioSpriteCache = window.__portfolioSpriteCache || {};
 
     // Collect DOM images and prepare sprites
-    // Lazy images (the project screenshots) load when scrolled to, so the loader does not wait for them.
-    var domImages = Array.prototype.slice.call(document.querySelectorAll('img[src]:not([loading="lazy"])'));
+    var domImages = Array.prototype.slice.call(document.querySelectorAll('img[src]'));
 
     var spriteImages = CHARACTER_SPRITES.map(function (src) {
       if (window.__portfolioSpriteCache[src]) {
@@ -166,9 +165,9 @@
       return img;
     });
 
-    // Full-size gallery photos: load them now so the viewer opens instantly later.
+    // Full-size photos and screenshots: load them now so the viewer opens instantly later.
     window.__portfolioPhotoCache = window.__portfolioPhotoCache || {};
-    var fullImages = Array.prototype.slice.call(document.querySelectorAll('img[data-full-src]:not([loading="lazy"])')).map(function (el) {
+    var fullImages = Array.prototype.slice.call(document.querySelectorAll('img[data-full-src]')).map(function (el) {
       var src = el.getAttribute('data-full-src');
       if (window.__portfolioPhotoCache[src]) return window.__portfolioPhotoCache[src];
       var img = new Image();
