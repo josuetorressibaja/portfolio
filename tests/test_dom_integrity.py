@@ -574,13 +574,12 @@ class TestDOMIntegrity(unittest.TestCase):
             self.assertIn("const wantedLang = (urlLang === 'en' || urlLang === 'es') ? urlLang : savedLang;", head_code)
             self.assertIn("window.location.replace((wantedLang === 'es' ? '/es/' : '/') + window.location.hash);", head_code)
 
-    def test_education_badge_wraps_under_the_title_on_phones(self):
-        """Verify the status badge of the education cards moves under the title below 480px, so it never touches it."""
-        with open(os.path.join(ROOT_DIR, "src", "styles", "styles.css"), "r", encoding="utf-8") as f:
-            css_code = f.read()
-        block = css_code.split("@media (max-width: 479px) {")[1].split("\n    }")[0]
-        self.assertIn(".edu-header-container {\n        flex-wrap: wrap;", block)
-        self.assertIn(".edu-header-container > div:first-child {\n        flex-basis: 100%;", block)
+    def test_education_cards_have_no_status_badge(self):
+        """Verify the education cards carry no "Graduating"/"Completed" badge, in the markup or the translations."""
+        with open(os.path.join(ROOT_DIR, "src", "components", "sections", "Education.astro"), "r", encoding="utf-8") as f:
+            self.assertNotIn("_status", f.read())
+        with open(os.path.join(ROOT_DIR, "src", "i18n", "translations.js"), "r", encoding="utf-8") as f:
+            self.assertIsNone(re.search(r"edu_\w+_status", f.read()))
 
     def test_dialogue_text_area_fits_its_lines_on_phones(self):
         """Verify the companion's text area, box and the map above it shrink with the phone width (5, 4 and 3 lines)."""
