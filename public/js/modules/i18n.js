@@ -237,7 +237,7 @@
       typewriterTimeout = null;
     }
     activePhrases = Array.isArray(phrases) && phrases.length ? phrases : [
-      "Computer Science\nGraduating Senior"
+      "Software Engineer\n& Co-Founder of Itöri"
     ];
     currentPhraseIndex = 0;
     currentCharIndex = 0;
