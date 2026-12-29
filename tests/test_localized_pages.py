@@ -275,9 +275,9 @@ class TestLocalizedPages(unittest.TestCase):
                 self.assertRegex(page, rf'<div class="w-full flex [^"]*md:contents"[^>]*>\s*<span data-i18n="{key}_timeframe"', f"{key} on the '{lang}' page")
 
     def test_card_buttons_share_one_size(self):
-        """Verify every button in a role or project card uses the shared classes, with one or two per row."""
+        """Verify every button in a role, project or education card uses the shared classes, with one or two per row."""
         for lang, page in self.pages.items():
-            for sid, rows in (("experience", [1, 2]), ("projects", [2, 2, 2, 1, 1, 2])):
+            for sid, rows in (("experience", [1, 2]), ("projects", [2, 2, 2, 1, 1, 2]), ("education", [1, 1])):
                 section = page.split(f'<section id="{sid}"')[1].split("</section>")[0]
                 counts = [row.split("</div>")[0].count(" card-btn\"") for row in re.split(r'class="[^"]* card-actions[^"]*"', section)[1:]]
                 self.assertEqual(counts, rows, f"{sid} on the '{lang}' page")

@@ -30,30 +30,36 @@ const t = useTranslations(Astro.currentLocale);
             </div>
             <span class="font-pixel text-[8px] text-brand-400 shrink-0 ml-2">[SOFTWARE ENG]</span>
           </div>
-          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+          <div class="p-6 sm:p-8 flex flex-col md:block">
 
-      
-        <div>
-          <div class="flex items-start gap-3 mb-4">
-            <div class="w-11 h-11 shrink-0 flex items-center justify-center select-none mt-0.5">
-              <img src="/img/icons/graduation-cap.png" alt="Graduation Cap" class="w-full h-full object-cover pixelated select-none" />
-            </div>
-            <div class="min-w-0 flex-1">
-              <h4 data-i18n="edu_ucr_field" class="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">{t.edu_ucr_field}</h4>
-              <p data-i18n="edu_ucr_degree" class="text-xs sm:text-sm text-brand-400 font-mono font-semibold mt-1">{t.edu_ucr_degree}</p>
-            </div>
-          </div>
-
-          <div class="edu-meta-container flex flex-col sm:flex-row sm:items-center sm:gap-x-4 gap-1 text-xs text-slate-400 font-mono mb-4 pb-3 border-b border-slate-800/80">
-            <span data-i18n="edu_ucr_institution" class="edu-meta-inst text-slate-200 font-semibold shrink-0">{t.edu_ucr_institution}</span>
-            <span class="edu-meta-divider font-mono text-slate-500 select-none self-center shrink-0 text-center" aria-hidden="true"><span class="edu-dot hidden sm:inline font-bold">·</span></span>
+        <!-- Same skeleton as the project cards: on phones the header row dissolves so the button closes the card -->
+        <div class="contents md:flex md:items-center justify-between gap-4 mb-4">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4 md:mb-0 text-xs md:max-lg:text-[11px] text-slate-400 font-mono">
+            <span data-i18n="edu_ucr_institution" class="edu-meta-inst text-slate-200 font-semibold w-full sm:w-auto">{t.edu_ucr_institution}</span>
+            <span class="edu-meta-divider hidden lg:inline font-mono text-slate-500 select-none self-center shrink-0 text-center" aria-hidden="true"><span class="edu-dot font-bold">·</span></span>
             <span data-i18n-html="edu_ucr_dates" class="edu-meta-dates"><Fragment set:html={t.edu_ucr_dates} /></span>
           </div>
-
-          <p data-i18n="edu_ucr_desc" class="edu-desc-container text-slate-300 text-sm sm:text-base leading-relaxed mb-4 pb-4 border-b border-slate-800/80">{t.edu_ucr_desc}</p>
+          <div class="order-last md:order-none mt-4 pt-3 border-t border-slate-800/80 md:mt-0 md:pt-0 md:border-t-0 card-actions shrink-0 md:w-[22rem]">
+            <a id="ucr-record-link" href="/docs/Josue_Torres_Sibaja_Academic_Record.pdf" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn card-btn" title={t.edu_ucr_record_title} data-i18n-title="edu_ucr_record_title">
+              <span data-i18n="edu_ucr_record_btn">{t.edu_ucr_record_btn}</span>
+              <svg class="card-btn-ext w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </div>
         </div>
 
-        <div>
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-11 h-11 shrink-0 flex items-center justify-center select-none mt-0.5">
+            <img src="/img/icons/graduation-cap.png" alt="Graduation Cap" class="w-full h-full object-cover pixelated select-none" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <h4 data-i18n="edu_ucr_field" class="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">{t.edu_ucr_field}</h4>
+            <p data-i18n="edu_ucr_degree" class="text-xs sm:text-sm text-brand-400 font-mono font-semibold mt-1">{t.edu_ucr_degree}</p>
+          </div>
+        </div>
+
+        <p data-i18n="edu_ucr_desc" class="edu-desc-container text-slate-300 text-sm sm:text-base leading-relaxed mb-4">{t.edu_ucr_desc}</p>
+
+        <div class="pt-3 border-t border-slate-800/80">
           <h5 data-i18n="edu_ucr_skills_title" class="text-[11px] uppercase tracking-wider font-mono text-brand-400 font-bold mb-2">{t.edu_ucr_skills_title}</h5>
           <div class="edu-skills-container grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 font-mono text-[11px]">
             <span class="px-2 py-1 sm:py-0.5 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight">Microsoft SQL Server</span>
@@ -65,16 +71,9 @@ const t = useTranslations(Astro.currentLocale);
             <span class="px-2 py-1 sm:py-0.5 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight">Distributed Systems</span>
             <span class="px-2 py-1 sm:py-0.5 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight">Scrum</span>
           </div>
-          
-          <div class="edu-bottom-container mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3 flex-wrap">
-            <span data-i18n="edu_ucr_level" class="text-[11px] text-brand-400 font-mono font-semibold">{t.edu_ucr_level}</span>
-            <a id="ucr-record-link" href="/docs/Josue_Torres_Sibaja_Academic_Record.pdf" target="_blank" rel="noopener noreferrer" class="shrink-0 pixel-btn pixel-btn-secondary pixel-corners-btn px-3 py-1.5 text-xs font-semibold font-mono inline-flex items-center gap-2" title={t.edu_ucr_record_title} data-i18n-title="edu_ucr_record_title">
-              <span data-i18n="edu_ucr_record_btn">{t.edu_ucr_record_btn}</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </a>
-          </div>
+          <p data-i18n="edu_ucr_level" class="mt-3 text-[11px] text-brand-400 font-mono font-semibold">{t.edu_ucr_level}</p>
         </div>
-      
+
           </div>
         </div>
       </article>
@@ -89,32 +88,38 @@ const t = useTranslations(Astro.currentLocale);
             </div>
             <span class="font-pixel text-[8px] text-cyan-400 shrink-0 ml-2">[LANG CERT]</span>
           </div>
-          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+          <div class="p-6 sm:p-8 flex flex-col md:block">
 
-      
-        <div>
-          <div class="flex items-start gap-3 mb-4">
-            <div class="w-11 h-11 shrink-0 flex items-center justify-center select-none mt-0.5">
-              <img src="/img/icons/chat-cyan.png" alt="Conversational English" class="w-full h-full object-cover pixelated select-none" />
-            </div>
-            <div class="min-w-0 flex-1">
-              <h4 data-i18n="edu_una_degree" class="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">{t.edu_una_degree}</h4>
-              <p data-i18n="edu_una_hours" class="text-xs sm:text-sm text-cyan-400 font-mono font-semibold mt-1">{t.edu_una_hours}</p>
-            </div>
-          </div>
-
-          <div class="edu-meta-container flex flex-col sm:flex-row sm:items-center sm:gap-x-4 gap-1 text-xs text-slate-400 font-mono mb-4 pb-3 border-b border-slate-800/80">
-            <span data-i18n="edu_una_institution" class="edu-meta-inst text-slate-200 font-semibold shrink-0">{t.edu_una_institution}</span>
-            <span class="edu-meta-divider font-mono text-slate-500 select-none self-center shrink-0 text-center" aria-hidden="true"><span class="edu-dot hidden sm:inline font-bold">·</span></span>
+        <!-- Same skeleton as the project cards: on phones the header row dissolves so the button closes the card -->
+        <div class="contents md:flex md:items-center justify-between gap-4 mb-4">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4 md:mb-0 text-xs md:max-lg:text-[11px] text-slate-400 font-mono">
+            <span data-i18n="edu_una_institution" class="edu-meta-inst text-slate-200 font-semibold w-full sm:w-auto">{t.edu_una_institution}</span>
+            <span class="edu-meta-divider hidden lg:inline font-mono text-slate-500 select-none self-center shrink-0 text-center" aria-hidden="true"><span class="edu-dot font-bold">·</span></span>
             <span data-i18n-html="edu_una_dates" class="edu-meta-dates"><Fragment set:html={t.edu_una_dates} /></span>
-            <span class="edu-meta-divider font-mono text-slate-500 select-none self-center shrink-0 text-center" aria-hidden="true"><span class="edu-dot hidden sm:inline font-bold">·</span></span>
+            <span class="edu-meta-divider hidden lg:inline font-mono text-slate-500 select-none self-center shrink-0 text-center" aria-hidden="true"><span class="edu-dot font-bold">·</span></span>
             <span data-i18n-html="edu_una_cefr" class="edu-meta-cefr text-cyan-300 font-semibold shrink-0"><Fragment set:html={t.edu_una_cefr} /></span>
           </div>
-
-          <p data-i18n="edu_una_desc" class="edu-desc-container text-slate-300 text-sm sm:text-base leading-relaxed mb-4 pb-4 border-b border-slate-800/80">{t.edu_una_desc}</p>
+          <div class="order-last md:order-none mt-4 pt-3 border-t border-slate-800/80 md:mt-0 md:pt-0 md:border-t-0 card-actions shrink-0 md:w-[22rem]">
+            <a id="una-cert-link" href="/docs/Josue_Torres_Sibaja_English_Certificate_UNA.pdf" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn card-btn" title={t.edu_una_cert_title} data-i18n-title="edu_una_cert_title">
+              <span data-i18n="edu_una_cert_btn">{t.edu_una_cert_btn}</span>
+              <svg class="card-btn-ext w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </div>
         </div>
 
-        <div>
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-11 h-11 shrink-0 flex items-center justify-center select-none mt-0.5">
+            <img src="/img/icons/chat-cyan.png" alt="Conversational English" class="w-full h-full object-cover pixelated select-none" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <h4 data-i18n="edu_una_degree" class="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">{t.edu_una_degree}</h4>
+            <p data-i18n="edu_una_hours" class="text-xs sm:text-sm text-cyan-400 font-mono font-semibold mt-1">{t.edu_una_hours}</p>
+          </div>
+        </div>
+
+        <p data-i18n="edu_una_desc" class="edu-desc-container text-slate-300 text-sm sm:text-base leading-relaxed mb-4">{t.edu_una_desc}</p>
+
+        <div class="pt-3 border-t border-slate-800/80">
           <h5 data-i18n="edu_una_skills_title" class="text-[11px] uppercase tracking-wider font-mono text-cyan-400 font-bold mb-2">{t.edu_una_skills_title}</h5>
           <div class="edu-skills-container grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-1.5 font-mono text-[11px]">
             <span class="px-2 py-1 sm:py-0.5 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight">Oral Communication</span>
@@ -124,16 +129,9 @@ const t = useTranslations(Astro.currentLocale);
             <span class="px-2 py-1 sm:py-0.5 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight">Technical Reading</span>
             <span class="px-2 py-1 sm:py-0.5 pixel-corners-btn bg-slate-800/80 text-slate-200 border border-slate-700/60 shadow-[1px_1px_0px_0px_rgba(15,23,42,0.6)] flex items-center justify-center sm:inline sm:text-left text-center leading-tight">Workplace Collaboration</span>
           </div>
-          
-          <div class="edu-bottom-container mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3 flex-wrap">
-            <span data-i18n="edu_una_level" class="text-[11px] text-cyan-400 font-mono font-semibold">{t.edu_una_level}</span>
-            <a id="una-cert-link" href="/docs/Josue_Torres_Sibaja_English_Certificate_UNA.pdf" target="_blank" rel="noopener noreferrer" class="shrink-0 pixel-btn pixel-btn-secondary pixel-corners-btn px-3 py-1.5 text-xs font-semibold font-mono inline-flex items-center gap-2" title={t.edu_una_cert_title} data-i18n-title="edu_una_cert_title">
-              <span data-i18n="edu_una_cert_btn">{t.edu_una_cert_btn}</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </a>
-          </div>
+          <p data-i18n="edu_una_level" class="mt-3 text-[11px] text-cyan-400 font-mono font-semibold">{t.edu_una_level}</p>
         </div>
-      
+
           </div>
         </div>
       </article>
