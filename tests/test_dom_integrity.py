@@ -604,6 +604,17 @@ class TestDOMIntegrity(unittest.TestCase):
             self.assertIn(cls, rail)
 
 
+    def test_map_returns_when_the_window_grows(self):
+        """Verify a guide opened on a phone brings the map on screen, at the current level, once the window is wide."""
+        with open(os.path.join(PUBLIC_DIR, "js", "modules", "adventure.js"), "r", encoding="utf-8") as f:
+            code = f.read()
+        self.assertIn("window.addEventListener('resize', syncRailWithViewport)", code)
+        sync = code.split("function syncRailWithViewport()")[1].split("\n  }\n")[0]
+        self.assertIn("showRail()", sync)
+        self.assertIn("placeRailMarkers()", sync)
+        show = code.split("function showRail()")[1].split("\n  }\n")[0]
+        self.assertIn("rail.classList.remove('opacity-0', 'translate-x-48')", show)
+
     def test_youtube_loads_only_after_play(self):
         """Verify the vodcast shows a local cover and ui.js mounts the YouTube player only on click."""
         self.assertNotIn("<iframe", self.html, "No iframe should load with the page")

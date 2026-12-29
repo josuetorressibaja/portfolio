@@ -9,6 +9,7 @@
 
   var isAdventureActive = false;
   var isDialogueDismissed = false;
+  var isRailReady = false;
   var isAfkActive = false;
   var currentAdvLevel = 0;
   var previousAdvLevel = 0;
@@ -55,6 +56,58 @@
     var h = wrapper ? wrapper.offsetHeight : 0;
     var scale = h > 0 ? wrapperRect.height / h : 1;
     return scale > 0.1 ? scale : 1;
+  }
+
+  function showRail() {
+    var rail = document.getElementById('adventure-rail');
+    if (!rail) return;
+    rail.classList.remove('hidden', 'pointer-events-none');
+    rail.classList.add('flex');
+    requestAnimationFrame(function () {
+      if (!isAdventureActive) return;
+      rail.classList.remove('opacity-0', 'translate-x-48');
+      rail.classList.add('opacity-100', 'translate-x-0');
+    });
+  }
+
+  // Puts the walker and the indicator beside the current level. Needs the map on screen to measure it.
+  function placeRailMarkers() {
+    var targetNode = document.querySelectorAll('.rail-node')[currentAdvLevel];
+    var railWrapper = document.getElementById('adventure-rail-wrapper');
+    if (!targetNode || !railWrapper || !railWrapper.offsetHeight) return;
+    var targetRect = targetNode.getBoundingClientRect();
+    var wrapperRect = railWrapper.getBoundingClientRect();
+    var nodeCenterY = ((targetRect.top - wrapperRect.top) + (targetRect.height / 2)) / getRailScale(railWrapper, wrapperRect);
+    var walker = document.getElementById('rail-character-walker');
+    var indicator = document.getElementById('rail-active-indicator');
+    if (walker) setRailOffset(walker, Math.round(nodeCenterY - (walker.offsetHeight || 80) / 2));
+    if (indicator) setRailOffset(indicator, Math.round(nodeCenterY - (indicator.offsetHeight || 10) / 2));
+  }
+
+  // The window can cross 640px (a resize or a rotation) with the guide open: the map comes in at the
+  // current level on wide screens, and on phones, which have no map, the dialogue box always shows.
+  function syncRailWithViewport() {
+    // Until the intro reaches the map, the intro itself decides what to show.
+    if (!isAdventureActive || !isRailReady) return;
+    var rail = document.getElementById('adventure-rail');
+    if (!rail) return;
+    updateAdventureContentShift(true);
+    var wasHidden = rail.classList.contains('hidden');
+    if (window.innerWidth < 640) {
+      if (wasHidden) return;
+      rail.classList.add('hidden', 'opacity-0', 'translate-x-48', 'pointer-events-none');
+      rail.classList.remove('flex', 'opacity-100', 'translate-x-0');
+      if (isDialogueDismissed) updateAdventureUI(true);
+    } else if (wasHidden) {
+      showRail();
+      var markers = [document.getElementById('rail-character-walker'), document.getElementById('rail-active-indicator')].filter(Boolean);
+      markers.forEach(function (el) { el.style.transition = 'none'; });
+      placeRailMarkers();
+      markers.forEach(function (el) {
+        void el.offsetHeight;
+        el.style.transition = '';
+      });
+    }
   }
 
   function hopSprite(sprite) {
@@ -291,26 +344,10 @@
       jumpAvatar();
     }
 
-    var walker = document.getElementById('rail-character-walker');
     var walkerSprite = document.getElementById('rail-character-sprite');
-    var indicator = document.getElementById('rail-active-indicator');
-    var railWrapper = document.getElementById('adventure-rail-wrapper');
+    placeRailMarkers();
 
-    if (targetNode && railWrapper) {
-      var targetRect = targetNode.getBoundingClientRect();
-      var wrapperRect = railWrapper.getBoundingClientRect();
-      var nodeCenterY = ((targetRect.top - wrapperRect.top) + (targetRect.height / 2)) / getRailScale(railWrapper, wrapperRect);
-
-      if (walker) {
-        var walkerH = walker.offsetHeight || 80;
-        setRailOffset(walker, Math.round(nodeCenterY - walkerH / 2));
-      }
-
-      if (indicator) {
-        var indH = indicator.offsetHeight || 10;
-        setRailOffset(indicator, Math.round(nodeCenterY - indH / 2));
-      }
-
+    if (targetNode) {
       if (walkerSprite && !skipWalkerAnim && !isWalkerJumping) {
         if (walkerAnimInterval) {
           clearInterval(walkerAnimInterval);
@@ -383,11 +420,11 @@
 
     isAdventureActive = true;
     isDialogueDismissed = false;
+    isRailReady = false;
     isAfkActive = false;
     currentAdvLevel = 0;
     previousAdvLevel = 0;
 
-    var rail = document.getElementById('adventure-rail');
     var walker = document.getElementById('rail-character-walker');
     var indicator = document.getElementById('rail-active-indicator');
     var walkerSprite = document.getElementById('rail-character-sprite');
@@ -481,15 +518,8 @@
                 }, 300);
 
                 updateAdventureContentShift(true);
-                var isMobile = window.innerWidth < 640;
-                if (!isMobile && rail) {
-                  rail.classList.remove('hidden', 'pointer-events-none');
-                  rail.classList.add('flex');
-                  requestAnimationFrame(function () {
-                    rail.classList.remove('opacity-0', 'translate-x-48');
-                    rail.classList.add('opacity-100', 'translate-x-0');
-                  });
-                }
+                isRailReady = true;
+                if (window.innerWidth >= 640) showRail();
 
                 if (walker && walkerSprite) {
                   var startTop = -180;
@@ -563,13 +593,8 @@
       }, 350);
     } else {
       updateAdventureContentShift(true);
-      var isMobileFallback = window.innerWidth < 640;
-      if (!isMobileFallback && rail) {
-        rail.classList.remove('hidden', 'pointer-events-none');
-        rail.classList.add('flex');
-        rail.classList.remove('opacity-0', 'translate-x-48');
-        rail.classList.add('opacity-100', 'translate-x-0');
-      }
+      isRailReady = true;
+      if (window.innerWidth >= 640) showRail();
       if (walker) walker.classList.remove('opacity-0');
       if (indicator) indicator.classList.remove('opacity-0');
       showDialogueBox();
@@ -587,6 +612,7 @@
     if (!isAdventureActive) return;
     isAdventureActive = false;
     isDialogueDismissed = false;
+    isRailReady = false;
     isAfkActive = false;
     adventureSession++;
     clearIntroIntervals();
@@ -888,17 +914,7 @@
       });
     }
 
-    window.addEventListener('resize', function () {
-      if (!isAdventureActive) return;
-      var mobileNow = window.innerWidth < 640;
-      if (mobileNow) {
-        rail.classList.add('hidden', 'pointer-events-none');
-        rail.classList.remove('flex');
-      } else {
-        rail.classList.remove('hidden', 'pointer-events-none');
-        rail.classList.add('flex', 'opacity-100', 'translate-x-0');
-      }
-    });
+    window.addEventListener('resize', syncRailWithViewport);
   }
 
   window.PortfolioAdventure = {
