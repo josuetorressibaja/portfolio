@@ -264,6 +264,15 @@ class TestLocalizedPages(unittest.TestCase):
             self.assertEqual(found["experience"], [("itori_badge", "amber"), ("lasce_type", "cyan"), ("experience_type", "emerald")])
             self.assertEqual([key for key, _ in found["projects"]], ["p3_type", "p6_type", "p5_type", "p4_type", "p1_type", "p0_type"])
 
+    def test_phones_show_only_the_date_above_the_title(self):
+        """Verify the coloured labels and the places are hidden on phones, and Itöri's award still shows there."""
+        for lang, page in self.pages.items():
+            labels = re.findall(r'class="([^"]*)pixel-corners-btn bg-slate-900 border border-\w+-500/40 [^"]*font-mono"[^>]*>\s*<span class="[^"]*animate-pulse shrink-0"', page)
+            self.assertEqual([c.split()[:2] for c in labels], [["hidden", "md:inline-flex"]] * 9, f"on the '{lang}' page")
+            for key in ("itori", "lasce", "experience"):
+                self.assertRegex(page, rf'data-i18n="{key}_location" class="hidden md:inline ', f"{key} on the '{lang}' page")
+            self.assertRegex(page, r'data-i18n="itori_badge" class="md:hidden ')
+
     def test_dates_sit_below_the_label_on_narrow_cards(self):
         """Verify the date takes its own row: always on the compact cards, and on phones on the wide ones."""
         for lang, page in self.pages.items():
