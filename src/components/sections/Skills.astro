@@ -2,6 +2,9 @@
 import { useTranslations } from '../../i18n/index.js';
 
 const t = useTranslations(Astro.currentLocale);
+
+// Extra examples, only where the row has room: one wide column (640-767px) or two columns from 1024px.
+const more = 'hidden sm:inline md:hidden lg:inline';
 ---
 <!-- ================= STACK & SKILLS ================= -->
 <section id="skills" class="py-12 md:py-16 border-t border-slate-800/70">
@@ -23,7 +26,7 @@ const t = useTranslations(Astro.currentLocale);
             </div>
             <span class="font-pixel text-[8px] text-indigo-400 shrink-0 ml-2">[LANGUAGES]</span>
           </div>
-          <div class="p-6">
+          <div class="p-6 max-[374px]:p-4">
 
             <div class="flex items-center gap-3.5 mb-3.5">
               <div class="w-10 h-10 shrink-0 flex items-center justify-center select-none">
@@ -32,30 +35,30 @@ const t = useTranslations(Astro.currentLocale);
               <h3 data-i18n="skills_cat1_title" class="text-base font-bold text-white leading-snug">{t.skills_cat1_title}</h3>
             </div>
         <p data-i18n="skills_cat1_desc" class="text-xs text-slate-400 mb-5 leading-relaxed">{t.skills_cat1_desc}</p>
-        <ul class="space-y-2.5 text-sm">
+        <ul class="space-y-2.5 text-sm max-[374px]:text-[13px]">
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-4">
               <span class="text-slate-200">Python</span>
-              <span data-i18n="skill_py_sub" class="text-xs text-indigo-400 font-mono text-right">{t.skill_py_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-indigo-400 font-mono text-right"><span data-i18n="skill_py_sub">{t.skill_py_sub}</span><span data-i18n="skill_py_more" class={more}>{t.skill_py_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-4">
               <span class="text-slate-200">C++</span>
-              <span data-i18n="skill_cpp_sub" class="text-xs text-indigo-400 font-mono text-right">{t.skill_cpp_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-indigo-400 font-mono text-right"><span data-i18n="skill_cpp_sub">{t.skill_cpp_sub}</span><span data-i18n="skill_cpp_more" class={more}>{t.skill_cpp_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-4">
               <span class="text-slate-200">JavaScript</span>
-              <span data-i18n="skill_js_sub" class="text-xs text-indigo-400 font-mono text-right">{t.skill_js_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-indigo-400 font-mono text-right"><span data-i18n="skill_js_sub">{t.skill_js_sub}</span><span data-i18n="skill_js_more" class={more}>{t.skill_js_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-4">
               <span class="text-slate-200">TypeScript</span>
-              <span data-i18n="skill_ts_sub" class="text-xs text-indigo-400 font-mono text-right">{t.skill_ts_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-indigo-400 font-mono text-right"><span data-i18n="skill_ts_sub">{t.skill_ts_sub}</span><span data-i18n="skill_ts_more" class={more}>{t.skill_ts_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-4">
               <span class="text-slate-200">SQL</span>
-              <span data-i18n="skill_sql_sub" class="text-xs text-indigo-400 font-mono text-right">{t.skill_sql_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-indigo-400 font-mono text-right"><span data-i18n="skill_sql_sub">{t.skill_sql_sub}</span><span data-i18n="skill_sql_more" class={more}>{t.skill_sql_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b md:border-b-0 border-slate-800/60 gap-4">
               <span class="text-slate-200">Java</span>
-              <span data-i18n="skill_java_sub" class="text-xs text-indigo-400 font-mono text-right">{t.skill_java_sub}</span>
+              <span data-i18n="skill_java_sub" class="text-xs max-[374px]:text-[10px] text-indigo-400 font-mono text-right">{t.skill_java_sub}</span>
             </li>
         </ul>
 
@@ -73,7 +76,7 @@ const t = useTranslations(Astro.currentLocale);
             </div>
             <span class="font-pixel text-[8px] text-cyan-400 shrink-0 ml-2">[DSA & ARCH]</span>
           </div>
-          <div class="p-6">
+          <div class="p-6 max-[374px]:p-4">
 
             <div class="flex items-center gap-3.5 mb-3.5">
               <div class="w-10 h-10 shrink-0 flex items-center justify-center select-none">
@@ -82,30 +85,30 @@ const t = useTranslations(Astro.currentLocale);
               <h3 data-i18n="skills_cat2_title" class="text-base font-bold text-white leading-snug">{t.skills_cat2_title}</h3>
             </div>
         <p data-i18n="skills_cat2_desc" class="text-xs text-slate-400 mb-5 leading-relaxed">{t.skills_cat2_desc}</p>
-        <ul class="space-y-2.5 text-sm">
+        <ul class="space-y-2.5 text-sm max-[374px]:text-[13px]">
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_ds_title" class="text-slate-200">{t.skill_ds_title}</span>
-              <span data-i18n="skill_ds_sub" class="text-xs text-cyan-400 font-mono text-right">{t.skill_ds_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-cyan-400 font-mono text-right"><span data-i18n="skill_ds_sub">{t.skill_ds_sub}</span><span data-i18n="skill_ds_more" class={more}>{t.skill_ds_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_bigo_title" class="text-slate-200">{t.skill_bigo_title}</span>
-              <span data-i18n="skill_bigo_sub" class="text-xs text-cyan-400 font-mono text-right">{t.skill_bigo_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-cyan-400 font-mono text-right"><span data-i18n="skill_bigo_sub">{t.skill_bigo_sub}</span><span data-i18n="skill_bigo_more" class={more}>{t.skill_bigo_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_search_title" class="text-slate-200">{t.skill_search_title}</span>
-              <span data-i18n="skill_search_sub" class="text-xs text-cyan-400 font-mono text-right">{t.skill_search_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-cyan-400 font-mono text-right"><span data-i18n="skill_search_sub">{t.skill_search_sub}</span><span data-i18n="skill_search_more" class={more}>{t.skill_search_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_patterns_title" class="text-slate-200">{t.skill_patterns_title}</span>
-              <span data-i18n="skill_patterns_sub" class="text-xs text-cyan-400 font-mono text-right">{t.skill_patterns_sub}</span>
+              <span data-i18n="skill_patterns_sub" class="text-xs max-[374px]:text-[10px] text-cyan-400 font-mono text-right">{t.skill_patterns_sub}</span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_solid_title" class="text-slate-200">{t.skill_solid_title}</span>
-              <span data-i18n="skill_solid_sub" class="text-xs text-cyan-400 font-mono text-right">{t.skill_solid_sub}</span>
+              <span data-i18n="skill_solid_sub" class="text-xs max-[374px]:text-[10px] text-cyan-400 font-mono text-right">{t.skill_solid_sub}</span>
             </li>
             <li class="flex items-center justify-between py-1 border-b md:border-b-0 border-slate-800/60 gap-2">
               <span data-i18n="skill_algo_title" class="text-slate-200">{t.skill_algo_title}</span>
-              <span data-i18n="skill_algo_sub" class="text-xs text-cyan-400 font-mono text-right">{t.skill_algo_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-cyan-400 font-mono text-right"><span data-i18n="skill_algo_sub">{t.skill_algo_sub}</span><span data-i18n="skill_algo_more" class={more}>{t.skill_algo_more}</span></span>
             </li>
         </ul>
 
@@ -123,7 +126,7 @@ const t = useTranslations(Astro.currentLocale);
             </div>
             <span class="font-pixel text-[8px] text-emerald-400 shrink-0 ml-2">[DEV TOOLS]</span>
           </div>
-          <div class="p-6">
+          <div class="p-6 max-[374px]:p-4">
 
             <div class="flex items-center gap-3.5 mb-3.5">
               <div class="w-10 h-10 shrink-0 flex items-center justify-center select-none">
@@ -132,30 +135,30 @@ const t = useTranslations(Astro.currentLocale);
               <h3 data-i18n="skills_cat3_title" class="text-base font-bold text-white leading-snug">{t.skills_cat3_title}</h3>
             </div>
         <p data-i18n="skills_cat3_desc" class="text-xs text-slate-400 mb-5 leading-relaxed">{t.skills_cat3_desc}</p>
-        <ul class="space-y-2.5 text-sm">
+        <ul class="space-y-2.5 text-sm max-[374px]:text-[13px]">
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_git_title" class="text-slate-200">{t.skill_git_title}</span>
-              <span data-i18n="skill_git_sub" class="text-xs text-emerald-400 font-mono text-right">{t.skill_git_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-emerald-400 font-mono text-right"><span data-i18n="skill_git_sub">{t.skill_git_sub}</span><span data-i18n="skill_git_more" class={more}>{t.skill_git_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_linux_title" class="text-slate-200">{t.skill_linux_title}</span>
-              <span data-i18n="skill_linux_sub" class="text-xs text-emerald-400 font-mono text-right">{t.skill_linux_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-emerald-400 font-mono text-right"><span data-i18n="skill_linux_sub">{t.skill_linux_sub}</span><span data-i18n="skill_linux_more" class={more}>{t.skill_linux_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_api_title" class="text-slate-200">{t.skill_api_title}</span>
-              <span data-i18n="skill_api_sub" class="text-xs text-emerald-400 font-mono text-right">{t.skill_api_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-emerald-400 font-mono text-right"><span data-i18n="skill_api_sub">{t.skill_api_sub}</span><span data-i18n="skill_api_more" class={more}>{t.skill_api_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_docker_title" class="text-slate-200">{t.skill_docker_title}</span>
-              <span data-i18n="skill_docker_sub" class="text-xs text-emerald-400 font-mono text-right">{t.skill_docker_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-emerald-400 font-mono text-right"><span data-i18n="skill_docker_sub">{t.skill_docker_sub}</span><span data-i18n="skill_docker_more" class={more}>{t.skill_docker_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_vscode_title" class="text-slate-200">{t.skill_vscode_title}</span>
-              <span data-i18n="skill_vscode_sub" class="text-xs text-emerald-400 font-mono text-right">{t.skill_vscode_sub}</span>
+              <span data-i18n="skill_vscode_sub" class="text-xs max-[374px]:text-[10px] text-emerald-400 font-mono text-right">{t.skill_vscode_sub}</span>
             </li>
             <li class="flex items-center justify-between py-1 border-b md:border-b-0 border-slate-800/60 gap-2">
               <span data-i18n="skill_ci_title" class="text-slate-200">{t.skill_ci_title}</span>
-              <span data-i18n="skill_ci_sub" class="text-xs text-emerald-400 font-mono text-right">{t.skill_ci_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-emerald-400 font-mono text-right"><span data-i18n="skill_ci_sub">{t.skill_ci_sub}</span><span data-i18n="skill_ci_more" class={more}>{t.skill_ci_more}</span></span>
             </li>
         </ul>
 
@@ -173,7 +176,7 @@ const t = useTranslations(Astro.currentLocale);
             </div>
             <span class="font-pixel text-[8px] text-amber-400 shrink-0 ml-2">[AI & LLMS]</span>
           </div>
-          <div class="p-6">
+          <div class="p-6 max-[374px]:p-4">
 
             <div class="flex items-center gap-3.5 mb-3.5">
               <div class="w-10 h-10 shrink-0 flex items-center justify-center select-none">
@@ -182,30 +185,30 @@ const t = useTranslations(Astro.currentLocale);
               <h3 data-i18n="skills_cat4_title" class="text-base font-bold text-white leading-snug">{t.skills_cat4_title}</h3>
             </div>
         <p data-i18n="skills_cat4_desc" class="text-xs text-slate-400 mb-5 leading-relaxed">{t.skills_cat4_desc}</p>
-        <ul class="space-y-2.5 text-sm">
+        <ul class="space-y-2.5 text-sm max-[374px]:text-[13px]">
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_agents_title" class="text-slate-200">{t.skill_agents_title}</span>
-              <span data-i18n="skill_agents_sub" class="text-xs text-amber-400 font-mono text-right">{t.skill_agents_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-amber-400 font-mono text-right"><span data-i18n="skill_agents_sub">{t.skill_agents_sub}</span><span data-i18n="skill_agents_more" class={more}>{t.skill_agents_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_tools_title" class="text-slate-200">{t.skill_tools_title}</span>
-              <span data-i18n="skill_tools_sub" class="text-xs text-amber-400 font-mono text-right">{t.skill_tools_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-amber-400 font-mono text-right"><span data-i18n="skill_tools_sub">{t.skill_tools_sub}</span><span data-i18n="skill_tools_more" class={more}>{t.skill_tools_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_prompt_title" class="text-slate-200">{t.skill_prompt_title}</span>
-              <span data-i18n="skill_prompt_sub" class="text-xs text-amber-400 font-mono text-right">{t.skill_prompt_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-amber-400 font-mono text-right"><span data-i18n="skill_prompt_sub">{t.skill_prompt_sub}</span><span data-i18n="skill_prompt_more" class={more}>{t.skill_prompt_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_apis_title" class="text-slate-200">{t.skill_apis_title}</span>
-              <span data-i18n="skill_apis_sub" class="text-xs text-amber-400 font-mono text-right">{t.skill_apis_sub}</span>
+              <span data-i18n="skill_apis_sub" class="text-xs max-[374px]:text-[10px] text-amber-400 font-mono text-right">{t.skill_apis_sub}</span>
             </li>
             <li class="flex items-center justify-between py-1 border-b border-slate-800/60 gap-2">
               <span data-i18n="skill_local_title" class="text-slate-200">{t.skill_local_title}</span>
-              <span data-i18n="skill_local_sub" class="text-xs text-amber-400 font-mono text-right">{t.skill_local_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-amber-400 font-mono text-right"><span data-i18n="skill_local_sub">{t.skill_local_sub}</span><span data-i18n="skill_local_more" class={more}>{t.skill_local_more}</span></span>
             </li>
             <li class="flex items-center justify-between py-1 border-b md:border-b-0 border-slate-800/60 gap-2">
               <span data-i18n="skill_coding_title" class="text-slate-200">{t.skill_coding_title}</span>
-              <span data-i18n="skill_coding_sub" class="text-xs text-amber-400 font-mono text-right">{t.skill_coding_sub}</span>
+              <span class="text-xs max-[374px]:text-[10px] text-amber-400 font-mono text-right"><span data-i18n="skill_coding_sub">{t.skill_coding_sub}</span><span data-i18n="skill_coding_more" class={more}>{t.skill_coding_more}</span></span>
             </li>
         </ul>
 
