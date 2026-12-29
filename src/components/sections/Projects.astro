@@ -421,12 +421,23 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
                   </span>
                 </button>
               </div>
-              <p class="flex-1 mb-4 text-xs font-mono text-slate-400">
-                <span data-i18n="p0_team_label" class="text-slate-500 font-semibold">{t.p0_team_label}</span>
-                <a href="https://www.linkedin.com/in/gabrielserranor/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 font-medium underline underline-offset-2 transition-colors">Gabriel Serrano Rojas</a> ·
-                <a href="https://www.linkedin.com/in/rolando-villavicencio-gonzalez/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 font-medium underline underline-offset-2 transition-colors">Rolando Villavicencio González</a> ·
-                <span data-i18n="p0_team_author" class="text-slate-300 font-medium">{t.p0_team_author}</span>
-              </p>
+              <div class="flex-1 mb-4 text-sm text-slate-300 leading-relaxed">
+                <p data-i18n="p0_team_label" class="mb-1 font-semibold">{t.p0_team_label}</p>
+                <ul class="space-y-1">
+                  <li class="flex gap-2.5 items-start">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-none bg-cyan-400 shrink-0"></span>
+                    <a href="https://www.linkedin.com/in/gabrielserranor/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 font-medium underline underline-offset-2 transition-colors">Gabriel Serrano Rojas</a>
+                  </li>
+                  <li class="flex gap-2.5 items-start">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-none bg-cyan-400 shrink-0"></span>
+                    <a href="https://www.linkedin.com/in/rolando-villavicencio-gonzalez/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 font-medium underline underline-offset-2 transition-colors">Rolando Villavicencio González</a>
+                  </li>
+                  <li class="flex gap-2.5 items-start">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-none bg-cyan-400 shrink-0"></span>
+                    <span data-i18n="p0_team_author" class="font-medium">{t.p0_team_author}</span>
+                  </li>
+                </ul>
+              </div>
               <div class="pt-3 border-t border-slate-800/80 card-actions">
                 <a href="https://youtu.be/ltSKzyDhLzY" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn card-btn" aria-label={t.aria_yt_vodcast} data-i18n-aria="aria_yt_vodcast">
                   <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"></path></svg>
