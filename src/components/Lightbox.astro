@@ -22,7 +22,7 @@ const t = useTranslations(Astro.currentLocale);
       <!-- Row 2: Location Link / Google Maps Badge (shown when image has location data) -->
       <div id="lightbox-location-container" class="hidden w-full flex items-center">
         <a id="lightbox-location-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-[34rem] inline-flex items-center justify-between px-3 sm:px-3.5 py-1.5 pixel-corners-btn font-sans font-medium text-[10px] min-[360px]:text-[11px] sm:text-xs transition-all active:scale-95 shadow-sm group/loc" title={t.lightbox_maps_title}>
-          <div class="flex-1 flex items-center gap-1.5 min-w-0 pr-2 sm:pr-3">
+          <div class="flex-1 flex items-center justify-center gap-1.5 min-w-0 pr-2 sm:pr-3">
             <svg class="w-3.5 h-3.5 text-cyan-400 group-hover/loc:scale-110 transition-transform fill-current flex-shrink-0" viewBox="0 0 24 24">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
             </svg>
