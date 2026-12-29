@@ -274,6 +274,15 @@ class TestLocalizedPages(unittest.TestCase):
             for key in ("itori", "lasce", "experience"):
                 self.assertRegex(page, rf'<div class="w-full flex [^"]*md:contents"[^>]*>\s*<span data-i18n="{key}_timeframe"', f"{key} on the '{lang}' page")
 
+    def test_card_buttons_share_one_size(self):
+        """Verify every button in a role or project card uses the shared classes, with one or two per row."""
+        for lang, page in self.pages.items():
+            for sid, rows in (("experience", [1, 2]), ("projects", [2, 2, 2, 1, 1, 2])):
+                section = page.split(f'<section id="{sid}"')[1].split("</section>")[0]
+                counts = [row.split("</div>")[0].count(" card-btn\"") for row in re.split(r'class="[^"]* card-actions[^"]*"', section)[1:]]
+                self.assertEqual(counts, rows, f"{sid} on the '{lang}' page")
+                self.assertEqual(section.count("pixel-btn pixel-btn-"), sum(rows) + section.count("pixel-btn pixel-btn-icon"))
+
     def test_photo_groups(self):
         """Verify every family of photos is grouped for the viewer's arrows, and single photos are not."""
         for lang, page in self.pages.items():

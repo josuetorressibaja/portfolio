@@ -1255,6 +1255,37 @@
       filter: drop-shadow(1px 1px 0px rgba(15, 23, 42, 0.95));
     }
 
+    /* Card buttons, the same in every card: two share the row in equal halves, a single one fills it. */
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(max-content, 1fr));
+      gap: 0.5rem;
+    }
+    .card-actions > :only-child {
+      grid-column: 1 / -1;
+    }
+    .card-btn {
+      gap: 0.375rem;
+      padding: 0.375rem 0.5rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    @media (max-width: 767px) {
+      .card-btn { padding: 0.25rem 0.375rem; font-size: 11px; }
+    }
+    @media (max-width: 411px) {
+      .card-btn-ext { display: none; }
+    }
+    @media (max-width: 374px) {
+      .card-btn { letter-spacing: -0.02em; }
+    }
+    @media (max-width: 359px) {
+      .card-btn { padding-inline: 0.25rem; font-size: 10px; }
+    }
+
     /* Primary Button (Dark Mode) */
     .pixel-btn-primary {
       background: #38bdf8 !important; /* Stepped Cyan Outer Border */
