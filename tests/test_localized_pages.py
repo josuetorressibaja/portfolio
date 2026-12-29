@@ -185,6 +185,22 @@ class TestLocalizedPages(unittest.TestCase):
             for tooltip in strings["adv_node_tooltips"]:
                 self.assertIn(html.escape(tooltip, quote=False), page)
 
+    def test_photo_places_are_translated(self):
+        """Verify the photo places use each page's language and the place tag has one fixed width."""
+        for page, own, other in [("index.html", ["Naomi Park, Quepos", "Bejuco Beach, Parrita"], ["Parque Naomi", "Playa Bejuco"]),
+                                 ("es/index.html", ["Parque Naomi, Quepos", "Playa Bejuco, Parrita"], ["Naomi Park", "Bejuco Beach"])]:
+            with open(os.path.join(ROOT_DIR, "dist", *page.split("/")), "r", encoding="utf-8") as f:
+                html = f.read()
+            for place in own:
+                self.assertIn(f'data-location-name="{place}, Puntarenas, Costa Rica"', html)
+                self.assertIn(f'<span class="truncate">{place}</span>', html)
+            for place in other:
+                self.assertNotIn(place, html)
+            self.assertRegex(html, r'id="lightbox-location-link"[^>]*sm:w-\[34rem\]')
+            # One font for the whole tag: the place and the Google Maps text
+            tag = html.split('id="lightbox-location-link"')[1].split('</a>')[0]
+            self.assertNotIn('font-mono', tag)
+
     def test_education_cards_link_their_documents(self):
         """Verify the degree links the academic record and the UNA card its certificate, with localized tooltips."""
         for lang, page in self.pages.items():
