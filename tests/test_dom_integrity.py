@@ -614,6 +614,9 @@ class TestDOMIntegrity(unittest.TestCase):
         self.assertIn("placeRailMarkers()", sync)
         show = code.split("function showRail()")[1].split("\n  }\n")[0]
         self.assertIn("rail.classList.remove('opacity-0', 'translate-x-48')", show)
+        self.assertIn("return window.innerWidth >= 640 && window.innerHeight >= 600;", code)
+        with open(os.path.join(ROOT_DIR, "src", "styles", "styles.css"), "r", encoding="utf-8") as f:
+            self.assertIn("(min-width: 640px) and (max-height: 599px)", f.read())
 
     def test_youtube_loads_only_after_play(self):
         """Verify the vodcast shows a local cover and ui.js mounts the YouTube player only on click."""

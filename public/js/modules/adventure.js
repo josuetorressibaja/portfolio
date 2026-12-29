@@ -58,6 +58,12 @@
     return scale > 0.1 ? scale : 1;
   }
 
+  // The map needs a screen that is wide and tall enough; phones, upright or on their side, only get
+  // the dialogue box. styles.css uses the same limits to put the companion on its level tile.
+  function hasMap() {
+    return window.innerWidth >= 640 && window.innerHeight >= 600;
+  }
+
   function showRail() {
     var rail = document.getElementById('adventure-rail');
     if (!rail) return;
@@ -84,8 +90,8 @@
     if (indicator) setRailOffset(indicator, Math.round(nodeCenterY - (indicator.offsetHeight || 10) / 2));
   }
 
-  // The window can cross 640px (a resize or a rotation) with the guide open: the map comes in at the
-  // current level on wide screens, and on phones, which have no map, the dialogue box always shows.
+  // The window can gain or lose the room for the map (a resize or a rotation) with the guide open: the
+  // map comes in at the current level, and without a map the dialogue box always shows.
   function syncRailWithViewport() {
     // Until the intro reaches the map, the intro itself decides what to show.
     if (!isAdventureActive || !isRailReady) return;
@@ -93,7 +99,7 @@
     if (!rail) return;
     updateAdventureContentShift(true);
     var wasHidden = rail.classList.contains('hidden');
-    if (window.innerWidth < 640) {
+    if (!hasMap()) {
       if (wasHidden) return;
       rail.classList.add('hidden', 'opacity-0', 'translate-x-48', 'pointer-events-none');
       rail.classList.remove('flex', 'opacity-100', 'translate-x-0');
@@ -206,7 +212,7 @@
     var stageWrapper = document.getElementById('adventure-stage-wrapper');
     if (!stageWrapper) return;
 
-    if (!enable || window.innerWidth < 640) {
+    if (!enable || !hasMap()) {
       document.body.classList.remove('adventure-stage-shifted');
       return;
     }
@@ -326,7 +332,7 @@
 
     var targetNode = railNodes[currentAdvLevel];
 
-    // Phones hide the map, so the companion stands on a copy of the current level's icon.
+    // Without a map (phones), the companion stands on a copy of the current level's icon.
     var levelTile = document.getElementById('dialogue-level-tile');
     if (levelTile && targetNode) {
       levelTile.textContent = '';
@@ -339,8 +345,8 @@
       });
     }
 
-    // On phones it also jumps onto each new tile, while the text changes.
-    if (currentAdvLevel !== previousAdvLevel && window.innerWidth < 640) {
+    // Without a map it also jumps onto each new tile, while the text changes.
+    if (currentAdvLevel !== previousAdvLevel && !hasMap()) {
       jumpAvatar();
     }
 
@@ -519,7 +525,7 @@
 
                 updateAdventureContentShift(true);
                 isRailReady = true;
-                if (window.innerWidth >= 640) showRail();
+                if (hasMap()) showRail();
 
                 if (walker && walkerSprite) {
                   var startTop = -180;
@@ -594,7 +600,7 @@
     } else {
       updateAdventureContentShift(true);
       isRailReady = true;
-      if (window.innerWidth >= 640) showRail();
+      if (hasMap()) showRail();
       if (walker) walker.classList.remove('opacity-0');
       if (indicator) indicator.classList.remove('opacity-0');
       showDialogueBox();
@@ -741,7 +747,7 @@
         e.preventDefault();
         e.stopPropagation();
       }
-      if (window.innerWidth < 640) {
+      if (!hasMap()) {
         closeAdventure(e);
         return;
       }
