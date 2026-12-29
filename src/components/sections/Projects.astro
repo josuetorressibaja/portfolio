@@ -421,22 +421,23 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
                   </span>
                 </button>
               </div>
-              <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-3 text-xs font-mono">
-                <a href="https://youtu.be/ltSKzyDhLzY" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-300 font-semibold inline-flex items-center gap-1.5 transition-colors">
+              <p class="flex-1 mb-4 text-xs font-mono text-slate-400">
+                <span data-i18n="p0_team_label" class="text-slate-500 font-semibold">{t.p0_team_label}</span>
+                <a href="https://www.linkedin.com/in/gabrielserranor/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 font-medium underline underline-offset-2 transition-colors">Gabriel Serrano Rojas</a> ·
+                <a href="https://www.linkedin.com/in/rolando-villavicencio-gonzalez/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 font-medium underline underline-offset-2 transition-colors">Rolando Villavicencio González</a> ·
+                <span data-i18n="p0_team_author" class="text-slate-300 font-medium">{t.p0_team_author}</span>
+              </p>
+              <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2 text-xs font-mono">
+                <a href="https://youtu.be/ltSKzyDhLzY" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn px-3 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 inline-flex items-center gap-1.5" aria-label={t.aria_yt_vodcast} data-i18n-aria="aria_yt_vodcast">
+                  <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"></path></svg>
                   <span>YouTube</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  <svg class="w-3.5 h-3.5 text-slate-400 max-[359px]:hidden lg:max-xl:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </a>
-                <span class="text-slate-600">·</span>
-                <a href="https://youtu.be/MKMLW2HJ6zo" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white font-semibold inline-flex items-center gap-1.5 transition-colors">
+                <a href="https://youtu.be/MKMLW2HJ6zo" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn px-3 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 inline-flex items-center gap-1.5" aria-label={t.aria_yt_making} data-i18n-aria="aria_yt_making">
+                  <svg class="w-4 h-4 fill-current text-slate-300" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"></path></svg>
                   <span data-i18n="p0_bts_btn">{t.p0_bts_btn}</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  <svg class="w-3.5 h-3.5 text-slate-400 max-[359px]:hidden lg:max-xl:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </a>
-                <p class="basis-full text-slate-400">
-                  <span data-i18n="p0_team_label" class="text-slate-500 font-semibold">{t.p0_team_label}</span>
-                  <a href="https://www.linkedin.com/in/gabrielserranor/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 font-medium underline underline-offset-2 transition-colors">Gabriel Serrano Rojas</a> ·
-                  <a href="https://www.linkedin.com/in/rolando-villavicencio-gonzalez/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-400 font-medium underline underline-offset-2 transition-colors">Rolando Villavicencio González</a> ·
-                  <span data-i18n="p0_team_author" class="text-slate-300 font-medium">{t.p0_team_author}</span>
-                </p>
               </div>
             </div>
           </div>
