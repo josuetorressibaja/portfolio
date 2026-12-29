@@ -19,6 +19,7 @@
   var programmaticScrollTimeout = null;
   var isWalkerJumping = false;
   var isAvatarJumping = false;
+  var avatarJumpTimer = null;
   var afkTimer = null;
   var adventureSession = 0;
   var introIntervals = [];
@@ -64,6 +65,24 @@
     setTimeout(function () {
       sprite.classList.remove('animate-sprite-hop');
     }, 420);
+  }
+
+  // The companion in the dialogue box jumps in place. A new jump restarts the one in progress.
+  function jumpAvatar() {
+    var sprite = document.getElementById('dialogue-avatar-sprite');
+    if (!sprite) return;
+    if (avatarJumpTimer) clearTimeout(avatarJumpTimer);
+    isAvatarJumping = true;
+    sprite.classList.remove('animate-pixel-jump');
+    void sprite.offsetWidth;
+    sprite.classList.add('animate-pixel-jump');
+    sprite.src = '/img/character-sprites/jump.png';
+    avatarJumpTimer = setTimeout(function () {
+      avatarJumpTimer = null;
+      isAvatarJumping = false;
+      sprite.classList.remove('animate-pixel-jump');
+      sprite.src = '/img/character-sprites/front.png';
+    }, 500);
   }
 
   function playSound(type) {
@@ -265,6 +284,11 @@
         icon.classList.add('w-5', 'h-5');
         levelTile.appendChild(icon);
       });
+    }
+
+    // On phones it also jumps onto each new tile, while the text changes.
+    if (currentAdvLevel !== previousAdvLevel && window.innerWidth < 640) {
+      jumpAvatar();
     }
 
     var walker = document.getElementById('rail-character-walker');
@@ -632,6 +656,10 @@
     }
     isWalkerJumping = false;
     isAvatarJumping = false;
+    if (avatarJumpTimer) {
+      clearTimeout(avatarJumpTimer);
+      avatarJumpTimer = null;
+    }
     if (avatarBtn) {
       avatarBtn.style.pointerEvents = '';
     }
@@ -671,7 +699,6 @@
     var dialogueBox = document.getElementById('adventure-dialogue-box');
     var photoCard = document.getElementById('hero-photo-card');
     var avatarBtn = document.getElementById('dialogue-avatar-btn');
-    var avatarSprite = document.getElementById('dialogue-avatar-sprite');
     var muteBtns = [document.getElementById('dialogue-mute-btn')].filter(Boolean);
     var railExitBtn = document.getElementById('rail-exit-btn');
     var dialogueCloseBtn = document.getElementById('dialogue-close-btn');
@@ -725,20 +752,9 @@
       avatarBtn.addEventListener('click', function (e) {
         if (e) e.stopPropagation();
         if (isAvatarJumping) return;
-        isAvatarJumping = true;
         resetAfkTimer();
         playSound('jump');
-        if (avatarSprite) {
-          avatarSprite.classList.add('animate-pixel-jump');
-          avatarSprite.src = '/img/character-sprites/jump.png';
-          setTimeout(function () {
-            avatarSprite.classList.remove('animate-pixel-jump');
-            avatarSprite.src = '/img/character-sprites/front.png';
-            isAvatarJumping = false;
-          }, 500);
-        } else {
-          isAvatarJumping = false;
-        }
+        jumpAvatar();
       });
     }
 
