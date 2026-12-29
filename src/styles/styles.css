@@ -807,14 +807,6 @@
     html.light .text-slate-500 {
       color: #64748b !important; /* Slate 500 */
     }
-    html.light code,
-    html.light .font-mono.text-cyan-300,
-    html.light .font-mono.text-amber-300,
-    html.light .font-mono.text-brand-300,
-    html.light .font-mono.text-indigo-300,
-    html.light .font-mono.text-blue-400 {
-      font-weight: 700 !important;
-    }
 
     /* Light Mode Headline Gradient - higher contrast vibrant tones */
     html.light .bg-clip-text {

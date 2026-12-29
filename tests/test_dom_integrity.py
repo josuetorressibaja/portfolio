@@ -583,6 +583,14 @@ class TestDOMIntegrity(unittest.TestCase):
         with open(os.path.join(ROOT_DIR, "src", "i18n", "translations.js"), "r", encoding="utf-8") as f:
             self.assertIsNone(re.search(r"edu_\w+_status", f.read()))
 
+    def test_theme_does_not_change_font_weight(self):
+        """Verify the light theme only changes colors, so texts of the same kind keep the same weight."""
+        with open(os.path.join(ROOT_DIR, "src", "styles", "styles.css"), "r", encoding="utf-8") as f:
+            css_code = f.read()
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css_code):
+            if "html.light" in selector:
+                self.assertNotIn("font-weight", body, selector.strip())
+
     def test_dialogue_text_area_fits_its_lines_on_phones(self):
         """Verify the companion's text area, box and the map above it shrink with the phone width (5, 4 and 3 lines)."""
         dialogue_text = re.search(r'<p id="dialogue-text" class="([^"]+)"', self.html).group(1).split()
