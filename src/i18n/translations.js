@@ -297,15 +297,15 @@ export const I18N = {
         hero_player_tag: "PLAYER 1: JOSUE",
         adventure_badge: "PRESS START",
         adv_companion_name: "Pixel Josue",
-        adv_lvl_0: "Hey there! I'm Josue. Welcome to my portfolio! Let's explore my software and Information Technology journey together.",
+        adv_lvl_0: "Hey there! I'm Josue. Welcome to my portfolio! Let's explore my software engineering journey together.",
         adv_lvl_1: "Software Engineer trained at the University of Costa Rica (UCR). I love building robust, scalable systems.",
-        adv_lvl_2: "My professional journey: co-founding Itöri, an AI startup for forest monitoring, a full-stack practicum at UCR's LASCE lab, and IT and web support at the Orientation Office.",
-        adv_lvl_3: "My favorite stop! Take a look at what I've been working on: live deployments, open-source GitHub repositories, and plenty of interesting stuff.",
+        adv_lvl_2: "My path so far: co-founding Itöri, an AI startup for forest monitoring, a full-stack practicum at UCR's LASCE lab, and IT support.",
+        adv_lvl_3: "My favorite stop! Take a look at what I've been building: live deployments, open-source repositories, and plenty of interesting stuff.",
         adv_lvl_4: "Solid software engineering foundations: data structures, algorithms, databases, and architecture. Plus, I can watch non-dubbed movies too!",
-        adv_lvl_5: "My core toolbelt: Python, C++, and JavaScript, modern frameworks and clean architecture, plus AI tools, multi-agent workflows, and prompt engineering.",
+        adv_lvl_5: "My core toolbelt: Python, C++, and JavaScript, modern frameworks, clean architecture, and applied AI with multi-agent systems.",
         adv_lvl_6: "Balance is essential! I love to free my mind through nature photography, art, gaming, music, and working out.",
         adv_lvl_7: "Reached the final level! Send me an email or download my CV—I'd love to connect and build together!",
-        adv_afk: "Still there, adventurer? Click any checkpoint or scroll to keep exploring!",
+        adv_afk: "Still there, adventurer? Scroll to keep exploring!",
         adv_badge_guide: "Guide",
         adv_map_title: "MAP",
         adv_scroll_hint: "Scroll or click on the map",
@@ -353,7 +353,7 @@ export const I18N = {
           "4. Projects",
           "5. Education",
           "6. Skills",
-          "7. Passions",
+          "7. Hobbies",
           "8. Contact"
         ],
         adv_node_arias: [
@@ -363,17 +363,17 @@ export const I18N = {
           "Level 4: Projects",
           "Level 5: Education",
           "Level 6: Skills",
-          "Level 7: Passions",
+          "Level 7: Hobbies",
           "Level 8: Contact"
         ],
         adv_stage_labels: [
-          "STAGE 1/8 · HERO",
+          "STAGE 1/8 · START",
           "STAGE 2/8 · ABOUT ME",
           "STAGE 3/8 · EXPERIENCE",
           "STAGE 4/8 · PROJECTS",
           "STAGE 5/8 · EDUCATION",
           "STAGE 6/8 · SKILLS",
-          "STAGE 7/8 · PASSIONS",
+          "STAGE 7/8 · HOBBIES",
           "STAGE 8/8 · CONTACT"
         ]
       },
@@ -672,15 +672,15 @@ export const I18N = {
         hero_player_tag: "JUGADOR 1: JOSUÉ",
         adventure_badge: "INICIAR AVENTURA",
         adv_companion_name: "Josué Pixel",
-        adv_lvl_0: "¡Hola! Soy Josué. ¡Te doy la bienvenida a mi portafolio! Acompáñame a explorar mi camino en software y Tecnologías de la Información.",
-        adv_lvl_1: "Ingeniero de Software formado en la UCR. Me apasiona crear software robusto.",
-        adv_lvl_2: "Mi camino profesional: cofundar Itöri, una startup de IA para monitorear el bosque, una práctica full-stack en el LASCE de la UCR, y soporte web y de TI en la Oficina de Orientación.",
+        adv_lvl_0: "¡Hola! Soy Josué. ¡Te doy la bienvenida a mi portafolio! Acompáñame a explorar mi camino en la ingeniería de software.",
+        adv_lvl_1: "Ingeniero de Software formado en la Universidad de Costa Rica (UCR). Me apasiona crear sistemas robustos y escalables.",
+        adv_lvl_2: "Mi camino: cofundar Itöri, una startup de IA para monitorear el bosque, una práctica full-stack en el LASCE de la UCR y soporte de TI.",
         adv_lvl_3: "¡Mi parada favorita! Echa un vistazo a lo que he construido: despliegues en vivo, repositorios en GitHub y muchos proyectos interesantes.",
-        adv_lvl_4: "Bases sólidas en ingeniería de software: estructuras de datos, algoritmos, bases de datos y arquitectura. ¡Y puedo ver películas sin doblaje!",
-        adv_lvl_5: "Mi arsenal principal: Python, C++ y JavaScript, frameworks modernos y arquitectura limpia, además de herramientas de IA, flujos multiagente e ingeniería de prompts.",
+        adv_lvl_4: "Fundamentos sólidos de ingeniería: estructuras de datos, algoritmos, bases de datos y arquitectura. ¡Y puedo ver películas sin doblaje!",
+        adv_lvl_5: "Mi arsenal principal: Python, C++ y JavaScript, frameworks modernos, arquitectura limpia e IA aplicada con sistemas multiagente.",
         adv_lvl_6: "¡El balance es esencial! Me encanta despejar mi mente con la fotografía de naturaleza, el arte, los videojuegos, la música y el entrenamiento.",
         adv_lvl_7: "¡Llegamos al nivel final! Envíame un correo o descarga mi CV. ¡Será un gusto conectar y construir juntos!",
-        adv_afk: "¿Sigues ahí, aventurero? ¡Haz clic en cualquier nivel o desliza para seguir explorando!",
+        adv_afk: "¿Sigues ahí? ¡Desliza para seguir explorando!",
         adv_badge_guide: "Guía",
         adv_map_title: "MAPA",
         adv_scroll_hint: "Haz scroll o clic en el mapa",
@@ -728,7 +728,7 @@ export const I18N = {
           "4. Proyectos",
           "5. Educación",
           "6. Habilidades",
-          "7. Pasiones",
+          "7. Hobbies",
           "8. Contacto"
         ],
         adv_node_arias: [
@@ -738,7 +738,7 @@ export const I18N = {
           "Nivel 4: Proyectos",
           "Nivel 5: Educación",
           "Nivel 6: Habilidades",
-          "Nivel 7: Pasiones",
+          "Nivel 7: Hobbies",
           "Nivel 8: Contacto"
         ],
         adv_stage_labels: [
@@ -748,7 +748,7 @@ export const I18N = {
           "NIVEL 4/8 · PROYECTOS",
           "NIVEL 5/8 · EDUCACIÓN",
           "NIVEL 6/8 · HABILIDADES",
-          "NIVEL 7/8 · PASIONES",
+          "NIVEL 7/8 · HOBBIES",
           "NIVEL 8/8 · CONTACTO"
         ]
       }

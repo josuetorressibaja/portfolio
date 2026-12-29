@@ -97,6 +97,13 @@ class TestTranslationsSuite(unittest.TestCase):
         self.assertEqual(len(en_items), 8, f"EN adv_node_tooltips must have 8 items, got {len(en_items)}")
         self.assertEqual(len(es_items), 8, f"ES adv_node_tooltips must have 8 items, got {len(es_items)}")
 
+    def test_companion_lines_fit_the_dialogue_box(self):
+        """Ensure no companion line is longer than the box can show (3 lines on desktop, 4 or 5 on phones)."""
+        lines = re.findall(r'(adv_lvl_\d|adv_afk): "([^"]*)"', self.full_text)
+        self.assertEqual(len(lines), 18)
+        for key, text in lines:
+            self.assertLessEqual(len(text), 142, f"{key} is too long for the dialogue box: {text}")
+
     def test_adventure_stage_labels_length(self):
         """Ensure adv_stage_labels has 8 levels in both languages."""
         en_labels_match = re.search(r'en:[\s\S]*?adv_stage_labels:\s*\[([\s\S]*?)\]', self.full_text)
