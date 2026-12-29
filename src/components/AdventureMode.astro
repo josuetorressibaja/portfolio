@@ -102,10 +102,7 @@ const iconClass = 'w-4 h-4 sm:w-5 sm:h-5 pixelated select-none pointer-events-no
     <!-- Dialogue Content (w-full ensures right-aligned buttons stay pinned to edge from start) -->
     <div class="flex-1 min-w-0 flex flex-col justify-between h-full w-full">
       <div class="flex items-center justify-between gap-2 mb-1 w-full">
-        <div class="flex items-center gap-1.5">
-          <span data-i18n="adv_companion_name" class="text-xs font-mono font-bold text-white tracking-tight">{t.adv_companion_name}</span>
-          <span data-i18n="adv_badge_guide" class="text-[10px] px-2 py-0.5 pixel-corners-btn border-cyan-800/60 text-cyan-300 font-mono font-medium">{t.adv_badge_guide}</span>
-        </div>
+        <span data-i18n="adv_companion_name" class="text-xs font-mono font-bold text-white tracking-tight">{t.adv_companion_name}</span>
         <div class="flex items-center gap-1 text-slate-400">
           <button id="dialogue-mute-btn" type="button" class="w-6 h-6 sm:w-7 sm:h-7 hover:text-white text-xs transition-colors flex items-center justify-center cursor-pointer pointer-events-auto border-0 shadow-none bg-transparent" title={t.adv_sound_toggle}>
             <img id="dialogue-mute-img" src="/img/icons/sound-on-dark.png" alt={lang === 'es' ? 'Sonido activado' : 'Sound active'} class="w-3.5 h-3.5 pixelated select-none pointer-events-none" />
