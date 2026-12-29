@@ -14,7 +14,7 @@ export const I18N = {
         hero_badge: "Open to Full-Time Entry-Level & Junior Roles",
         hero_greeting: `Hi, I'm <span class="text-white">Josue Torres Sibaja</span>`,
         hero_phrases: [
-          "Software Engineer\n& Co-Founder of Itöri",
+          "Software Engineering\n& AI-Powered Solutions",
           "Full-Stack Developer\n& IT Support Specialist",
           "Building Scalable\n& Reliable Software"
         ],
@@ -409,7 +409,7 @@ export const I18N = {
         hero_badge: "Disponible para Roles Junior a Tiempo Completo",
         hero_greeting: `Hola, soy <span class="text-white">Josué Torres Sibaja</span>`,
         hero_phrases: [
-          "Ingeniero de Software\n& Cofundador de Itöri",
+          "Ingeniería de Software\n& Soluciones con IA",
           "Desarrollador Full-Stack\n& Soporte de TI",
           "Construyendo Software\nEscalable y Confiable"
         ],
