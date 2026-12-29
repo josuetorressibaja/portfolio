@@ -264,6 +264,16 @@ class TestLocalizedPages(unittest.TestCase):
             self.assertEqual(found["experience"], [("itori_badge", "amber"), ("lasce_type", "cyan"), ("experience_type", "emerald")])
             self.assertEqual([key for key, _ in found["projects"]], ["p3_type", "p6_type", "p5_type", "p4_type", "p1_type", "p0_type"])
 
+    def test_dates_sit_below_the_label_on_narrow_cards(self):
+        """Verify the date takes its own row: always on the compact cards, and on phones on the wide ones."""
+        for lang, page in self.pages.items():
+            for key in ("p4", "p1", "p0"):
+                self.assertRegex(page, rf'data-i18n="{key}_date" class="w-full text-', f"{key} on the '{lang}' page")
+            for key in ("p3", "p6", "p5"):
+                self.assertRegex(page, rf'data-i18n="{key}_date" class="w-full md:w-auto ', f"{key} on the '{lang}' page")
+            for key in ("itori", "lasce", "experience"):
+                self.assertRegex(page, rf'<div class="w-full flex [^"]*md:contents"[^>]*>\s*<span data-i18n="{key}_timeframe"', f"{key} on the '{lang}' page")
+
     def test_photo_groups(self):
         """Verify every family of photos is grouped for the viewer's arrows, and single photos are not."""
         for lang, page in self.pages.items():
