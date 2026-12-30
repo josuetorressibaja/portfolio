@@ -9,30 +9,31 @@ const firstPhrase = t.hero_phrases[0].split('\n').join(' ');
 <section id="hero" class="relative z-20 pt-6 sm:pt-8 md:pt-28 pb-16 md:pb-20">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-stretch">
       
-      <!-- Hero Text & Content -->
-      <div id="hero-text-col" class="lg:col-span-8">
+      <!-- Hero Text & Content. On desktop both columns share one height: the badge starts level with
+           the photo frame, and the buttons end level with the docked quest button. -->
+      <div id="hero-text-col" class="lg:col-span-8 lg:flex lg:flex-col lg:justify-between">
 
         <!-- Availability Status Badge (Pixel Art Stepped Style; hidden on phones) -->
-        <div class="inline-flex max-sm:hidden items-center gap-2.5 px-3.5 py-2 pixel-corners-btn bg-slate-900 border border-emerald-500/40 text-xs font-mono font-semibold text-emerald-400 mb-6 max-w-full">
+        <div class="inline-flex max-sm:hidden items-center gap-2.5 px-3.5 py-2 pixel-corners-btn bg-slate-900 border border-emerald-500/40 text-xs font-mono font-semibold text-emerald-400 mb-6 max-w-full lg:self-start">
           <span class="w-2 h-2 rounded-none bg-emerald-400 animate-pulse shrink-0"></span>
           <span data-i18n="hero_badge" class="break-words">{t.hero_badge}</span>
         </div>
 
         <!-- Main Headline with Dynamic Typewriter Effect -->
-        <h1 id="hero-headline" class="text-3xl sm:text-5xl lg:text-[55px] font-extrabold tracking-tight text-white leading-tight mb-4 sm:mb-6">
+        <h1 id="hero-headline" class="text-3xl sm:text-5xl lg:text-[55px] font-extrabold tracking-tight text-white leading-tight min-[1152px]:leading-[1.12] mb-4 sm:mb-6">
           <span data-i18n-html="hero_greeting"><Fragment set:html={t.hero_greeting} /></span><br>
           <span id="hero-typewriter-wrapper" class="block min-h-[2.5em]"><span id="hero-typewriter" class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-indigo-300 to-cyan-400">{firstPhrase}</span><span id="hero-typewriter-cursor" class="typewriter-cursor" aria-hidden="true"></span></span>
         </h1>
 
         <!-- Value Proposition / Bio Summary -->
-        <p data-i18n-html="hero_bio" class="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-sm:leading-[1.9] max-sm:[&_.pixel-corners-btn]:leading-tight mb-8"><Fragment set:html={t.hero_bio} /></p>
+        <p data-i18n-html="hero_bio" class="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-sm:leading-[1.9] min-[1152px]:leading-[1.85] max-sm:[&_.pixel-corners-btn]:leading-tight mb-8"><Fragment set:html={t.hero_bio} /></p>
 
-        <!-- Action Buttons: each label stays on one line; when the row is too narrow (640-1279px),
+        <!-- Action Buttons: each label stays on one line; when the row is too narrow (640-1151px),
              the GitHub/LinkedIn/email links move to a second row instead of squeezing the buttons. -->
-        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 xl:gap-3">
-          <a href="#projects" class="w-full sm:w-auto pixel-btn pixel-btn-primary pixel-corners-btn px-6 xl:px-5 py-3.5 text-sm font-semibold whitespace-nowrap">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 min-[1152px]:gap-3">
+          <a href="#projects" class="w-full sm:w-auto pixel-btn pixel-btn-primary pixel-corners-btn px-6 min-[1152px]:px-5 py-3.5 text-sm font-semibold whitespace-nowrap">
             <span data-i18n="hero_btn_projects">{t.hero_btn_projects}</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -41,7 +42,7 @@ const firstPhrase = t.hero_phrases[0].split('\n').join(' ');
 
           <!-- Dual CV & Resume Dropdown in Hero -->
           <div class="relative w-full sm:w-auto sm:inline-block" id="hero-cv-container">
-            <button id="hero-cv-btn" type="button" aria-expanded="false" class="w-full sm:w-auto pixel-btn pixel-btn-secondary pixel-corners-btn px-5 xl:px-3.5 py-3.5 text-sm font-semibold whitespace-nowrap relative z-20">
+            <button id="hero-cv-btn" type="button" aria-expanded="false" class="w-full sm:w-auto pixel-btn pixel-btn-secondary pixel-corners-btn px-5 min-[1152px]:px-3.5 py-3.5 text-sm font-semibold whitespace-nowrap relative z-20">
               <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
               </svg>
@@ -90,23 +91,23 @@ const firstPhrase = t.hero_phrases[0].split('\n').join(' ');
       </div>
 
       <!-- Hero Profile Photo (first on phones; the bottom padding clears the docked quest button) -->
-      <div class="lg:col-span-4 flex justify-center lg:justify-end max-sm:order-first max-sm:pb-5 sm:pt-14 lg:pt-0">
-        <div class="relative group transition-transform duration-300 hover:-translate-y-1.5" id="hero-photo-wrapper">
+      <div class="lg:col-span-4 flex justify-center lg:justify-end max-sm:order-first max-sm:pb-5 sm:pt-14 lg:pt-0 lg:pb-5">
+        <div class="relative group transition-transform duration-300 hover:-translate-y-1.5 lg:flex" id="hero-photo-wrapper">
           <!-- Glow background behind stepped frame -->
           <div id="hero-photo-glow" class="absolute -inset-2 bg-gradient-to-r from-brand-500 via-cyan-500 to-blue-500 rounded-lg blur-xl opacity-35 group-hover:opacity-65 transition duration-500 pointer-events-none"></div>
 
           <!-- Pixel Art Stepped Photo Frame (Outer Cyan Border) -->
-          <div class="pixel-photo-frame p-1 pixel-corners-photo w-64 sm:w-72 lg:w-80">
+          <div class="pixel-photo-frame p-1 pixel-corners-photo w-64 sm:w-72 lg:w-80 lg:flex">
             <!-- Dark Console Chassis (Matching Quest Button Tone & Texture) -->
-            <div class="pixel-photo-chassis px-2.5 sm:px-3 pt-3 sm:pt-3.5 pb-7 sm:pb-8 pixel-corners-photo flex flex-col">
+            <div class="pixel-photo-chassis px-2.5 sm:px-3 pt-3 sm:pt-3.5 pb-7 sm:pb-8 pixel-corners-photo flex flex-col lg:flex-1 lg:min-w-0">
               <!-- Integrated Arcade Header: Player 1 Name -->
               <div class="flex items-center justify-center mb-2 select-none">
                 <span class="font-pixel text-xs sm:text-[13px] font-bold text-white tracking-wider uppercase group-hover:text-emerald-300 transition-colors" data-i18n="hero_player_tag">{t.hero_player_tag}</span>
               </div>
 
               <!-- Photo Screen -->
-              <div id="hero-photo-card" class="lightbox-trigger relative w-full aspect-[4/5] overflow-hidden pixel-corners-sm cursor-pointer" role="button" tabindex="0" aria-label={t.aria_view_profile_photo} data-i18n-aria="aria_view_profile_photo">
-                <img id="hero-profile-img" src="/img/portfolio.jpeg" data-full-src="/img/portfolio-full.jpeg" alt="Josue Torres Sibaja | Software Engineer" class="w-full h-full object-cover object-top transition-all duration-300">
+              <div id="hero-photo-card" class="lightbox-trigger relative w-full aspect-[4/5] lg:grow lg:shrink-0 overflow-hidden pixel-corners-sm cursor-pointer" role="button" tabindex="0" aria-label={t.aria_view_profile_photo} data-i18n-aria="aria_view_profile_photo">
+                <img id="hero-profile-img" src="/img/portfolio.jpeg" data-full-src="/img/portfolio-full.jpeg" alt="Josue Torres Sibaja | Software Engineer" class="w-full h-full lg:absolute lg:inset-0 object-cover object-top transition-all duration-300">
                 <span data-i18n="hero_photo_caption" class="sr-only">{t.hero_photo_caption}</span>
 
                 <!-- Portal Overlay & Big Pixel Character inside photo -->
