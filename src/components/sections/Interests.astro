@@ -223,7 +223,7 @@ const t = useTranslations(Astro.currentLocale);
         <h4 data-i18n="interests_more_title" class="text-sm uppercase tracking-wider font-bold text-slate-400 font-mono">{t.interests_more_title}</h4>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-4">
 
         <!-- Gamer & Pokémon Trainer -->
         <div class="card-hover pixel-frame-outer pixel-corners-card flex flex-col">
@@ -235,14 +235,14 @@ const t = useTranslations(Astro.currentLocale);
               </div>
               <span class="font-pixel text-[8px] text-red-400 shrink-0 ml-1.5">[GAMING]</span>
             </div>
-            <div class="p-5 flex-1 flex flex-col">
+            <div class="p-6 sm:p-5 flex-1 flex flex-col">
               <div class="flex items-center gap-3.5 mb-3.5">
-                <div class="w-9 h-9 shrink-0 flex items-center justify-center select-none">
+                <div class="w-10 h-10 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center select-none">
                   <img src="/img/icons/pokeball.png" alt="Pokémon" class="w-full h-full object-cover pixelated select-none" />
                 </div>
-                <h5 data-i18n="interests_pogo_title" class="text-sm font-bold text-white leading-snug">{t.interests_pogo_title}</h5>
+                <h5 data-i18n="interests_pogo_title" class="text-base sm:text-sm font-bold text-white leading-snug sm:leading-snug">{t.interests_pogo_title}</h5>
               </div>
-              <p data-i18n="interests_pogo_desc" class="text-xs text-slate-300 leading-relaxed flex-1">{t.interests_pogo_desc}</p>
+              <p data-i18n="interests_pogo_desc" class="text-sm sm:text-xs text-slate-300 leading-relaxed sm:leading-relaxed flex-1">{t.interests_pogo_desc}</p>
             </div>
           </div>
         </div>
@@ -257,14 +257,14 @@ const t = useTranslations(Astro.currentLocale);
               </div>
               <span class="font-pixel text-[8px] text-rose-400 shrink-0 ml-1.5">[HERO]</span>
             </div>
-            <div class="p-5 flex-1 flex flex-col">
+            <div class="p-6 sm:p-5 flex-1 flex flex-col">
               <div class="flex items-center gap-3.5 mb-3.5">
-                <div class="w-9 h-9 shrink-0 flex items-center justify-center select-none">
+                <div class="w-10 h-10 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center select-none">
                   <img src="/img/icons/spider-man.png" alt="Spider-Man" class="w-full h-full object-cover pixelated select-none" />
                 </div>
-                <h5 data-i18n="interests_marvel_title" class="text-sm font-bold text-white leading-snug">{t.interests_marvel_title}</h5>
+                <h5 data-i18n="interests_marvel_title" class="text-base sm:text-sm font-bold text-white leading-snug sm:leading-snug">{t.interests_marvel_title}</h5>
               </div>
-              <p data-i18n-html="interests_marvel_desc" class="text-xs text-slate-300 leading-relaxed flex-1"><Fragment set:html={t.interests_marvel_desc} /></p>
+              <p data-i18n-html="interests_marvel_desc" class="text-sm sm:text-xs text-slate-300 leading-relaxed sm:leading-relaxed flex-1"><Fragment set:html={t.interests_marvel_desc} /></p>
             </div>
           </div>
         </div>
@@ -279,14 +279,14 @@ const t = useTranslations(Astro.currentLocale);
               </div>
               <span class="font-pixel text-[8px] text-indigo-400 shrink-0 ml-1.5">[MUSIC]</span>
             </div>
-            <div class="p-5 flex-1 flex flex-col">
+            <div class="p-6 sm:p-5 flex-1 flex flex-col">
               <div class="flex items-center gap-3.5 mb-3.5">
-                <div class="w-9 h-9 shrink-0 flex items-center justify-center select-none">
+                <div class="w-10 h-10 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center select-none">
                   <img src="/img/icons/guitar.png" alt="Acoustic Guitar" class="w-full h-full object-cover pixelated select-none" />
                 </div>
-                <h5 data-i18n="interests_guitar_title" class="text-sm font-bold text-white leading-snug">{t.interests_guitar_title}</h5>
+                <h5 data-i18n="interests_guitar_title" class="text-base sm:text-sm font-bold text-white leading-snug sm:leading-snug">{t.interests_guitar_title}</h5>
               </div>
-              <p data-i18n="interests_guitar_desc" class="text-xs text-slate-300 leading-relaxed flex-1">{t.interests_guitar_desc}</p>
+              <p data-i18n="interests_guitar_desc" class="text-sm sm:text-xs text-slate-300 leading-relaxed sm:leading-relaxed flex-1">{t.interests_guitar_desc}</p>
             </div>
           </div>
         </div>
@@ -301,14 +301,14 @@ const t = useTranslations(Astro.currentLocale);
               </div>
               <span class="font-pixel text-[8px] text-emerald-400 shrink-0 ml-1.5">[BUFF]</span>
             </div>
-            <div class="p-5 flex-1 flex flex-col">
+            <div class="p-6 sm:p-5 flex-1 flex flex-col">
               <div class="flex items-center gap-3.5 mb-3.5">
-                <div class="w-9 h-9 shrink-0 flex items-center justify-center select-none">
+                <div class="w-10 h-10 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center select-none">
                   <img src="/img/icons/persistence.png" alt="Gym" class="w-full h-full object-cover pixelated select-none" />
                 </div>
-                <h5 data-i18n="interests_gym_title" class="text-sm font-bold text-white leading-snug">{t.interests_gym_title}</h5>
+                <h5 data-i18n="interests_gym_title" class="text-base sm:text-sm font-bold text-white leading-snug sm:leading-snug">{t.interests_gym_title}</h5>
               </div>
-              <p data-i18n="interests_gym_desc" class="text-xs text-slate-300 leading-relaxed flex-1">{t.interests_gym_desc}</p>
+              <p data-i18n="interests_gym_desc" class="text-sm sm:text-xs text-slate-300 leading-relaxed sm:leading-relaxed flex-1">{t.interests_gym_desc}</p>
             </div>
           </div>
         </div>

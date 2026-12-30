@@ -266,44 +266,36 @@ const t = useTranslations(Astro.currentLocale);
       <!-- Responsibilities & Impact Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
         
-        <div class="p-4 pixel-corners-sm bg-slate-950/80 border border-slate-800/80 flex gap-3.5 items-start hover:border-indigo-500/40 transition-colors">
-          <div class="w-9 h-9 shrink-0 flex items-center justify-center select-none">
+        <div class="p-4 pixel-corners-sm bg-slate-950/80 border border-slate-800/80 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-3.5 md:gap-y-1 items-center md:items-start hover:border-indigo-500/40 transition-colors">
+          <div class="w-10 h-10 md:w-9 md:h-9 md:row-span-2 flex items-center justify-center select-none">
             <img src="/img/icons/diagnostics.png" alt="Hardware & Software Diagnostics" class="w-full h-full object-cover pixelated select-none" />
           </div>
-          <div>
-            <h5 data-i18n="experience_item1_title" class="text-sm font-bold text-white mb-1">{t.experience_item1_title}</h5>
-            <p data-i18n="experience_item1_desc" class="text-xs text-slate-300 leading-relaxed">{t.experience_item1_desc}</p>
-          </div>
+          <h5 data-i18n="experience_item1_title" class="text-base md:text-sm font-bold text-white leading-snug md:leading-5">{t.experience_item1_title}</h5>
+          <p data-i18n="experience_item1_desc" class="col-span-2 md:col-span-1 text-sm md:text-xs text-slate-300 leading-relaxed md:leading-relaxed">{t.experience_item1_desc}</p>
         </div>
 
-        <div class="p-4 pixel-corners-sm bg-slate-950/80 border border-slate-800/80 flex gap-3.5 items-start hover:border-emerald-500/40 transition-colors">
-          <div class="w-9 h-9 shrink-0 flex items-center justify-center select-none">
+        <div class="p-4 pixel-corners-sm bg-slate-950/80 border border-slate-800/80 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-3.5 md:gap-y-1 items-center md:items-start hover:border-emerald-500/40 transition-colors">
+          <div class="w-10 h-10 md:w-9 md:h-9 md:row-span-2 flex items-center justify-center select-none">
             <img src="/img/icons/ram-upgrade.png" alt="Component Upgrades & SSD Migration" class="w-full h-full object-cover pixelated select-none" />
           </div>
-          <div>
-            <h5 data-i18n="experience_item2_title" class="text-sm font-bold text-white mb-1">{t.experience_item2_title}</h5>
-            <p data-i18n="experience_item2_desc" class="text-xs text-slate-300 leading-relaxed">{t.experience_item2_desc}</p>
-          </div>
+          <h5 data-i18n="experience_item2_title" class="text-base md:text-sm font-bold text-white leading-snug md:leading-5">{t.experience_item2_title}</h5>
+          <p data-i18n="experience_item2_desc" class="col-span-2 md:col-span-1 text-sm md:text-xs text-slate-300 leading-relaxed md:leading-relaxed">{t.experience_item2_desc}</p>
         </div>
 
-        <div class="p-4 pixel-corners-sm bg-slate-950/80 border border-slate-800/80 flex gap-3.5 items-start hover:border-cyan-500/40 transition-colors">
-          <div class="w-9 h-9 shrink-0 flex items-center justify-center select-none">
+        <div class="p-4 pixel-corners-sm bg-slate-950/80 border border-slate-800/80 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-3.5 md:gap-y-1 items-center md:items-start hover:border-cyan-500/40 transition-colors">
+          <div class="w-10 h-10 md:w-9 md:h-9 md:row-span-2 flex items-center justify-center select-none">
             <img src="/img/icons/floppy.png" alt="OS Image Deployment & Data Safeguarding" class="w-full h-full object-cover pixelated select-none" />
           </div>
-          <div>
-            <h5 data-i18n="experience_item3_title" class="text-sm font-bold text-white mb-1">{t.experience_item3_title}</h5>
-            <p data-i18n="experience_item3_desc" class="text-xs text-slate-300 leading-relaxed">{t.experience_item3_desc}</p>
-          </div>
+          <h5 data-i18n="experience_item3_title" class="text-base md:text-sm font-bold text-white leading-snug md:leading-5">{t.experience_item3_title}</h5>
+          <p data-i18n="experience_item3_desc" class="col-span-2 md:col-span-1 text-sm md:text-xs text-slate-300 leading-relaxed md:leading-relaxed">{t.experience_item3_desc}</p>
         </div>
 
-        <div class="p-4 pixel-corners-sm bg-slate-950/80 border border-slate-800/80 flex gap-3.5 items-start hover:border-amber-500/40 transition-colors">
-          <div class="w-9 h-9 shrink-0 flex items-center justify-center select-none">
+        <div class="p-4 pixel-corners-sm bg-slate-950/80 border border-slate-800/80 grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-3.5 md:gap-y-1 items-center md:items-start hover:border-amber-500/40 transition-colors">
+          <div class="w-10 h-10 md:w-9 md:h-9 md:row-span-2 flex items-center justify-center select-none">
             <img src="/img/icons/web-admin.png" alt="Institutional Web Administration" class="w-full h-full object-cover pixelated select-none" />
           </div>
-          <div>
-            <h5 data-i18n="experience_item4_title" class="text-sm font-bold text-white mb-1">{t.experience_item4_title}</h5>
-            <p data-i18n="experience_item4_desc" class="text-xs text-slate-300 leading-relaxed">{t.experience_item4_desc}</p>
-          </div>
+          <h5 data-i18n="experience_item4_title" class="text-base md:text-sm font-bold text-white leading-snug md:leading-5">{t.experience_item4_title}</h5>
+          <p data-i18n="experience_item4_desc" class="col-span-2 md:col-span-1 text-sm md:text-xs text-slate-300 leading-relaxed md:leading-relaxed">{t.experience_item4_desc}</p>
         </div>
 
       </div>

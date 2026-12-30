@@ -273,6 +273,20 @@ class TestLocalizedPages(unittest.TestCase):
                 self.assertRegex(page, rf'data-i18n="{key}_location" class="hidden md:inline ', f"{key} on the '{lang}' page")
             self.assertRegex(page, r'data-i18n="itori_badge" class="md:hidden ')
 
+    def test_section_headings_share_one_size(self):
+        """Verify every section heading uses the same type size."""
+        for lang, page in self.pages.items():
+            headings = re.findall(r'<h3 data-i18n="\w+_heading" class="([^"]*)"', page)
+            self.assertGreaterEqual(len(headings), 6)
+            for classes in headings:
+                self.assertIn("text-3xl sm:text-4xl font-extrabold", classes, f"on the '{lang}' page")
+
+    def test_icon_boxes_put_the_text_below_on_phones(self):
+        """Verify the IT support boxes keep the icon beside the title and the text below both on phones."""
+        for lang, page in self.pages.items():
+            for n in range(1, 5):
+                self.assertRegex(page, rf'data-i18n="experience_item{n}_desc" class="col-span-2 md:col-span-1 ', f"item {n} on the '{lang}' page")
+
     def test_dates_sit_below_the_label_on_narrow_cards(self):
         """Verify the date takes its own row: always on the compact cards, and on phones on the wide ones."""
         for lang, page in self.pages.items():
