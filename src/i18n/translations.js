@@ -336,8 +336,8 @@ export const I18N = {
         adv_rail_aria: "Adventure map and levels",
         adv_dialogue_aria: "Guide dialogue box",
 
-        aria_lang_selection: "Language selection",
-        aria_lang_selection_mobile: "Mobile language selector",
+        aria_lang_toggle: "EN: switch to Spanish",
+        lang_toggle_title: "Switch to Spanish",
         aria_github_profile: "GitHub Profile",
         aria_linkedin_profile: "LinkedIn Profile",
         aria_send_email: "Send email",
@@ -733,8 +733,8 @@ export const I18N = {
         adv_rail_aria: "Mapa de aventura y niveles",
         adv_dialogue_aria: "Cuadro de diálogo de la guía",
 
-        aria_lang_selection: "Selección de idioma",
-        aria_lang_selection_mobile: "Selector de idioma móvil",
+        aria_lang_toggle: "ES: cambiar a inglés",
+        lang_toggle_title: "Cambiar a inglés",
         aria_github_profile: "Perfil de GitHub",
         aria_linkedin_profile: "Perfil de LinkedIn",
         aria_send_email: "Enviar correo",

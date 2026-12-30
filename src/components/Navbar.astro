@@ -1,8 +1,10 @@
 ---
-import { useTranslations } from '../i18n/index.js';
+import { getLanguage, useTranslations } from '../i18n/index.js';
 import LanguageSwitch from './LanguageSwitch.astro';
 
 const t = useTranslations(Astro.currentLocale);
+// "Skills" is much shorter than "Habilidades", so each language gets its own link width.
+const skillsWidth = getLanguage(Astro.currentLocale) === 'en' ? ['w-[76px]', 'xl:w-[76px]'] : ['w-[98px]', 'xl:w-[98px]'];
 ---
 <!-- ================= NAVBAR ================= -->
 <header class="relative z-50 glass-nav border-b border-slate-800/80 transition-all duration-300">
@@ -28,7 +30,7 @@ const t = useTranslations(Astro.currentLocale);
       <span class="nav-divider" aria-hidden="true">|</span>
       <a href="#education" data-i18n="nav_education" class="nav-item-link xl:w-[84px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_education}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
-      <a href="#skills" data-i18n="nav_skills" class="nav-item-link xl:w-[98px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_skills}</a>
+      <a href="#skills" data-i18n="nav_skills" class={`nav-item-link ${skillsWidth[1]} hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center`}>{t.nav_skills}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
       <a href="#mindset" data-i18n="nav_mindset" class="nav-item-link xl:w-[76px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_mindset}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
@@ -98,7 +100,7 @@ const t = useTranslations(Astro.currentLocale);
       <span class="nav-divider" aria-hidden="true">|</span>
       <a href="#education" data-i18n="nav_education" class="nav-item-link w-[84px] hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_education}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
-      <a href="#skills" data-i18n="nav_skills" class="nav-item-link w-[98px] hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_skills}</a>
+      <a href="#skills" data-i18n="nav_skills" class={`nav-item-link ${skillsWidth[0]} hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center`}>{t.nav_skills}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
       <a href="#mindset" data-i18n="nav_mindset" class="nav-item-link w-[76px] hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_mindset}</a>
       <span class="nav-divider" aria-hidden="true">|</span>

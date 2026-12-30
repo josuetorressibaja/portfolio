@@ -9,28 +9,18 @@ const { mobile = false } = Astro.props;
 const lang = getLanguage(Astro.currentLocale);
 const t = useTranslations(lang);
 
-// Each language has its own page, so the switch links to it and the current one is highlighted.
-const options = [
-  { code: 'en', label: 'EN', aria: 'Switch to English' },
-  { code: 'es', label: 'ES', aria: 'Cambiar a Español' },
-];
-const size = mobile ? 'w-6 h-full text-[11px]' : 'w-7 h-full text-xs';
-const state = (code) =>
-  code === lang
-    ? 'bg-brand-600 text-white shadow-sm'
-    : 'text-slate-400 hover:text-white';
+// Each language has its own page: like the theme button, this one shows the current language
+// and a tap goes to the other one.
+const other = lang === 'en' ? 'es' : 'en';
 ---
-<div class="lang-switch-chassis h-8 inline-flex items-center p-0.5 text-xs font-mono select-none pixel-corners-btn" role="group" aria-label={mobile ? t.aria_lang_selection_mobile : t.aria_lang_selection} data-i18n-aria={mobile ? 'aria_lang_selection_mobile' : 'aria_lang_selection'}>
-  {options.map(({ code, label, aria }) => (
-    <a
-      id={`lang-btn-${code}${mobile ? '-m' : ''}`}
-      href={localizedPath(code)}
-      hreflang={code}
-      lang={code}
-      data-lang={code}
-      aria-label={aria}
-      aria-current={code === lang ? 'page' : undefined}
-      class={`lang-switch-btn ${size} pixel-corners-btn font-mono font-bold transition-all ${state(code)} flex items-center justify-center leading-none select-none`}
-    >{label}</a>
-  ))}
-</div>
+<a
+  id={mobile ? 'lang-toggle-mobile' : 'lang-toggle-btn'}
+  href={localizedPath(other)}
+  hreflang={other}
+  data-lang={other}
+  title={t.lang_toggle_title}
+  data-i18n-title="lang_toggle_title"
+  aria-label={t.aria_lang_toggle}
+  data-i18n-aria="aria_lang_toggle"
+  class="lang-switch-btn h-8 w-8 flex items-center justify-center p-0 text-xs font-mono font-bold leading-none text-slate-300 hover:text-white pixel-corners-btn transition-all active:scale-95 box-border select-none"
+>{lang.toUpperCase()}</a>

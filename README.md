@@ -231,7 +231,7 @@ portfolio/
 │   │   ├── sections/                                       # Hero, About, Experience, Education, Skills, Projects, Mindset, Interests, Contact
 │   │   ├── Portfolio.astro                                 # The whole page, composed from the sections
 │   │   ├── Navbar.astro                                    # Navigation, theme toggle & language switch
-│   │   ├── LanguageSwitch.astro                            # EN/ES links between / and /es/
+│   │   ├── LanguageSwitch.astro                            # EN/ES button between / and /es/
 │   │   ├── AdventureMode.astro                             # Level rail, companion dialogue & sprite cache
 │   │   └── ...                                             # Preloader, pixel sprites, lightbox & footer
 │   ├── i18n/

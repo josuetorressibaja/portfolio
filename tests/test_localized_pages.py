@@ -158,22 +158,19 @@ class TestLocalizedPages(unittest.TestCase):
             for key in keys:
                 self.assertIn(strings[key], page, f"data-i18n-html '{key}' is not rendered in '{lang}'")
 
-    def test_language_switch_links_to_each_page(self):
-        """Verify the EN/ES switches are links to / and /es/ and highlight the current language."""
+    def test_language_button_links_to_the_other_page(self):
+        """Verify the single EN/ES button (desktop and mobile) shows the current language and links to the other page."""
         for lang, page in self.pages.items():
             collector = I18nElementCollector()
             collector.feed(page)
-            self.assertEqual(len(collector.lang_links), 4, "Expected desktop and mobile EN/ES links")
+            other = "es" if lang == "en" else "en"
+            self.assertEqual([link["id"] for link in collector.lang_links], ["lang-toggle-btn", "lang-toggle-mobile"])
             for link in collector.lang_links:
-                target = link["data-lang"]
-                self.assertEqual(link["href"], "/" if target == "en" else "/es/")
-                self.assertEqual(link["hreflang"], target)
-                if target == lang:
-                    self.assertEqual(link.get("aria-current"), "page")
-                    self.assertIn("bg-brand-600", link["class"])
-                else:
-                    self.assertNotIn("aria-current", link)
-                    self.assertNotIn("bg-brand-600", link["class"])
+                self.assertEqual(link["data-lang"], other)
+                self.assertEqual(link["hreflang"], other)
+                self.assertEqual(link["href"], "/es/" if other == "es" else "/")
+            labels = re.findall(r'<a id="lang-toggle-[^>]*>([^<]*)</a>', page)
+            self.assertEqual([label.strip() for label in labels], [lang.upper()] * 2)
 
     def test_adventure_rail_labels_are_localized(self):
         """Verify the nine rail checkpoints carry the page's level names."""

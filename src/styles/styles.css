@@ -1881,8 +1881,9 @@
       display: block !important;
     }
 
-    /* Language Switcher Chassis & Theme Toggle Buttons (Stepped Pixel Borders in Dark & Light Mode) */
-    .lang-switch-chassis,
+    /* Language & Theme Toggle Buttons (Stepped Pixel Borders in Dark & Light Mode) */
+    #lang-toggle-btn,
+    #lang-toggle-mobile,
     #theme-toggle-btn,
     #theme-toggle-mobile {
       position: relative;
@@ -1894,7 +1895,8 @@
       box-sizing: border-box;
       transition: all 0.2s ease;
     }
-    .lang-switch-chassis::before,
+    #lang-toggle-btn::before,
+    #lang-toggle-mobile::before,
     #theme-toggle-btn::before,
     #theme-toggle-mobile::before {
       content: "";
@@ -1905,20 +1907,23 @@
       z-index: -1;
       transition: background 0.15s ease;
     }
+    #lang-toggle-btn:hover,
+    #lang-toggle-mobile:hover,
     #theme-toggle-btn:hover,
     #theme-toggle-mobile:hover {
       background: #38bdf8 !important;
       filter: drop-shadow(2px 2px 0px rgba(56, 189, 248, 0.45)) !important;
     }
+    #lang-toggle-btn:hover::before,
+    #lang-toggle-mobile:hover::before,
     #theme-toggle-btn:hover::before,
     #theme-toggle-mobile:hover::before {
       background: #1e293b !important;
     }
 
-    /* Light Mode: Language Switcher & Theme Toggle share the EXACT SAME grisito (#cbd5e1) as map buttons */
-    html.light .lang-switch-chassis,
-    html.light [aria-label="Language selection"],
-    html.light [aria-label="Mobile language selector"],
+    /* Light Mode: Language & Theme Toggles share the EXACT SAME grisito (#cbd5e1) as map buttons */
+    html.light #lang-toggle-btn,
+    html.light #lang-toggle-mobile,
     html.light #theme-toggle-btn,
     html.light #theme-toggle-mobile {
       background: #cbd5e1 !important; /* Stepped Slate-300 grisito border matching map buttons */
@@ -1926,18 +1931,8 @@
       box-shadow: none !important;
       filter: drop-shadow(2px 2px 0px rgba(203, 213, 225, 0.7)) !important;
     }
-    html.light .lang-switch-chassis::before,
-    html.light [aria-label="Language selection"]::before,
-    html.light [aria-label="Mobile language selector"]::before {
-      content: "" !important;
-      display: block !important;
-      position: absolute !important;
-      inset: 1.5px !important;
-      background: var(--light-surface-muted) !important; /* Inner surface matches light navbar chassis */
-      clip-path: inherit !important;
-      z-index: -1 !important;
-      transition: background 0.15s ease;
-    }
+    html.light #lang-toggle-btn::before,
+    html.light #lang-toggle-mobile::before,
     html.light #theme-toggle-btn::before,
     html.light #theme-toggle-mobile::before {
       content: "" !important;
@@ -1949,11 +1944,15 @@
       z-index: -1 !important;
       transition: background 0.15s ease;
     }
+    html.light #lang-toggle-btn:hover,
+    html.light #lang-toggle-mobile:hover,
     html.light #theme-toggle-btn:hover,
     html.light #theme-toggle-mobile:hover {
       background: #0284c7 !important; /* Azulito on hover matching map buttons */
       filter: drop-shadow(0 0 10px rgba(2, 132, 199, 0.4)) !important;
     }
+    html.light #lang-toggle-btn:hover::before,
+    html.light #lang-toggle-mobile:hover::before,
     html.light #theme-toggle-btn:hover::before,
     html.light #theme-toggle-mobile:hover::before {
       background: var(--light-surface) !important;
@@ -1978,18 +1977,11 @@
     #dialogue-close-btn::before {
       display: none !important;
     }
-    html.light .lang-switch-btn:not(.bg-brand-600) {
-      color: #475569 !important;
-      background: transparent !important;
+    html.light .lang-switch-btn {
+      color: #334155 !important;
     }
-    html.light .lang-switch-btn:not(.bg-brand-600):hover {
-      color: #0f172a !important;
-      background-color: var(--light-surface-sunken) !important;
-    }
-    html.light .lang-switch-btn.bg-brand-600 {
-      background-color: #0284c7 !important;
-      color: #ffffff !important;
-      filter: drop-shadow(1px 1px 0px rgba(2, 132, 199, 0.4));
+    html.light .lang-switch-btn:hover {
+      color: #0284c7 !important;
     }
     html.light .edu-meta-divider .edu-pipe,
     html.light .edu-meta-divider .edu-dot {
