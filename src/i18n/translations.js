@@ -7,6 +7,7 @@ export const I18N = {
         nav_experience: "Experience",
         nav_education: "Education",
         nav_skills: "Skills",
+        nav_mindset: "Values",
         nav_projects: "Projects",
         nav_interests: "Hobbies",
         nav_contact: "Contact",
@@ -319,8 +320,9 @@ export const I18N = {
         adv_lvl_3: "My favorite stop! Take a look at what I've been building: live deployments, open-source repositories, and plenty of interesting stuff.",
         adv_lvl_4: "Solid software engineering foundations: data structures, algorithms, databases, and architecture. Plus, I can watch non-dubbed movies too!",
         adv_lvl_5: "My core toolbelt: Python, C++, and JavaScript, modern frameworks, clean architecture, and applied AI with multi-agent systems.",
-        adv_lvl_6: "Balance is essential! I love to free my mind through nature photography, art, gaming, music, and working out.",
-        adv_lvl_7: "Reached the final level! Send me an email or download my CV—I'd love to connect and build together!",
+        adv_lvl_6: "What guides me every day: owning my work, learning non-stop, sticking with tough problems, and communicating clearly with my team.",
+        adv_lvl_7: "Balance is essential! I love to free my mind through nature photography, art, gaming, music, and working out.",
+        adv_lvl_8: "Reached the final level! Send me an email or download my CV—I'd love to connect and build together!",
         adv_afk: "Still there, adventurer? Scroll to keep exploring!",
         adv_map_title: "MAP",
         adv_scroll_hint: "Scroll or click on the map",
@@ -370,8 +372,9 @@ export const I18N = {
           "4. Projects",
           "5. Education",
           "6. Skills",
-          "7. Hobbies",
-          "8. Contact"
+          "7. Values",
+          "8. Hobbies",
+          "9. Contact"
         ],
         adv_node_arias: [
           "Level 1: Start",
@@ -380,18 +383,20 @@ export const I18N = {
           "Level 4: Projects",
           "Level 5: Education",
           "Level 6: Skills",
-          "Level 7: Hobbies",
-          "Level 8: Contact"
+          "Level 7: Values",
+          "Level 8: Hobbies",
+          "Level 9: Contact"
         ],
         adv_stage_labels: [
-          "STAGE 1/8 · START",
-          "STAGE 2/8 · ABOUT ME",
-          "STAGE 3/8 · EXPERIENCE",
-          "STAGE 4/8 · PROJECTS",
-          "STAGE 5/8 · EDUCATION",
-          "STAGE 6/8 · SKILLS",
-          "STAGE 7/8 · HOBBIES",
-          "STAGE 8/8 · CONTACT"
+          "STAGE 1/9 · START",
+          "STAGE 2/9 · ABOUT ME",
+          "STAGE 3/9 · EXPERIENCE",
+          "STAGE 4/9 · PROJECTS",
+          "STAGE 5/9 · EDUCATION",
+          "STAGE 6/9 · SKILLS",
+          "STAGE 7/9 · VALUES",
+          "STAGE 8/9 · HOBBIES",
+          "STAGE 9/9 · CONTACT"
         ]
       },
       es: {
@@ -399,6 +404,7 @@ export const I18N = {
         nav_experience: "Experiencia",
         nav_education: "Educación",
         nav_skills: "Habilidades",
+        nav_mindset: "Valores",
         nav_projects: "Proyectos",
         nav_interests: "Hobbies",
         nav_contact: "Contacto",
@@ -711,8 +717,9 @@ export const I18N = {
         adv_lvl_3: "¡Mi parada favorita! Echa un vistazo a lo que he construido: despliegues en vivo, repositorios en GitHub y muchos proyectos interesantes.",
         adv_lvl_4: "Fundamentos sólidos de ingeniería: estructuras de datos, algoritmos, bases de datos y arquitectura. ¡Y puedo ver películas sin doblaje!",
         adv_lvl_5: "Mi arsenal principal: Python, C++ y JavaScript, frameworks modernos, arquitectura limpia e IA aplicada con sistemas multiagente.",
-        adv_lvl_6: "¡El balance es esencial! Me encanta despejar mi mente con la fotografía de naturaleza, el arte, los videojuegos, la música y el entrenamiento.",
-        adv_lvl_7: "¡Llegamos al nivel final! Envíame un correo o descarga mi CV. ¡Será un gusto conectar y construir juntos!",
+        adv_lvl_6: "Lo que me guía cada día: hacerme responsable, aprender siempre, no rendirme ante lo difícil y comunicarme bien con mi equipo.",
+        adv_lvl_7: "¡El balance es esencial! Me encanta despejar mi mente con la fotografía de naturaleza, el arte, los videojuegos, la música y el entrenamiento.",
+        adv_lvl_8: "¡Llegamos al nivel final! Envíame un correo o descarga mi CV. ¡Será un gusto conectar y construir juntos!",
         adv_afk: "¿Sigues ahí? ¡Desliza para seguir explorando!",
         adv_map_title: "MAPA",
         adv_scroll_hint: "Haz scroll o clic en el mapa",
@@ -762,8 +769,9 @@ export const I18N = {
           "4. Proyectos",
           "5. Educación",
           "6. Habilidades",
-          "7. Hobbies",
-          "8. Contacto"
+          "7. Valores",
+          "8. Hobbies",
+          "9. Contacto"
         ],
         adv_node_arias: [
           "Nivel 1: Inicio",
@@ -772,18 +780,20 @@ export const I18N = {
           "Nivel 4: Proyectos",
           "Nivel 5: Educación",
           "Nivel 6: Habilidades",
-          "Nivel 7: Hobbies",
-          "Nivel 8: Contacto"
+          "Nivel 7: Valores",
+          "Nivel 8: Hobbies",
+          "Nivel 9: Contacto"
         ],
         adv_stage_labels: [
-          "NIVEL 1/8 · INICIO",
-          "NIVEL 2/8 · SOBRE MÍ",
-          "NIVEL 3/8 · EXPERIENCIA",
-          "NIVEL 4/8 · PROYECTOS",
-          "NIVEL 5/8 · EDUCACIÓN",
-          "NIVEL 6/8 · HABILIDADES",
-          "NIVEL 7/8 · HOBBIES",
-          "NIVEL 8/8 · CONTACTO"
+          "NIVEL 1/9 · INICIO",
+          "NIVEL 2/9 · SOBRE MÍ",
+          "NIVEL 3/9 · EXPERIENCIA",
+          "NIVEL 4/9 · PROYECTOS",
+          "NIVEL 5/9 · EDUCACIÓN",
+          "NIVEL 6/9 · HABILIDADES",
+          "NIVEL 7/9 · VALORES",
+          "NIVEL 8/9 · HOBBIES",
+          "NIVEL 9/9 · CONTACTO"
         ]
       }
     };

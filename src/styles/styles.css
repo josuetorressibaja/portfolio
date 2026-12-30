@@ -2062,6 +2062,14 @@
         margin-bottom: auto;
       }
     }
+    /* Short windows: smaller checkpoints, so the nine levels still fit between the header and the box. */
+    @media (min-width: 640px) and (max-height: 699px) {
+      #adventure-rail .rail-node,
+      #adventure-rail #rail-exit-btn {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
     /* Big monitors: enlarge the map and the guide. zoom also scales each element's own offsets,
        so top/bottom/right below are the unzoomed values (e.g. top 52px x 1.4 = 73px on screen).
        adventure.js divides its measurements by the rail's scale to keep the walker on each level. */
@@ -2246,15 +2254,6 @@
     #mobile-subnav .subnav-divider-row {
       grid-column: 1 / -1;
       width: 100%;
-    }
-    /* The second row holds three links: centered, each as wide as a link in the first row. */
-    #mobile-subnav .subnav-row2 {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-      align-items: center;
-      justify-items: center;
-      width: 75%;
     }
     @media (max-width: 767px) {
       section[id] {

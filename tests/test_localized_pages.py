@@ -176,7 +176,7 @@ class TestLocalizedPages(unittest.TestCase):
                     self.assertNotIn("bg-brand-600", link["class"])
 
     def test_adventure_rail_labels_are_localized(self):
-        """Verify the eight rail checkpoints carry the page's level names."""
+        """Verify the nine rail checkpoints carry the page's level names."""
         for lang, page in self.pages.items():
             strings = self.dicts[lang][lang]
             for i, aria in enumerate(strings["adv_node_arias"]):
@@ -184,6 +184,18 @@ class TestLocalizedPages(unittest.TestCase):
                 self.assertIn(f'aria-label="{html.escape(aria, quote=True)}"', page)
             for tooltip in strings["adv_node_tooltips"]:
                 self.assertIn(html.escape(tooltip, quote=False), page)
+
+    def test_every_section_is_in_the_menu_and_the_map(self):
+        """Verify the three menus and the adventure map list every section, in page order."""
+        with open(os.path.join(PUBLIC_DIR, "js", "modules", "adventure.js"), "r", encoding="utf-8") as f:
+            ids = re.findall(r"'#(\w+)'", re.search(r"var sectionIds = \[([^\]]*)\]", f.read()).group(1))
+        for lang, page in self.pages.items():
+            sections = re.findall(r'<section id="(\w+)"', page)
+            self.assertEqual(ids, sections)
+            self.assertEqual(re.findall(r'data-target="#(\w+)"', page), sections, f"map on the '{lang}' page")
+            menus = re.findall(r'<a href="#(\w+)" data-i18n="nav_', page)
+            self.assertEqual(menus, sections[1:] * 3, f"menus on the '{lang}' page")
+            self.assertEqual(len(self.dicts[lang][lang]["adv_stage_labels"]), len(sections))
 
     def test_photo_places_are_translated(self):
         """Verify the photo places use each page's language and the place tag has one fixed width."""

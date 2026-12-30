@@ -735,7 +735,7 @@
     var railExitBtn = document.getElementById('rail-exit-btn');
     var dialogueCloseBtn = document.getElementById('dialogue-close-btn');
     var railNodes = document.querySelectorAll('.rail-node');
-    var sectionIds = ['#hero', '#about', '#experience', '#projects', '#education', '#skills', '#interests', '#contact'];
+    var sectionIds = ['#hero', '#about', '#experience', '#projects', '#education', '#skills', '#mindset', '#interests', '#contact'];
 
     if (!startBtn || !rail || !dialogueBox || !photoCard) return;
 

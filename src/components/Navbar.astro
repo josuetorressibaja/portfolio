@@ -19,20 +19,22 @@ const t = useTranslations(Astro.currentLocale);
     </a>
 
     <!-- Desktop Navigation Links (Desktop 1024px+ Only) -->
-    <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs font-mono font-semibold tracking-tight text-slate-300">
-      <a href="#about" data-i18n="nav_about" class="nav-item-link w-[76px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_about}</a>
+    <nav class="hidden lg:flex items-center xl:gap-1 text-[11px] xl:text-xs font-mono font-semibold tracking-tight text-slate-300">
+      <a href="#about" data-i18n="nav_about" class="nav-item-link xl:w-[76px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_about}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
-      <a href="#experience" data-i18n="nav_experience" class="nav-item-link w-[98px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_experience}</a>
+      <a href="#experience" data-i18n="nav_experience" class="nav-item-link xl:w-[98px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_experience}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
-      <a href="#projects" data-i18n="nav_projects" class="nav-item-link w-[84px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_projects}</a>
+      <a href="#projects" data-i18n="nav_projects" class="nav-item-link xl:w-[84px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_projects}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
-      <a href="#education" data-i18n="nav_education" class="nav-item-link w-[84px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_education}</a>
+      <a href="#education" data-i18n="nav_education" class="nav-item-link xl:w-[84px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_education}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
-      <a href="#skills" data-i18n="nav_skills" class="nav-item-link w-[98px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_skills}</a>
+      <a href="#skills" data-i18n="nav_skills" class="nav-item-link xl:w-[98px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_skills}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
-      <a href="#interests" data-i18n="nav_interests" class="nav-item-link w-[76px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_interests}</a>
+      <a href="#mindset" data-i18n="nav_mindset" class="nav-item-link xl:w-[76px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_mindset}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
-      <a href="#contact" data-i18n="nav_contact" class="nav-item-link w-[76px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_contact}</a>
+      <a href="#interests" data-i18n="nav_interests" class="nav-item-link xl:w-[76px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_interests}</a>
+      <span class="nav-divider" aria-hidden="true">|</span>
+      <a href="#contact" data-i18n="nav_contact" class="nav-item-link xl:w-[76px] hover:text-white hover:bg-slate-800/60 transition-all text-center justify-center">{t.nav_contact}</a>
     </nav>
 
     <!-- Desktop & Tablet Actions: Language, Theme -->
@@ -74,14 +76,14 @@ const t = useTranslations(Astro.currentLocale);
       <!-- Horizontal divider line spanning all 7 columns -->
       <div class="subnav-divider-row border-t border-slate-800/50 my-0.5" aria-hidden="true"></div>
 
-      <!-- Tier 2: Skills | Hobbies | Contact (centered) -->
-      <div class="subnav-row2">
-        <a href="#skills" data-i18n="nav_skills" class="nav-item-link hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_skills}</a>
-        <span class="nav-divider" aria-hidden="true">|</span>
-        <a href="#interests" data-i18n="nav_interests" class="nav-item-link hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_interests}</a>
-        <span class="nav-divider" aria-hidden="true">|</span>
-        <a href="#contact" data-i18n="nav_contact" class="nav-item-link hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_contact}</a>
-      </div>
+      <!-- Tier 2: Skills | Values | Hobbies | Contact -->
+      <a href="#skills" data-i18n="nav_skills" class="nav-item-link hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_skills}</a>
+      <span class="nav-divider" aria-hidden="true">|</span>
+      <a href="#mindset" data-i18n="nav_mindset" class="nav-item-link hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_mindset}</a>
+      <span class="nav-divider" aria-hidden="true">|</span>
+      <a href="#interests" data-i18n="nav_interests" class="nav-item-link hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_interests}</a>
+      <span class="nav-divider" aria-hidden="true">|</span>
+      <a href="#contact" data-i18n="nav_contact" class="nav-item-link hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_contact}</a>
     </div>
   </nav>
 
@@ -97,6 +99,8 @@ const t = useTranslations(Astro.currentLocale);
       <a href="#education" data-i18n="nav_education" class="nav-item-link w-[84px] hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_education}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
       <a href="#skills" data-i18n="nav_skills" class="nav-item-link w-[98px] hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_skills}</a>
+      <span class="nav-divider" aria-hidden="true">|</span>
+      <a href="#mindset" data-i18n="nav_mindset" class="nav-item-link w-[76px] hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_mindset}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
       <a href="#interests" data-i18n="nav_interests" class="nav-item-link w-[76px] hover:text-white hover:bg-slate-800/80 transition-all text-center justify-center">{t.nav_interests}</a>
       <span class="nav-divider" aria-hidden="true">|</span>
