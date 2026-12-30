@@ -636,7 +636,7 @@
     html.light #adventure-rail-card {
       background-color: rgba(var(--light-surface-rgb), 0.96) !important;
       border-color: #cbd5e1 !important;
-      box-shadow: 0 16px 32px -4px rgba(15, 23, 42, 0.12), 0 0 0 1px #cbd5e1 !important;
+      box-shadow: 0 16px 32px -4px rgba(15, 23, 42, 0.12) !important;
     }
     html.light #adventure-rail-card .border-slate-800\/80 {
       border-color: var(--light-border) !important;
