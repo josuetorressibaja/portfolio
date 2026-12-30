@@ -25,7 +25,7 @@ export const I18N = {
 
         about_section_tag: "01. Professional Profile",
         about_p1: `My education in <strong class="text-cyan-400 font-semibold">Software Engineering at the University of Costa Rica (UCR)</strong> focuses on understanding how systems operate under the hood, writing structured code, and tackling complex challenges with efficient, well-founded solutions.`,
-        about_p2: `Through university coursework and engineering projects, I have developed solid foundations in <strong class="text-white font-semibold">object-oriented programming, software engineering fundamentals, and collaborative team development</strong>. I continually hone my analytical problem-solving skills with data structures on <strong class="text-white font-semibold">LeetCode</strong> and <strong class="text-white font-semibold">HackerRank</strong>. In addition, I have a <strong class="text-white font-semibold">CEFR B2–C1</strong> English proficiency for fluent technical communication.`,
+        about_p2: `Through university coursework and engineering projects, I have developed solid foundations in <strong class="text-white font-semibold">object-oriented programming, software engineering fundamentals, and collaborative team development</strong>. I continually hone my analytical problem-solving skills by practicing <strong class="text-white font-semibold">data structures and algorithms</strong>. In addition, I have a <strong class="text-white font-semibold">CEFR B2–C1</strong> English proficiency for fluent technical communication.`,
         about_p3: `I am <strong class="text-cyan-400 font-semibold">available immediately for full-time Entry-Level or Junior Software Engineer roles</strong> where I can contribute to production systems, learn from experienced engineering teams, and build high-impact software.`,
 
         experience_section_tag: "02. Work Experience",
@@ -52,7 +52,7 @@ export const I18N = {
         experience_img3_caption: "Storage Upgrades & SATA Diagnostics",
 
         education_section_tag: "04. Education & Academics",
-        education_heading: "Academic Background & Specialized Studies",
+        education_heading: "Academic Background & Certifications",
         education_sub: "Rigorous university education in software engineering, complemented by professional conversational English proficiency.",
         edu_ucr_field: "Software Engineering",
         edu_ucr_degree: "Bachelor of Science (B.Sc.), Computer Science",
@@ -422,7 +422,7 @@ export const I18N = {
 
         about_section_tag: "01. Perfil Profesional",
         about_p1: `Mi formación en <strong class="text-cyan-400 font-semibold">Ingeniería de Software en la Universidad de Costa Rica (UCR)</strong> se enfoca en comprender los sistemas por debajo, diseñar código estructurado y resolver problemas complejos con soluciones eficientes y bien fundamentadas.`,
-        about_p2: `A lo largo de mis cursos y proyectos universitarios he desarrollado bases sólidas en <strong class="text-white font-semibold">programación orientada a objetos, fundamentos de ingeniería de software y desarrollo colaborativo</strong>. También fortalezco continuamente mi capacidad analítica practicando estructuras de datos y algoritmos en <strong class="text-white font-semibold">LeetCode</strong> y <strong class="text-white font-semibold">HackerRank</strong>. Además, cuento con un dominio del inglés de nivel <strong class="text-white font-semibold">CEFR B2–C1</strong> para comunicación técnica fluida.`,
+        about_p2: `A lo largo de mis cursos y proyectos universitarios he desarrollado bases sólidas en <strong class="text-white font-semibold">programación orientada a objetos, fundamentos de ingeniería de software y desarrollo colaborativo</strong>. También fortalezco continuamente mi capacidad analítica practicando <strong class="text-white font-semibold">estructuras de datos y algoritmos</strong>. Además, cuento con un dominio del inglés de nivel <strong class="text-white font-semibold">CEFR B2–C1</strong> para comunicación técnica fluida.`,
         about_p3: `Cuento con <strong class="text-cyan-400 font-semibold">disponibilidad inmediata para empleo a tiempo completo en roles iniciales o Junior de Ingeniería de Software</strong> donde pueda aportar en sistemas de producción, aprender de equipos con experiencia y seguir creciendo profesionalmente.`,
 
         experience_section_tag: "02. Experiencia Laboral",
@@ -449,7 +449,7 @@ export const I18N = {
         experience_img3_caption: "Actualización de Almacenamiento & Diagnóstico SATA",
 
         education_section_tag: "04. Formación Académica",
-        education_heading: "Trayectoria Académica y Estudios Especializados",
+        education_heading: "Trayectoria Académica y Certificaciones",
         education_sub: "Formación universitaria en ingeniería de software, complementada con dominio profesional de inglés conversacional.",
         edu_ucr_field: "Ingeniería de Software",
         edu_ucr_degree: "Bachillerato en Computación (B.Sc.)",
