@@ -1760,7 +1760,7 @@
         flex-direction: column;
         width: 4rem;
         height: auto;
-        margin-top: -0.75rem;
+        margin-top: -0.25rem;
         padding: 0;
       }
       #dialogue-level-tile {
@@ -2056,7 +2056,7 @@
     @media (min-width: 640px) and (min-height: 720px) {
       #adventure-rail {
         top: 72px;
-        bottom: 176px;
+        bottom: 166px;
         height: fit-content;
         margin-top: auto;
         margin-bottom: auto;
@@ -2069,7 +2069,7 @@
       #adventure-rail {
         zoom: 1.4;
         top: 52px;
-        bottom: 160px;
+        bottom: 152px;
       }
       #adventure-dialogue-box {
         zoom: 1.2;
@@ -2079,7 +2079,7 @@
       #adventure-rail {
         zoom: 2;
         top: 36px;
-        bottom: 130px;
+        bottom: 123px;
       }
       #adventure-dialogue-box {
         zoom: 1.4;

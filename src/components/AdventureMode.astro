@@ -27,7 +27,7 @@ const iconClass = 'w-4 h-4 sm:w-5 sm:h-5 pixelated select-none pointer-events-no
 </div>
 
 <!-- Side Quest Level Rail (Right Sidebar on Desktop / Tablet) -->
-<aside id="adventure-rail" class="fixed right-3 sm:right-5 top-auto bottom-[186px] min-[360px]:bottom-[168px] min-[480px]:bottom-[152px] sm:bottom-[176px] z-40 hidden flex-col items-center opacity-0 transform translate-x-48 pointer-events-none" aria-label={t.adv_rail_aria}>
+<aside id="adventure-rail" class="fixed right-3 sm:right-5 top-auto bottom-[172px] min-[360px]:bottom-[154px] min-[480px]:bottom-[140px] sm:bottom-[166px] z-40 hidden flex-col items-center opacity-0 transform translate-x-48 pointer-events-none" aria-label={t.adv_rail_aria}>
 
   <!-- Outer Wrapper (NO clip-path: allows walker and indicator to render outside) -->
   <div id="adventure-rail-wrapper" class="relative flex flex-col items-center">
@@ -88,11 +88,11 @@ const iconClass = 'w-4 h-4 sm:w-5 sm:h-5 pixelated select-none pointer-events-no
 <!-- Companion Dialogue Box (Bottom Floating - Stepped Pixel Art Frame).
      On phones the text area fits the longest line set: five lines under 360px, four up to 479px
      and three up to 639px; the box and the map above it shrink with it. -->
-<div id="adventure-dialogue-box" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 z-50 w-auto sm:w-[480px] h-[174px] min-[360px]:h-[156px] min-[480px]:h-[140px] sm:h-[146px] pixel-corners-card p-[2px] hidden opacity-0 transform translate-x-full select-none pointer-events-none transition-all" aria-label={t.adv_dialogue_aria}>
+<div id="adventure-dialogue-box" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 z-50 w-auto sm:w-[480px] h-[160px] min-[360px]:h-[142px] min-[480px]:h-[128px] sm:h-[136px] pixel-corners-card p-[2px] hidden opacity-0 transform translate-x-full select-none pointer-events-none transition-all" aria-label={t.adv_dialogue_aria}>
   <div id="adventure-dialogue-inner" class="pixel-corners-card w-full h-full p-3.5 sm:p-4 bg-slate-950/95 flex items-center gap-3.5">
     <!-- Avatar with Live Animations. From 640px it has its own frame; on phones, where the map is hidden,
          it stands on a tile with the icon of the current level (adventure.js copies it from the map). -->
-    <button id="dialogue-avatar-btn" type="button" class="w-16 h-auto -mt-3 sm:mt-0 sm:w-20 sm:h-20 pixel-corners-sm bg-slate-900 border border-brand-500/40 flex flex-col sm:flex-row items-center justify-center shrink-0 p-0 sm:p-1 group hover:border-brand-400 transition-all active:scale-95 relative cursor-pointer shadow-lg shadow-brand-500/10" title={t.adv_click_jump}>
+    <button id="dialogue-avatar-btn" type="button" class="w-16 h-auto -mt-3 min-[480px]:mt-0 sm:w-20 sm:h-20 pixel-corners-sm bg-slate-900 border border-brand-500/40 flex flex-col sm:flex-row items-center justify-center shrink-0 p-0 sm:p-1 group hover:border-brand-400 transition-all active:scale-95 relative cursor-pointer shadow-lg shadow-brand-500/10" title={t.adv_click_jump}>
       <img id="dialogue-avatar-sprite" src="/img/character-sprites/idle.png" class="relative z-10 w-16 h-16 pixelated transition-transform duration-200" alt={t.adv_companion_name} />
       <span id="dialogue-level-tile" class="sm:hidden -mt-3 w-10 h-10 pixel-corners-sm flex items-center justify-center" aria-hidden="true">
         <img src={`/img/icons/${levels[0].icon}.png`} alt="" class="w-5 h-5 pixelated select-none pointer-events-none" />
@@ -101,7 +101,8 @@ const iconClass = 'w-4 h-4 sm:w-5 sm:h-5 pixelated select-none pointer-events-no
 
     <!-- Dialogue Content (w-full ensures right-aligned buttons stay pinned to edge from start) -->
     <div class="flex-1 min-w-0 flex flex-col justify-between h-full w-full">
-      <div class="flex items-center justify-between gap-2 mb-1 w-full">
+      <!-- The buttons are taller than the name: the negative margins keep the name close to the text. -->
+      <div class="flex items-center justify-between gap-2 -mt-1 sm:-mt-1.5 sm:-mb-0.5 w-full">
         <span data-i18n="adv_companion_name" class="text-xs font-mono font-bold text-white tracking-tight">{t.adv_companion_name}</span>
         <div class="flex items-center gap-1 text-slate-400">
           <button id="dialogue-mute-btn" type="button" class="w-6 h-6 sm:w-7 sm:h-7 hover:text-white text-xs transition-colors flex items-center justify-center cursor-pointer pointer-events-auto border-0 shadow-none bg-transparent" title={t.adv_sound_toggle}>

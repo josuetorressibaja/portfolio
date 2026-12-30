@@ -597,10 +597,10 @@ class TestDOMIntegrity(unittest.TestCase):
         for cls in ["h-[84px]", "min-[360px]:h-[66px]", "min-[480px]:h-[50px]", "sm:h-[58px]"]:
             self.assertIn(cls, dialogue_text)
         box = re.search(r'<div id="adventure-dialogue-box" class="([^"]+)"', self.html).group(1).split()
-        for cls in ["h-[174px]", "min-[360px]:h-[156px]", "min-[480px]:h-[140px]", "sm:h-[146px]"]:
+        for cls in ["h-[160px]", "min-[360px]:h-[142px]", "min-[480px]:h-[128px]", "sm:h-[136px]"]:
             self.assertIn(cls, box)
         rail = re.search(r'<aside id="adventure-rail" class="([^"]+)"', self.html).group(1).split()
-        for cls in ["bottom-[186px]", "min-[360px]:bottom-[168px]", "min-[480px]:bottom-[152px]", "sm:bottom-[176px]"]:
+        for cls in ["bottom-[172px]", "min-[360px]:bottom-[154px]", "min-[480px]:bottom-[140px]", "sm:bottom-[166px]"]:
             self.assertIn(cls, rail)
 
 
