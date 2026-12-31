@@ -41,7 +41,9 @@ const t = useTranslations(Astro.currentLocale);
           </div>
           <div class="order-last md:order-none mt-4 pt-3 border-t border-slate-800/80 md:mt-0 md:pt-0 md:border-t-0 card-actions shrink-0 md:w-[10.75rem]">
             <a id="ucr-record-link" href="/docs/Josue_Torres_Sibaja_Academic_Record.pdf" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-secondary pixel-corners-btn card-btn" title={t.edu_ucr_record_title} data-i18n-title="edu_ucr_record_title">
-              <span data-i18n="edu_ucr_record_btn">{t.edu_ucr_record_btn}</span>
+              <!-- Phones have room for the full name; the compact button from 768px up does not -->
+              <span data-i18n="edu_ucr_record_btn_full" class="md:hidden">{t.edu_ucr_record_btn_full}</span>
+              <span data-i18n="edu_ucr_record_btn" class="max-md:hidden">{t.edu_ucr_record_btn}</span>
               <svg class="card-btn-ext w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
             </a>
           </div>
