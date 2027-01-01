@@ -31,7 +31,7 @@ I am a Software Engineer trained at the University of Costa Rica (UCR). I build 
 | Category | Technologies and Tools |
 | :--- | :--- |
 | **Languages** | Python, C++, C, C#, Java, TypeScript, JavaScript, SQL, HTML/CSS |
-| **Frameworks and Libraries** | Next.js, React, React Native (Expo), Node.js, FastAPI, Flask, ASP.NET Core, Prisma, Astro, Tailwind CSS |
+| **Frameworks and Libraries** | Next.js, React, React Native (Expo), Node.js, FastAPI, Flask, ASP.NET Core, Blazor, Entity Framework Core, SignalR, Prisma, Astro, Tailwind CSS |
 | **Data and Infrastructure** | PostgreSQL, SQL Server, SQLite, Redis, MinIO, Firebase, Docker, Coolify, GitHub Actions, Linux, Playwright |
 | **Applied AI** | Claude Code, GitHub Copilot, Google Antigravity, Multi-Agent Systems, Prompt & Context Engineering |
 | **Machine Learning** | TensorFlow, Audio Classification (YAMNet, BirdNET), Real-Time Inference Pipelines, Human-in-the-Loop Labeling, Precision Evaluation |
@@ -124,13 +124,14 @@ Open-source research project: an engine and web service that renews timestamps o
 - **Stack:** Python, Flask, cryptography, asn1crypto, pypdf, RFC 3161, X.509, OCSP, CRL, pytest.
 - **Highlights:** RFC 3161 client for the SINPE Time Stamping Authority (BCCR), X.509 chain reconstruction up to the national root CA with OCSP/CRL revocation checks, and incremental PDF updates that add `/DSS` evidence and `/DocTimeStamp` seals without invalidating existing signatures.
 
-### [Virtual Microscope Administration Panel](https://github.com/RolandoVillavicencio013/biological-microscope-administration-panel)
+### [Virtual Microscope](https://github.com/josuetorressibaja/biological-microscope-administration-panel)
 
-Desktop administration platform that digitizes microscopy workflows and manages biological specimen collections.
+Virtual microscope that runs in the browser, and the panel a laboratory uses to feed it. It began as a team project at the University of Costa Rica, a desktop panel for a biology slide collection, continued here as a web platform.
 
-- **Repository:** [RolandoVillavicencio013/biological-microscope-administration-panel](https://github.com/RolandoVillavicencio013/biological-microscope-administration-panel).
-- **Stack:** C#, ASP.NET Core, PostgreSQL, JavaScript, HTML/CSS, Desktop Architecture, Visual Studio.
-- **Highlights:** Hierarchical data organization (Groups, Boxes, Slides), high-fidelity microscopy imaging, and offline-capable workstation data persistence.
+- **Repository:** [josuetorressibaja/biological-microscope-administration-panel](https://github.com/josuetorressibaja/biological-microscope-administration-panel), continued from the [original team project](https://github.com/RolandoVillavicencio013/biological-microscope-administration-panel) with Rolando Villavicencio and Gabriel Serrano.
+- **Stack:** C#, .NET 9, ASP.NET Core, Blazor, Entity Framework Core, SignalR, PostgreSQL, S3 / Cloudflare R2, OpenTelemetry, .NET Aspire, xUnit, Testcontainers, Docker, GitHub Actions.
+- **Highlights:** Viewer with calibrated objectives (4x to 100x), simulated focus, a ruler in micrometers, guided tours, and a practice mode; live classes over SignalR that students join with a code; JWT roles; a background pipeline that turns uploads into zoomable tiles on local disk or S3-compatible storage; usage metrics and OpenTelemetry traces; and 628 automated tests in GitHub Actions, including integration tests against real PostgreSQL.
+- **Process:** Built with AI-assisted development (Claude Code).
 
 ---
 
