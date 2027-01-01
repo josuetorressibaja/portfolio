@@ -130,8 +130,8 @@ Gamified touch typing game where the player travels across a zoo map, learning t
 Open-source research project: an engine and web service that renews timestamps on digitally signed PDF documents for long-term preservation (PAdES-B-LTA / ETSI EN 319 142), in line with Costa Rica's Law 8454.
 
 - **Repository:** [josuetorressibaja/pades-lta-renewer](https://github.com/josuetorressibaja/pades-lta-renewer).
-- **Stack:** Python, Flask, cryptography, asn1crypto, pypdf, RFC 3161, X.509, OCSP, CRL, pytest.
-- **Highlights:** RFC 3161 client for the SINPE Time Stamping Authority (BCCR), X.509 chain reconstruction up to the national root CA with OCSP/CRL revocation checks, and incremental PDF updates that add `/DSS` evidence and `/DocTimeStamp` seals without invalidating existing signatures.
+- **Stack:** Python, Flask, cryptography, asn1crypto, pypdf, RFC 3161, X.509, OCSP, CRL, OpenAPI, Docker, pytest, GitHub Actions.
+- **Highlights:** RFC 3161 client for the SINPE Time Stamping Authority (BCCR), X.509 chain reconstruction up to the national root CA with OCSP and CRL evidence whose signatures are verified before it is trusted, incremental PDF updates that add `/DSS` evidence and `/DocTimeStamp` seals without invalidating existing signatures, a REST API described with OpenAPI (optional API keys, Docker image), a drag-and-drop web interface, and 96 automated tests in GitHub Actions on four Python versions.
 
 ---
 
