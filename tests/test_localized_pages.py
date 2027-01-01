@@ -250,10 +250,10 @@ class TestLocalizedPages(unittest.TestCase):
             self.assertEqual([ul.count('<li ') for ul in skills.split('<ul ')[1:]], [6, 6, 6, 6])
 
     def test_featured_project_screenshots(self):
-        """Verify the three main projects show a screenshot loaded with the page, in the page's language when the app has one."""
+        """Verify the four main projects show a screenshot loaded with the page, in the page's language when the app has one."""
         for lang, page in self.pages.items():
             projects = page.split('id="projects"')[1].split("</section>")[0]
-            for path in [f"cs-interactive-workshop/{n}-{lang}.jpg" for n in (1, 2)] + [f"typing-zoo/{n}-{lang}.jpg" for n in (1, 2)] + ["mi-vueltica/1.jpg", "mi-vueltica/2.jpg"]:
+            for path in [f"cs-interactive-workshop/{n}-{lang}.jpg" for n in (1, 2)] + [f"typing-zoo/{n}-{lang}.jpg" for n in (1, 2)] + ["mi-vueltica/1.jpg", "mi-vueltica/2.jpg", "virtual-microscope/1.jpg", "virtual-microscope/2.jpg"]:
                 img = re.search(rf'<img[^>]*src="/img/projects/thumbs/{re.escape(path)}"[^>]*>', projects)
                 self.assertIsNotNone(img, f"{path} missing on the '{lang}' page")
                 self.assertIn(f'data-full-src="/img/projects/{path}"', img.group(0))
@@ -271,7 +271,7 @@ class TestLocalizedPages(unittest.TestCase):
                 section = page.split(f'<section id="{sid}"')[1].split("</section>")[0]
                 found[sid] = [(key, color) for color, key in label.findall(section)]
             self.assertEqual(found["experience"], [("itori_badge", "amber"), ("lasce_type", "cyan"), ("experience_type", "emerald")])
-            self.assertEqual([key for key, _ in found["projects"]], ["p3_type", "p6_type", "p5_type", "p4_type", "p1_type", "p0_type"])
+            self.assertEqual([key for key, _ in found["projects"]], ["p3_type", "p6_type", "p5_type", "p1_type", "p4_type", "p0_type"])
 
     def test_phones_show_only_the_date_above_the_title(self):
         """Verify the coloured labels and the places are hidden on phones, and Itöri's award still shows there."""
@@ -299,9 +299,9 @@ class TestLocalizedPages(unittest.TestCase):
     def test_dates_sit_below_the_label_on_narrow_cards(self):
         """Verify the date takes its own row: always on the compact cards, and on phones on the wide ones."""
         for lang, page in self.pages.items():
-            for key in ("p4", "p1", "p0"):
+            for key in ("p4", "p0"):
                 self.assertRegex(page, rf'data-i18n="{key}_date" class="w-full text-', f"{key} on the '{lang}' page")
-            for key in ("p3", "p6", "p5"):
+            for key in ("p3", "p6", "p5", "p1"):
                 self.assertRegex(page, rf'data-i18n="{key}_date" class="w-full md:w-auto ', f"{key} on the '{lang}' page")
             for key in ("itori", "lasce", "experience"):
                 self.assertRegex(page, rf'<div class="w-full flex [^"]*md:contents"[^>]*>\s*<span data-i18n="{key}_timeframe"', f"{key} on the '{lang}' page")
@@ -332,8 +332,8 @@ class TestLocalizedPages(unittest.TestCase):
                         groups.append(-1)
                     else:
                         groups[owner] += 1
-            # Orientation Office, three projects, landscapes and handicrafts; the profile and LASCE photos stand alone.
-            self.assertEqual([g for g in groups if g != -1], [3, 2, 2, 2, 6, 3], f"photo groups on the '{lang}' page")
+            # Orientation Office, four projects, landscapes and handicrafts; the profile and LASCE photos stand alone.
+            self.assertEqual([g for g in groups if g != -1], [3, 2, 2, 2, 2, 6, 3], f"photo groups on the '{lang}' page")
             self.assertEqual(groups.count(-1), 2, f"single photos on the '{lang}' page")
             for btn in ("lightbox-prev-btn", "lightbox-next-btn"):
                 self.assertEqual(page.count(f'id="{btn}"'), 1)

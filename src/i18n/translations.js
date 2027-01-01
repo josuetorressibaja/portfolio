@@ -197,6 +197,8 @@ export const I18N = {
         p1_b3: "ASP.NET Core API with JWT roles, and a background pipeline that turns uploads into zoomable tiles on local disk or S3-compatible storage.",
         p1_b4: "Usage metrics for the lab, and OpenTelemetry traces that follow an image from upload to first view.",
         p1_b5: "One Docker image and 628 automated tests in GitHub Actions, including integration tests against real PostgreSQL. Built with AI-assisted development (Claude Code).",
+        p1_img1_caption: "The microscope: a 40x view of Spirogyra (sample drawing)",
+        p1_img2_caption: "The slide collection, open to anyone",
 
 
         p3_type: "Learning Platform · POSIX",
@@ -597,6 +599,8 @@ export const I18N = {
         p1_b3: "API en ASP.NET Core con roles JWT, y un proceso en segundo plano que convierte las imágenes en mosaicos para hacer zoom, en disco local o en almacenamiento compatible con S3.",
         p1_b4: "Métricas de uso para el laboratorio y trazas de OpenTelemetry que siguen una imagen desde la subida hasta la primera vista.",
         p1_b5: "Una sola imagen de Docker y 628 pruebas automatizadas en GitHub Actions, incluidas pruebas de integración contra PostgreSQL real. Desarrollado con asistencia de IA (Claude Code).",
+        p1_img1_caption: "El microscopio: una vista de Spirogyra a 40x (dibujo de ejemplo)",
+        p1_img2_caption: "La colección de láminas, abierta a cualquiera",
 
 
         p3_type: "Plataforma Educativa · POSIX",
