@@ -97,14 +97,14 @@ Interactive web workshop for Computer Science students at the University of Cost
 - **Stack:** C11, C++17, POSIX Threads, OpenMP, BSD Sockets (TCP/IP), JavaScript, Firebase (Hosting, Auth, Firestore), GitHub Actions.
 - **Highlights:** Thirteen stations on sorting, algorithm races, data structures, concurrency, networking, classic interview problems, SQL, and Git; step-by-step code tracers; a 2D heat diffusion solver in serial, pthreads, and OpenMP versions with bit-for-bit identical results; a multi-threaded TCP server; a Git station that hashes objects exactly like real Git; Google sign-in with cloud-saved progress; and a CI pipeline running 1,542 automated tests before every deployment.
 
-### [Typing Zoo](https://typing.josuetorressibaja.com/)
+### [Virtual Microscope](https://github.com/josuetorressibaja/biological-microscope-administration-panel)
 
-Gamified touch typing game where the player travels across a zoo map, learning the keyboard row by row, in Spanish and English.
+Virtual microscope that runs in the browser, and the panel a laboratory uses to feed it. It began as a team project at the University of Costa Rica, a desktop panel for a biology slide collection, continued here as a web platform.
 
-- **Live App:** [https://typing.josuetorressibaja.com/](https://typing.josuetorressibaja.com/).
-- **Repository:** [josuetorressibaja/typing-zoo](https://github.com/josuetorressibaja/typing-zoo).
-- **Stack:** React, TypeScript, Vite, Vitest, Web Audio API, Firebase Hosting, GitHub Actions.
-- **Highlights:** Nine worlds with 35 stages and a secret tenth one; guided tutorials with an on-screen keyboard and hands colored by finger for the Latin American Spanish, Spain Spanish, and US English layouts; a Smart Drill built around the four weakest keys by error rate and latency; stars, XP, ranks, achievements, and thirteen pixel-art animal companions; a built-in sprite editor; and a CI pipeline running 172 automated tests before every deployment.
+- **Repository:** [josuetorressibaja/biological-microscope-administration-panel](https://github.com/josuetorressibaja/biological-microscope-administration-panel), continued from the [original team project](https://github.com/RolandoVillavicencio013/biological-microscope-administration-panel) with Rolando Villavicencio and Gabriel Serrano.
+- **Stack:** C#, .NET 9, ASP.NET Core, Blazor, Entity Framework Core, SignalR, PostgreSQL, S3 / Cloudflare R2, OpenTelemetry, .NET Aspire, xUnit, Testcontainers, Docker, GitHub Actions.
+- **Highlights:** Viewer with calibrated objectives (4x to 100x), simulated focus, a ruler in micrometers, guided tours, and a practice mode; live classes over SignalR that students join with a code; JWT roles; a background pipeline that turns uploads into zoomable tiles on local disk or S3-compatible storage; usage metrics and OpenTelemetry traces; and 628 automated tests in GitHub Actions, including integration tests against real PostgreSQL.
+- **Process:** Built with AI-assisted development (Claude Code).
 
 ### [Mi VuelTica](https://github.com/MiVuelticaApp)
 
@@ -116,6 +116,15 @@ Mobile app (iOS, Android, and web) for discovering free and low-cost places and 
 - **Role:** Full-stack integrator: connected the app to the full REST API (reputation, community moderation, reviews, reports, blocking, and photos), implemented privacy consent under Costa Rica's Law 8968, designed fail-open AI pre-moderation (OpenAI moderation plus a local spam check), fixed a rate-limit bypass and a default JWT secret in production, built push notifications end to end and an itinerary builder, and set up CI and EAS release builds, reviewing and merging 26 pull requests.
 - **Process:** Built with AI-assisted development (Claude Code) under my own review.
 
+### [Typing Zoo](https://typing.josuetorressibaja.com/)
+
+Gamified touch typing game where the player travels across a zoo map, learning the keyboard row by row, in Spanish and English.
+
+- **Live App:** [https://typing.josuetorressibaja.com/](https://typing.josuetorressibaja.com/).
+- **Repository:** [josuetorressibaja/typing-zoo](https://github.com/josuetorressibaja/typing-zoo).
+- **Stack:** React, TypeScript, Vite, Vitest, Web Audio API, Firebase Hosting, GitHub Actions.
+- **Highlights:** Nine worlds with 35 stages and a secret tenth one; guided tutorials with an on-screen keyboard and hands colored by finger for the Latin American Spanish, Spain Spanish, and US English layouts; a Smart Drill built around the four weakest keys by error rate and latency; stars, XP, ranks, achievements, and thirteen pixel-art animal companions; a built-in sprite editor; and a CI pipeline running 172 automated tests before every deployment.
+
 ### [PAdES-LTA Renewer](https://github.com/josuetorressibaja/pades-lta-renewer)
 
 Open-source research project: an engine and web service that renews timestamps on digitally signed PDF documents for long-term preservation (PAdES-B-LTA / ETSI EN 319 142), in line with Costa Rica's Law 8454.
@@ -123,15 +132,6 @@ Open-source research project: an engine and web service that renews timestamps o
 - **Repository:** [josuetorressibaja/pades-lta-renewer](https://github.com/josuetorressibaja/pades-lta-renewer).
 - **Stack:** Python, Flask, cryptography, asn1crypto, pypdf, RFC 3161, X.509, OCSP, CRL, pytest.
 - **Highlights:** RFC 3161 client for the SINPE Time Stamping Authority (BCCR), X.509 chain reconstruction up to the national root CA with OCSP/CRL revocation checks, and incremental PDF updates that add `/DSS` evidence and `/DocTimeStamp` seals without invalidating existing signatures.
-
-### [Virtual Microscope](https://github.com/josuetorressibaja/biological-microscope-administration-panel)
-
-Virtual microscope that runs in the browser, and the panel a laboratory uses to feed it. It began as a team project at the University of Costa Rica, a desktop panel for a biology slide collection, continued here as a web platform.
-
-- **Repository:** [josuetorressibaja/biological-microscope-administration-panel](https://github.com/josuetorressibaja/biological-microscope-administration-panel), continued from the [original team project](https://github.com/RolandoVillavicencio013/biological-microscope-administration-panel) with Rolando Villavicencio and Gabriel Serrano.
-- **Stack:** C#, .NET 9, ASP.NET Core, Blazor, Entity Framework Core, SignalR, PostgreSQL, S3 / Cloudflare R2, OpenTelemetry, .NET Aspire, xUnit, Testcontainers, Docker, GitHub Actions.
-- **Highlights:** Viewer with calibrated objectives (4x to 100x), simulated focus, a ruler in micrometers, guided tours, and a practice mode; live classes over SignalR that students join with a code; JWT roles; a background pipeline that turns uploads into zoomable tiles on local disk or S3-compatible storage; usage metrics and OpenTelemetry traces; and 628 automated tests in GitHub Actions, including integration tests against real PostgreSQL.
-- **Process:** Built with AI-assisted development (Claude Code).
 
 ---
 

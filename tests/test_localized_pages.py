@@ -225,7 +225,7 @@ class TestLocalizedPages(unittest.TestCase):
                 self.assertIn(html.escape(strings[btn_key], quote=False), page)
 
     def test_typing_zoo_project_card(self):
-        """Verify Typing Zoo is listed right after the CS Interactive Workshop, with its live site and repository."""
+        """Verify Typing Zoo is listed after the CS Interactive Workshop, with its live site and repository."""
         for lang, page in self.pages.items():
             projects = page.split('id="projects"')[1].split("</section>")[0]
             workshop = projects.find("https://workshop.josuetorressibaja.com/")
@@ -271,7 +271,7 @@ class TestLocalizedPages(unittest.TestCase):
                 section = page.split(f'<section id="{sid}"')[1].split("</section>")[0]
                 found[sid] = [(key, color) for color, key in label.findall(section)]
             self.assertEqual(found["experience"], [("itori_badge", "amber"), ("lasce_type", "cyan"), ("experience_type", "emerald")])
-            self.assertEqual([key for key, _ in found["projects"]], ["p3_type", "p6_type", "p5_type", "p1_type", "p4_type", "p0_type"])
+            self.assertEqual([key for key, _ in found["projects"]], ["p3_type", "p1_type", "p5_type", "p6_type", "p4_type", "p0_type"])
 
     def test_phones_show_only_the_date_above_the_title(self):
         """Verify the coloured labels and the places are hidden on phones, and Itöri's award still shows there."""
@@ -309,7 +309,7 @@ class TestLocalizedPages(unittest.TestCase):
     def test_card_buttons_share_one_size(self):
         """Verify every button in a role, project or education card uses the shared classes, with one or two per row."""
         for lang, page in self.pages.items():
-            for sid, rows in (("experience", [1, 2]), ("projects", [2, 2, 2, 1, 1, 2]), ("education", [1, 1])):
+            for sid, rows in (("experience", [1, 2]), ("projects", [2, 1, 2, 2, 1, 2]), ("education", [1, 1])):
                 section = page.split(f'<section id="{sid}"')[1].split("</section>")[0]
                 counts = [row.split("</div>")[0].count(" card-btn\"") for row in re.split(r'class="[^"]* card-actions[^"]*"', section)[1:]]
                 self.assertEqual(counts, rows, f"{sid} on the '{lang}' page")
