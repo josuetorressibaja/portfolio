@@ -6,7 +6,7 @@
 [![Bilingual](https://img.shields.io/badge/i18n-English%20%7C%20Espa%C3%B1ol-8b5cf6?style=flat-square)](#features)
 [![Web Audio API](https://img.shields.io/badge/Web_Audio-8--Bit_Synth-f59e0b?style=flat-square)](#features)
 [![CI Test Suite](https://img.shields.io/github/actions/workflow/status/josuetorressibaja/portfolio/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorressibaja/portfolio/actions/workflows/ci.yml)
-[![Automated Tests](https://img.shields.io/badge/Tests-380%20Passing-success?style=flat-square&logo=python&logoColor=white)](#testing)
+[![Automated Tests](https://img.shields.io/badge/Tests-445%20Passing-success?style=flat-square&logo=python&logoColor=white)](#testing)
 [![Production Pipeline](https://img.shields.io/badge/Deployed%20with-CI%2FCD%20Pipeline-22c55e?style=flat-square&logo=githubactions&logoColor=white)](https://josuetorressibaja.com/)
 
 This repository contains the source of a personal software engineering portfolio. The website presents academic background, featured software engineering projects, production experience in Information Technology infrastructure and web administration, applied AI workflows, and personal interests, in a custom retro gaming and terminal style.
@@ -21,7 +21,7 @@ I am a Software Engineer trained at the University of Costa Rica (UCR). I build 
 
 - **Education:** Software Engineering — B.Sc. in Computer Science, University of Costa Rica (UCR), Mar 2023 – Dec 2026; coursework completed, degree expected Feb 2027.
 - **Languages:** Spanish (Native), English (CEFR B2–C1 Bilingual Working Proficiency; National University of Costa Rica (UNA), 2019 – 2021; 13 levels / 520 hours).
-- **Work Experience:** Co-Founder & Principal Software Engineer at Itöri, an AI bioacoustic forest-monitoring startup and a national finalist in Costa Rica for GSSC 2027 (Dec 2026 – Present); Full-Stack Developer (Professional Practicum) at the Solar Astrophysics and Space Weather Laboratory (LASCE) and Information Technology Support Assistant at the Orientation Office, both at the University of Costa Rica (UCR), Aug 2026 – Dec 2026.
+- **Work Experience:** Co-Founder & Software Engineer at Itöri, an AI bioacoustic forest-monitoring startup and a national finalist in Costa Rica for GSSC 2027 (Dec 2026 – Present); Full-Stack Developer (Professional Practicum) at the Solar Astrophysics and Space Weather Laboratory (LASCE) and Information Technology Support Assistant at the Orientation Office, both at the University of Costa Rica (UCR), Aug 2026 – Dec 2026.
 - **Availability:** Full-time entry-level and junior Software Engineering roles, available immediately.
 
 ---
@@ -42,7 +42,7 @@ I am a Software Engineer trained at the University of Costa Rica (UCR). I build 
 
 ## Work Experience
 
-### Co-Founder & Principal Software Engineer
+### Co-Founder & Software Engineer
 
 **Itöri — AI Bioacoustic Forest Monitoring (student startup), Costa Rica** · Dec 2026 – Present
 
@@ -53,7 +53,7 @@ Co-founded Itöri with two classmates: low-cost acoustic nodes in the forest and
 - Built a digital twin: a virtual node fleet fed by real recordings that streams exactly like the firmware, so the AI, the app, and a live Server-Sent Events dashboard can be tested and demoed without hardware.
 - Built the Expo/React Native app in TypeScript (reserve map, species, node detail, and a review queue) with email login, scrypt hashing, hashed session tokens, invitation codes, and four roles per reserve, shipped with EAS Build.
 - Extended the ESP32 firmware in C (ESP-IDF) with an analog microphone option and a Docker build, and built the Astro product website with an interactive three.js 3D model of the node.
-- Ran an issue-first workflow across four repositories (~60 issues, 30 merged pull requests, 227 commits) with 134 automated server tests, and helped shape the product, the business model, and the competition pitch.
+- Ran an issue-first workflow across four repositories (~60 issues, 31 merged pull requests, 229 commits) with 134 automated server tests, and helped shape the product, the business model, and the competition pitch.
 
 - **Website:** [https://itori.savaldev.com](https://itori.savaldev.com).
 - **Repositories:** private (four repositories: server, app, firmware, and website).
@@ -95,7 +95,7 @@ Interactive web workshop for Computer Science students at the University of Cost
 - **Live App:** [https://workshop.josuetorressibaja.com/](https://workshop.josuetorressibaja.com/).
 - **Repository:** [josuetorressibaja/cs-interactive-workshop](https://github.com/josuetorressibaja/cs-interactive-workshop).
 - **Stack:** C11, C++17, POSIX Threads, OpenMP, BSD Sockets (TCP/IP), JavaScript, Firebase (Hosting, Auth, Firestore), GitHub Actions.
-- **Highlights:** Thirteen stations on sorting, algorithm races, data structures, concurrency, networking, classic interview problems, SQL, and Git; step-by-step code tracers; a 2D heat diffusion solver in serial, pthreads, and OpenMP versions with bit-for-bit identical results; a multi-threaded TCP server; a Git station that hashes objects exactly like real Git; Google sign-in with cloud-saved progress; and a CI pipeline running 1,542 automated tests before every deployment.
+- **Highlights:** Fourteen stations on sorting, algorithm races, Big-O complexity, data structures, concurrency, networking, classic interview problems, SQL, and Git; step-by-step code tracers; a 2D heat diffusion solver in serial, pthreads, and OpenMP versions with bit-for-bit identical results; a multi-threaded TCP server; a Git station that hashes objects exactly like real Git; Google sign-in with cloud-saved progress; and a CI pipeline running 1,636 automated tests before every deployment.
 
 ### [Virtual Microscope](https://github.com/josuetorressibaja/biological-microscope-administration-panel)
 
@@ -113,7 +113,7 @@ Mobile app (iOS, Android, and web) for discovering free and low-cost places and 
 - **Website:** [mivueltica.app](https://mivueltica.app/).
 - **Repositories:** [App](https://github.com/MiVuelticaApp/mi-vueltica-app), [API](https://github.com/MiVuelticaApp/mi-vueltica-api), [Website](https://github.com/MiVuelticaApp/mi-vueltica-web).
 - **Stack:** TypeScript, React Native, Expo, Node.js, Express, Prisma, MySQL/MariaDB, OpenAI Moderation API, Docker, Jest, Playwright, GitHub Actions, EAS.
-- **Role:** Full-stack integrator: connected the app to the full REST API (reputation, community moderation, reviews, reports, blocking, and photos), implemented privacy consent under Costa Rica's Law 8968, designed fail-open AI pre-moderation (OpenAI moderation plus a local spam check), fixed a rate-limit bypass and a default JWT secret in production, built push notifications end to end and an itinerary builder, and set up CI and EAS release builds, reviewing and merging 26 pull requests.
+- **Role:** Full-stack integrator: connected the app to the full REST API (reputation, community moderation, reviews, reports, blocking, and photos), implemented privacy consent under Costa Rica's Law 8968, designed fail-open AI pre-moderation (OpenAI moderation plus a local spam check), fixed a rate-limit bypass and a default JWT secret in production, built push notifications end to end and an itinerary builder, and set up CI and EAS release builds, reviewing and merging 32 pull requests.
 - **Process:** Built with AI-assisted development (Claude Code) under my own review.
 
 ### [Typing Zoo](https://typing.josuetorressibaja.com/)
@@ -122,8 +122,8 @@ Gamified touch typing game where the player travels across a zoo map, learning t
 
 - **Live App:** [https://typing.josuetorressibaja.com/](https://typing.josuetorressibaja.com/).
 - **Repository:** [josuetorressibaja/typing-zoo](https://github.com/josuetorressibaja/typing-zoo).
-- **Stack:** React, TypeScript, Vite, Vitest, Web Audio API, Firebase Hosting, GitHub Actions.
-- **Highlights:** Nine worlds with 35 stages and a secret tenth one; guided tutorials with an on-screen keyboard and hands colored by finger for the Latin American Spanish, Spain Spanish, and US English layouts; a Smart Drill built around the four weakest keys by error rate and latency; stars, XP, ranks, achievements, and thirteen pixel-art animal companions; a built-in sprite editor; and a CI pipeline running 172 automated tests before every deployment.
+- **Stack:** React, TypeScript, Vite, Vitest, Playwright, Web Audio API, Firebase (Hosting, Auth, Firestore), GitHub Actions.
+- **Highlights:** Nine worlds with 55 stages and a secret tenth one; guided tutorials with an on-screen keyboard and hands colored by finger for the Latin American Spanish, Spain Spanish, and US English layouts; a Smart Drill built around the four weakest keys by error rate and latency; stars, XP, ranks, achievements, and thirteen pixel-art animal companions; a built-in sprite editor; a phone version with its own 60 stages; optional Google sign-in that syncs progress; and a CI pipeline running 411 automated tests before every deployment.
 
 ### [PAdES-LTA Renewer](https://github.com/josuetorressibaja/pades-lta-renewer)
 
@@ -149,7 +149,7 @@ Open-source research project: an engine and web service that renews timestamps o
 
 ## Testing
 
-The repository includes an automated test suite of 380 tests, executed on Python 3.12+ against the built site and integrated into GitHub Actions CI, so that no component or translation breaks silently:
+The repository includes an automated test suite of 445 tests, executed on Python 3.12+ against the built site and integrated into GitHub Actions CI, so that no component or translation breaks silently:
 
 - **Internationalization Suite (`tests/test_i18n.py`):** 308 tests validating symmetry across all 298 translation keys between English and Spanish, strict parity, array lengths, absence of encoding mojibake, and synchronization with all `data-i18n`, `data-i18n-html`, `data-i18n-aria` and `data-i18n-title` bindings on both pages.
 - **Localized Pages (`tests/test_localized_pages.py`):** 15 tests verifying that `/` and `/es/` each declare their language, title, description, canonical address, and `hreflang` alternates, render every translated element and attribute in that language, ship only that language to the scripts, link to each other from the language switch, link the academic record and the UNA certificate, list Typing Zoo after the workshop, and appear in the sitemap.
