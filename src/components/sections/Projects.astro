@@ -464,7 +464,7 @@ const shot = (key, n) => `${shots[key].dir}/${n}${shots[key].suffix}.jpg`;
               <!-- YouTube Video (click to play). The cover is a local image; ui.js swaps in the YouTube
                    player only when it is played, so YouTube's scripts, trackers and console warnings stay
                    off the page until then. -->
-              <div class="mb-4 rounded-lg overflow-hidden border border-slate-800 bg-black aspect-video shadow-xl">
+              <div class="video-frame pixel-corners-sm mb-4 overflow-hidden aspect-video">
                 <button
                   type="button"
                   class="video-facade group relative block w-full h-full cursor-pointer"

@@ -282,11 +282,46 @@ class TestDOMIntegrity(unittest.TestCase):
 
         # Slate tech capsules
         self.assertIn("html.light .pixel-corners-btn.border-slate-700\\/60", css_code)
-        self.assertIn("background: #cbd5e1 !important;", css_code)
+        self.assertIn("background: var(--light-frame) !important;", css_code)
 
         # Cyan badges (Guía badge)
         self.assertIn("html.light .pixel-corners-btn.border-cyan-800\\/60", css_code)
         self.assertIn("background: #0284c7 !important;", css_code)
+
+    def test_every_stepped_border_color_has_its_styles(self):
+        """A pixel-cornered label or photo whose color has no stepped rules shows a thin border with empty corners."""
+        src = os.path.join(ROOT_DIR, "src")
+        with open(os.path.join(src, "styles", "styles.css"), "r", encoding="utf-8") as f:
+            css_code = f.read()
+        markup = ""
+        for folder, _, names in os.walk(src):
+            for name in names:
+                if name.endswith((".astro", ".js")):
+                    with open(os.path.join(folder, name), "r", encoding="utf-8") as f:
+                        markup += f.read()
+
+        checked = set()
+        for classes in re.findall(r'["\'`]([^"\'`]*pixel-corners-(?:btn|sm)[^"\'`]*)["\'`]', markup):
+            names = classes.split()
+            for name in names:
+                escaped = name.replace(":", "\\:").replace("/", "\\/")
+                if "pixel-corners-btn" in names and re.fullmatch(r"border-[a-z]+-\d+/\d+", name):
+                    selector = ".pixel-corners-btn." + escaped
+                    needed = [selector + "::before", "html.light " + selector]
+                else:
+                    continue
+                checked.add(name)
+                for rule in needed:
+                    self.assertIn(rule, css_code, f"{name} needs its stepped border rules")
+        self.assertIn("border-rose-500/40", checked)
+
+        # Photo hover colors; the project screenshots keep theirs in a list apart from the markup
+        hovers = set(re.findall(r"hover:border-([a-z]+)-500/50", markup))
+        self.assertIn("indigo", hovers)
+        for color in hovers:
+            selector = ".lightbox-trigger.pixel-corners-sm.hover\\:border-" + color + "-500\\/50:hover"
+            for rule in ("    " + selector, "html.light " + selector):
+                self.assertIn(rule, css_code, f"{color} photos need their hover border rules")
 
     def test_hero_bio_has_period_with_nowrap_protection(self):
         """Verify hero bio has the final period (.) in both EN and ES, protected by whitespace-nowrap with C# / .NET so it never orphans alone."""
