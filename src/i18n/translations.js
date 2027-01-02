@@ -16,7 +16,7 @@ export const I18N = {
         hero_greeting: `Hi, I'm <span class="text-white">Josue Torres Sibaja</span>`,
         hero_phrases: [
           "Software Engineering\n& AI-Powered Solutions",
-          "Full-Stack Developer\n& IT Support Specialist",
+          "Full-Stack Development\n& Information Technology",
           "Building Scalable\n& Reliable Software"
         ],
         hero_bio: `Software Engineer trained at the <strong class="text-white font-semibold">University of Costa Rica (UCR)</strong>. Focused on building scalable, high-performance software and modern architectures with languages like <span class="font-mono font-bold text-cyan-300 bg-cyan-950/60 px-2 py-0.5 pixel-corners-btn border border-cyan-800/60 whitespace-nowrap shadow-[1px_1px_0px_0px_rgba(6,182,212,0.25)]">Python</span>, <span class="font-mono font-bold text-indigo-300 bg-indigo-950/60 px-2 py-0.5 pixel-corners-btn border border-indigo-800/60 whitespace-nowrap shadow-[1px_1px_0px_0px_rgba(99,102,241,0.25)]">C++</span>, <span class="font-mono font-bold text-amber-300 bg-amber-950/60 px-2 py-0.5 pixel-corners-btn border border-amber-800/60 whitespace-nowrap shadow-[1px_1px_0px_0px_rgba(245,158,11,0.25)]">JavaScript</span> and <span class="whitespace-nowrap"><span class="font-mono font-bold text-blue-400 bg-blue-950/60 px-2 py-0.5 pixel-corners-btn border border-blue-800/60 whitespace-nowrap shadow-[1px_1px_0px_0px_rgba(59,130,246,0.25)]">C# / .NET</span>.</span>`,
@@ -324,7 +324,7 @@ export const I18N = {
         adv_companion_name: "Pixel Josue",
         adv_lvl_0: "Hey there! I'm Josue. Welcome to my portfolio! Let's explore my software engineering journey together.",
         adv_lvl_1: "Software Engineer trained at the University of Costa Rica (UCR). I love building robust, scalable systems.",
-        adv_lvl_2: "My path so far: co-founding Itöri, an AI startup for forest monitoring; a full-stack practicum at UCR's LASCE lab; and IT support.",
+        adv_lvl_2: "My path so far: co-founding Itöri, an AI startup for forests; a full-stack practicum at UCR's LASCE lab; and Information Technology support.",
         adv_lvl_3: "My favorite stop! Take a look at what I've been building: live deployments, open-source repositories, and plenty of interesting stuff.",
         adv_lvl_4: "Solid software engineering foundations: data structures, algorithms, databases, and architecture. Plus, I can watch non-dubbed movies too!",
         adv_lvl_5: "My core toolbelt: Python, C++, and JavaScript, modern frameworks, clean architecture, and applied AI with multi-agent systems.",
@@ -421,7 +421,7 @@ export const I18N = {
         hero_greeting: `Hola, soy <span class="text-white">Josué Torres Sibaja</span>`,
         hero_phrases: [
           "Ingeniería de Software\n& Soluciones con IA",
-          "Desarrollador Full-Stack\n& Soporte de TI",
+          "Full-Stack & Tecnologías\nde la Información",
           "Construyendo Software\nEscalable y Confiable"
         ],
         hero_bio: `Ingeniero de Software formado en la <strong class="text-white font-semibold">Universidad de Costa Rica (UCR)</strong>. Enfocado en construir software escalable de alto rendimiento y arquitecturas modernas con lenguajes como <span class="font-mono font-bold text-cyan-300 bg-cyan-950/60 px-2 py-0.5 pixel-corners-btn border border-cyan-800/60 whitespace-nowrap shadow-[1px_1px_0px_0px_rgba(6,182,212,0.25)]">Python</span>, <span class="font-mono font-bold text-indigo-300 bg-indigo-950/60 px-2 py-0.5 pixel-corners-btn border border-indigo-800/60 whitespace-nowrap shadow-[1px_1px_0px_0px_rgba(99,102,241,0.25)]">C++</span>, <span class="font-mono font-bold text-amber-300 bg-amber-950/60 px-2 py-0.5 pixel-corners-btn border border-amber-800/60 whitespace-nowrap shadow-[1px_1px_0px_0px_rgba(245,158,11,0.25)]">JavaScript</span> y <span class="whitespace-nowrap"><span class="font-mono font-bold text-blue-400 bg-blue-950/60 px-2 py-0.5 pixel-corners-btn border border-blue-800/60 whitespace-nowrap shadow-[1px_1px_0px_0px_rgba(59,130,246,0.25)]">C# / .NET</span>.</span>`,
@@ -729,7 +729,7 @@ export const I18N = {
         adv_companion_name: "Josué Pixel",
         adv_lvl_0: "¡Hola! Soy Josué. ¡Te doy la bienvenida a mi portafolio! Acompáñame a explorar mi camino en la ingeniería de software.",
         adv_lvl_1: "Ingeniero de Software formado en la Universidad de Costa Rica (UCR). Me apasiona crear sistemas robustos y escalables.",
-        adv_lvl_2: "Mi camino: cofundar Itöri, una startup de IA para monitorear el bosque; una práctica full-stack en el LASCE de la UCR; y soporte de TI.",
+        adv_lvl_2: "Mi camino: cofundar Itöri, una startup de IA para el bosque; una práctica full-stack en el LASCE; y soporte en Tecnologías de la Información.",
         adv_lvl_3: "¡Mi parada favorita! Echa un vistazo a lo que he construido: despliegues en vivo, repositorios en GitHub y muchos proyectos interesantes.",
         adv_lvl_4: "Fundamentos sólidos de ingeniería: estructuras de datos, algoritmos, bases de datos y arquitectura. ¡Y puedo ver películas sin doblaje!",
         adv_lvl_5: "Mi arsenal principal: Python, C++ y JavaScript, frameworks modernos, arquitectura limpia e IA aplicada con sistemas multiagente.",

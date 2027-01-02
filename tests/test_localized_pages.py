@@ -291,7 +291,7 @@ class TestLocalizedPages(unittest.TestCase):
                 self.assertIn("text-3xl sm:text-4xl font-extrabold", classes, f"on the '{lang}' page")
 
     def test_icon_boxes_put_the_text_below_on_phones(self):
-        """Verify the IT support boxes keep the icon beside the title and the text below both on phones."""
+        """Verify the Information Technology support boxes keep the icon beside the title and the text below both on phones."""
         for lang, page in self.pages.items():
             for n in range(1, 5):
                 self.assertRegex(page, rf'data-i18n="experience_item{n}_desc" class="col-span-2 md:col-span-1 ', f"item {n} on the '{lang}' page")
