@@ -82,7 +82,7 @@ Professional practicum on the production web platform of the laboratory: a bilin
 
 - Diagnosed and upgraded 50+ institutional workstations (HDD to SSD migration), reducing boot times by about 60%.
 - Automated Windows imaging and disk cloning, cutting per-machine setup from about 2 hours to under 20 minutes.
-- Maintained academic WordPress sites through secure remote hosts, supporting 99%+ uptime during enrollment periods.
+- Built most of the office's [career profile pages](https://orientacion.ucr.ac.cr/fichas-profesiograficas/) in WordPress, and maintained other pages through secure remote hosts, supporting 99%+ uptime during enrollment periods.
 
 ---
 
