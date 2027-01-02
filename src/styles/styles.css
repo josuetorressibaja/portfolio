@@ -1265,6 +1265,11 @@
     .card-actions > :only-child {
       grid-column: 1 / -1;
     }
+    /* A project without a live site yet: its only button keeps the size of half a row, centered. */
+    #projects .card-actions > :only-child {
+      justify-self: center;
+      width: calc(50% - 0.25rem);
+    }
     .card-btn {
       gap: 0.375rem;
       padding: 0.375rem 0.5rem;
