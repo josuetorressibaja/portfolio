@@ -309,7 +309,7 @@ class TestLocalizedPages(unittest.TestCase):
     def test_card_buttons_share_one_size(self):
         """Verify every button in a role, project or education card uses the shared classes, with one or two per row."""
         for lang, page in self.pages.items():
-            for sid, rows in (("experience", [1, 2]), ("projects", [2, 1, 2, 2, 1, 2]), ("education", [1, 1])):
+            for sid, rows in (("experience", [1, 2, 1]), ("projects", [2, 1, 2, 2, 1, 2]), ("education", [1, 1])):
                 section = page.split(f'<section id="{sid}"')[1].split("</section>")[0]
                 counts = [row.split("</div>")[0].count(" card-btn\"") for row in re.split(r'class="[^"]* card-actions[^"]*"', section)[1:]]
                 self.assertEqual(counts, rows, f"{sid} on the '{lang}' page")
