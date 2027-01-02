@@ -297,10 +297,10 @@ class TestLocalizedPages(unittest.TestCase):
                 self.assertRegex(page, rf'data-i18n="experience_item{n}_desc" class="col-span-2 md:col-span-1 ', f"item {n} on the '{lang}' page")
 
     def test_dates_sit_below_the_label_on_narrow_cards(self):
-        """Verify the date takes its own row: always on the compact cards, and on phones on the wide ones."""
+        """Verify the date takes its own row: up to tablets on the compact cards, and on phones on the wide ones."""
         for lang, page in self.pages.items():
             for key in ("p4", "p0"):
-                self.assertRegex(page, rf'data-i18n="{key}_date" class="w-full text-', f"{key} on the '{lang}' page")
+                self.assertRegex(page, rf'data-i18n="{key}_date" class="w-full lg:w-auto ', f"{key} on the '{lang}' page")
             for key in ("p3", "p6", "p5", "p1"):
                 self.assertRegex(page, rf'data-i18n="{key}_date" class="w-full md:w-auto ', f"{key} on the '{lang}' page")
             for key in ("itori", "lasce", "experience"):
