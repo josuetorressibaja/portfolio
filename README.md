@@ -6,7 +6,7 @@
 [![Bilingual](https://img.shields.io/badge/i18n-English%20%7C%20Espa%C3%B1ol-8b5cf6?style=flat-square)](#features)
 [![Web Audio API](https://img.shields.io/badge/Web_Audio-8--Bit_Synth-f59e0b?style=flat-square)](#features)
 [![CI Test Suite](https://img.shields.io/github/actions/workflow/status/josuetorressibaja/portfolio/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorressibaja/portfolio/actions/workflows/ci.yml)
-[![Automated Tests](https://img.shields.io/badge/Tests-447%20Passing-success?style=flat-square&logo=python&logoColor=white)](#testing)
+[![Automated Tests](https://img.shields.io/badge/Tests-448%20Passing-success?style=flat-square&logo=python&logoColor=white)](#testing)
 [![Production Pipeline](https://img.shields.io/badge/Deployed%20with-CI%2FCD%20Pipeline-22c55e?style=flat-square&logo=githubactions&logoColor=white)](https://josuetorressibaja.com/)
 
 This repository contains the source of a personal software engineering portfolio. The website presents academic background, featured software engineering projects, production experience in Information Technology infrastructure and web administration, applied AI workflows, and personal interests, in a custom retro gaming and terminal style.
@@ -96,6 +96,7 @@ Interactive web workshop for Computer Science students at the University of Cost
 - **Repository:** [josuetorressibaja/cs-interactive-workshop](https://github.com/josuetorressibaja/cs-interactive-workshop).
 - **Stack:** C11, C++17, POSIX Threads, OpenMP, BSD Sockets (TCP/IP), JavaScript, Firebase (Hosting, Auth, Firestore), GitHub Actions.
 - **Highlights:** Fourteen stations on sorting, algorithm races, Big-O complexity, data structures, concurrency, networking, classic interview problems, SQL, and Git; step-by-step code tracers; a 2D heat diffusion solver in serial, pthreads, and OpenMP versions with bit-for-bit identical results; a multi-threaded TCP server; a Git station that hashes objects exactly like real Git; Google sign-in with cloud-saved progress; and a CI pipeline running 1,636 automated tests before every deployment.
+- **Process:** AI-assisted personal project (Claude Code), made with the purpose of testing and using AI capabilities and skills.
 
 ### [Virtual Microscope](https://github.com/josuetorressibaja/biological-microscope-administration-panel)
 
@@ -149,9 +150,9 @@ Open-source research project: an engine and web service that renews timestamps o
 
 ## Testing
 
-The repository includes an automated test suite of 447 tests, executed on Python 3.12+ against the built site and integrated into GitHub Actions CI, so that no component or translation breaks silently:
+The repository includes an automated test suite of 448 tests, executed on Python 3.12+ against the built site and integrated into GitHub Actions CI, so that no component or translation breaks silently:
 
-- **Internationalization Suite (`tests/test_i18n.py`):** 360 tests validating symmetry across all 349 translation keys between English and Spanish, strict parity, array lengths, absence of encoding mojibake, and synchronization with all `data-i18n`, `data-i18n-html`, `data-i18n-aria` and `data-i18n-title` bindings on both pages.
+- **Internationalization Suite (`tests/test_i18n.py`):** 361 tests validating symmetry across all 350 translation keys between English and Spanish, strict parity, array lengths, absence of encoding mojibake, and synchronization with all `data-i18n`, `data-i18n-html`, `data-i18n-aria` and `data-i18n-title` bindings on both pages.
 - **Localized Pages (`tests/test_localized_pages.py`):** 27 tests verifying that `/` and `/es/` each declare their language, title, description, canonical address, and `hreflang` alternates, render every translated element and attribute in that language, ship only that language to the scripts, link to each other from the language switch, link the academic record and the UNA certificate, list the projects in order, share one style for labels, dates, and card buttons, and appear in the sitemap.
 - **DOM and Semantic Integrity (`tests/test_dom_integrity.py`):** 41 tests verifying HTML5 compliance, OpenGraph metadata, Schema.org JSON-LD graphs, absence of duplicate element IDs, presence of all interactive target IDs, the `?lang=` URL parameter, and UI regression guards for the preloader, hero layout, buttons, education badges on phones, the click-to-play vodcast, passive touch listeners, the button font, the stepped border colors, and adventure mode (sprites, compositor-only motion, intro cancellation, and the dialogue height on phones).
 - **Assets Integrity (`tests/test_assets_integrity.py`):** 13 tests verifying that every image, sprite sheet, icon, PDF document, and modular script referenced across the codebase physically exists on disk with non-zero size, that every document is a linked PDF named `Josue_Torres_Sibaja_<Name>.pdf`, and that every gallery thumb mirrors its photo's folder and name under `thumbs/`.
@@ -237,7 +238,7 @@ portfolio/
 │   │   ├── AdventureMode.astro                             # Level rail, companion dialogue & sprite cache
 │   │   └── ...                                             # Preloader, pixel sprites, lightbox & footer
 │   ├── i18n/
-│   │   ├── translations.js                                 # Bilingual (EN/ES) dictionaries (349 keys)
+│   │   ├── translations.js                                 # Bilingual (EN/ES) dictionaries (350 keys)
 │   │   └── index.js                                        # Language helpers used by the components
 │   ├── layouts/
 │   │   └── BaseLayout.astro                                # <head>, SEO tags, styles & scripts
